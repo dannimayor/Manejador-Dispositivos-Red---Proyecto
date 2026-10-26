@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
   <NonVisualComponents>
     <Container class="javax.swing.JFrame" name="jFrame1">
 
@@ -87,7 +87,6 @@
                       </Group>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jCBSeveridad" alignment="0" min="-2" pref="78" max="-2" attributes="0"/>
                           <Group type="102" alignment="1" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="jTDescripcionFalla" alignment="0" min="-2" pref="79" max="-2" attributes="0"/>
@@ -102,19 +101,19 @@
                                   <Group type="102" alignment="1" attributes="0">
                                       <EmptySpace max="32767" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <Group type="102" alignment="1" attributes="0">
-                                              <Group type="103" groupAlignment="0" attributes="0">
-                                                  <Component id="jBborrarButton" alignment="1" min="-2" pref="83" max="-2" attributes="0"/>
-                                                  <Component id="jButton1" alignment="1" min="-2" pref="83" max="-2" attributes="0"/>
+                                          <Component id="jBConsultarTodosButton" min="-2" max="-2" attributes="0"/>
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Group type="102" alignment="1" attributes="0">
+                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                      <Component id="jBborrarButton" alignment="1" min="-2" pref="83" max="-2" attributes="0"/>
+                                                      <Component id="jButton1" alignment="1" min="-2" pref="83" max="-2" attributes="0"/>
+                                                  </Group>
+                                                  <EmptySpace min="-2" pref="64" max="-2" attributes="0"/>
                                               </Group>
-                                              <EmptySpace min="-2" pref="64" max="-2" attributes="0"/>
-                                          </Group>
-                                          <Group type="102" alignment="1" attributes="0">
-                                              <Group type="103" groupAlignment="1" attributes="0">
-                                                  <Component id="jBActualizarButton" alignment="1" min="-2" pref="132" max="-2" attributes="0"/>
-                                                  <Component id="jBConsultarTodosButton" min="-2" max="-2" attributes="0"/>
+                                              <Group type="102" alignment="1" attributes="0">
+                                                  <Component id="jBActualizarButton" min="-2" pref="132" max="-2" attributes="0"/>
+                                                  <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
                                               </Group>
-                                              <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
                                           </Group>
                                       </Group>
                                   </Group>
@@ -122,6 +121,7 @@
                           </Group>
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="jCBSeveridad" alignment="0" min="-2" pref="78" max="-2" attributes="0"/>
                                   <Component id="jTFecha" min="-2" pref="79" max="-2" attributes="0"/>
                                   <Component id="jCBEstado" alignment="0" min="-2" pref="95" max="-2" attributes="0"/>
                               </Group>
