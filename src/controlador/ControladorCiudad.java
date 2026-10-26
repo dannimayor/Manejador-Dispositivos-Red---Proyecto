@@ -16,6 +16,7 @@ import modelo.Pais;
  * @author Nikol Daniela
  */
 public class ControladorCiudad implements ICRUD{
+    //Hola Mundo x Fabi
     private ArrayList<Ciudad> listaCiudades = new ArrayList<>();
     
     
