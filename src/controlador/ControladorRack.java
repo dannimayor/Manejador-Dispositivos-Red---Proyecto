@@ -115,4 +115,8 @@ public class ControladorRack implements ICRUD {
         }
         return true;
     }
+    
+    public ArrayList<Rack> getArregloRacks(){
+        return arregloRacks;
+    }
 }
