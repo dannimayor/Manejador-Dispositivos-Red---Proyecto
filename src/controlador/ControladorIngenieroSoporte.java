@@ -11,7 +11,7 @@ import modelo.IngenieroSoporte;
  */
 public class ControladorIngenieroSoporte implements ICRUD {
 
-    private static ArrayList<IngenieroSoporte> arregloIngenieros = new ArrayList<>(); //private
+    public static ArrayList<IngenieroSoporte> arregloIngenieros = new ArrayList<>();
 
     @Override
     public boolean insertar(Object obj) {
@@ -90,7 +90,9 @@ public class ControladorIngenieroSoporte implements ICRUD {
 
     @Override
     public void ordenar() {
-        Collections.sort(arregloIngenieros);
+        if (!arregloIngenieros.isEmpty()) {
+            quickSort(0, arregloIngenieros.size() - 1, false);
+        }
     }
 
     @Override
@@ -98,21 +100,84 @@ public class ControladorIngenieroSoporte implements ICRUD {
         if (arregloIngenieros.isEmpty()) {
             return false;
         }
-
-        int n = arregloIngenieros.size();
-        for (int i = 0; i < n - 1; i++) {
-            for (int j = 0; j < n - 1 - i; j++) {
-                int comparacion = arregloIngenieros.get(j).compareTo(arregloIngenieros.get(j + 1));
-
-                boolean debeIntercambiar = descendente ? (comparacion < 0) : (comparacion > 0);
-
-                if (debeIntercambiar) {
-                    IngenieroSoporte temp = arregloIngenieros.get(j);
-                    arregloIngenieros.set(j, arregloIngenieros.get(j + 1));
-                    arregloIngenieros.set(j + 1, temp);
-                }
-            }
-        }
+        quickSort(0, arregloIngenieros.size() - 1, descendente);
         return true;
     }
+
+    // --- ALGORITMO QUICKSORT ---
+    public void quickSort(int bajo, int alto, boolean descendente) {
+        if (bajo < alto) {
+            int pi = particion(bajo, alto, descendente);
+            quickSort(bajo, pi - 1, descendente);
+            quickSort(pi + 1, alto, descendente);
+        }
+    }
+
+    private int particion(int bajo, int alto, boolean descendente) {
+        IngenieroSoporte pivote = arregloIngenieros.get(alto);
+        int i = (bajo - 1);
+        for (int j = bajo; j < alto; j++) {
+            int comparacion = arregloIngenieros.get(j).compareTo(pivote);
+            boolean condicion = descendente ? (comparacion > 0) : (comparacion < 0);
+            if (condicion) {
+                i++;
+                IngenieroSoporte temp = arregloIngenieros.get(i);
+                arregloIngenieros.set(i, arregloIngenieros.get(j));
+                arregloIngenieros.set(j, temp);
+            }
+        }
+        IngenieroSoporte temp = arregloIngenieros.get(i + 1);
+        arregloIngenieros.set(i + 1, arregloIngenieros.get(alto));
+        arregloIngenieros.set(alto, temp);
+        return i + 1;
+    }
+
+    // --- ALGORITMO MERGESORT ---
+    public void mergeSort(int izquierda, int derecha, boolean descendente) {
+        if (izquierda < derecha) {
+            int medio = izquierda + (derecha - izquierda) / 2;
+            mergeSort(izquierda, medio, descendente);
+            mergeSort(medio + 1, derecha, descendente);
+            merge(izquierda, medio, derecha, descendente);
+        }
+    }
+
+    private void merge(int izquierda, int medio, int derecha, boolean descendente) {
+        int n1 = medio - izquierda + 1;
+        int n2 = derecha - medio;
+
+        ArrayList<IngenieroSoporte> izqLista = new ArrayList<>(n1);
+        ArrayList<IngenieroSoporte> derLista = new ArrayList<>(n2);
+
+        for (int i = 0; i < n1; i++) izqLista.add(arregloIngenieros.get(izquierda + i));
+        for (int j = 0; j < n2; j++) derLista.add(arregloIngenieros.get(medio + 1 + j));
+
+        int i = 0, j = 0, k = izquierda;
+        while (i < n1 && j < n2) {
+            int comparacion = izqLista.get(i).compareTo(derLista.get(j));
+            boolean tomarIzquierda = descendente ? (comparacion >= 0) : (comparacion <= 0);
+            if (tomarIzquierda) {
+                arregloIngenieros.set(k, izqLista.get(i));
+                i++;
+            } else {
+                arregloIngenieros.set(k, derLista.get(j));
+                j++;
+            }
+            k++;
+        }
+
+        while (i < n1) {
+            arregloIngenieros.set(k, izqLista.get(i));
+            i++; 
+            k++;
+        }
+
+        while (j < n2) {
+            arregloIngenieros.set(k, derLista.get(j));
+            j++; 
+            k++;
+        }
+    }
+
+   
 }

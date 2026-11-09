@@ -47,7 +47,7 @@ public class RackGUI extends javax.swing.JFrame {
     
     private void insertarJTable() {
         model.setRowCount(0); // Limpiar filas viejas
-        for (Rack r : contRack.getArregloRacks()) { // Ajusta el método getter según tu ControladorRack si cambia el nombre
+        for (Rack r : contRack.arregloRacks) { // Ajusta el método getter según tu ControladorRack si cambia el nombre
             data[0] = r.getIdRack();
             data[1] = r.getCodigoAlfanumerico();
             data[2] = r.getCapacidadUnidades();

@@ -10,7 +10,7 @@ import modelo.GerenteIT;
  */
 public class ControladorGerenteIT implements ICRUD {
 
-    private static ArrayList<GerenteIT> arregloGerentes = new ArrayList<>(); //Debe ser private
+    public static ArrayList<GerenteIT> arregloGerentes = new ArrayList<>(); //Debe ser private
     @Override
     public boolean insertar(Object obj) {
         if (obj == null) {
@@ -113,9 +113,80 @@ public class ControladorGerenteIT implements ICRUD {
         }
         return true;
     }
-
-    public ArrayList<GerenteIT> getArregloGerentes() {
-        return arregloGerentes;
+    // --- ALGORITMO QUICKSORT ---
+    public void quickSort(int bajo, int alto, boolean descendente) {
+        if (bajo < alto) {
+            int pi = particion(bajo, alto, descendente);
+            quickSort(bajo, pi - 1, descendente);
+            quickSort(pi + 1, alto, descendente);
+        }
     }
+
+    private int particion(int bajo, int alto, boolean descendente) {
+        GerenteIT pivote = arregloGerentes.get(alto);
+        int i = (bajo - 1);
+        for (int j = bajo; j < alto; j++) {
+            int comparacion = arregloGerentes.get(j).compareTo(pivote);
+            boolean condicion = descendente ? (comparacion > 0) : (comparacion < 0);
+            if (condicion) {
+                i++;
+                GerenteIT temp = arregloGerentes.get(i);
+                arregloGerentes.set(i, arregloGerentes.get(j));
+                arregloGerentes.set(j, temp);
+            }
+        }
+        GerenteIT temp = arregloGerentes.get(i + 1);
+        arregloGerentes.set(i + 1, arregloGerentes.get(alto));
+        arregloGerentes.set(alto, temp);
+        return i + 1;
+    }
+
+    // --- ALGORITMO MERGESORT ---
+    public void mergeSort(int izquierda, int derecha, boolean descendente) {
+        if (izquierda < derecha) {
+            int medio = izquierda + (derecha - izquierda) / 2;
+            mergeSort(izquierda, medio, descendente);
+            mergeSort(medio + 1, derecha, descendente);
+            merge(izquierda, medio, derecha, descendente);
+        }
+    }
+
+    private void merge(int izquierda, int medio, int derecha, boolean descendente) {
+        int n1 = medio - izquierda + 1;
+        int n2 = derecha - medio;
+
+        ArrayList<GerenteIT> izqLista = new ArrayList<>(n1);
+        ArrayList<GerenteIT> derLista = new ArrayList<>(n2);
+
+        for (int i = 0; i < n1; i++) izqLista.add(arregloGerentes.get(izquierda + i));
+        for (int j = 0; j < n2; j++) derLista.add(arregloGerentes.get(medio + 1 + j));
+
+        int i = 0, j = 0, k = izquierda;
+        while (i < n1 && j < n2) {
+            int comparacion = izqLista.get(i).compareTo(derLista.get(j));
+            boolean tomarIzquierda = descendente ? (comparacion >= 0) : (comparacion <= 0);
+            if (tomarIzquierda) {
+                arregloGerentes.set(k, izqLista.get(i));
+                i++;
+            } else {
+                arregloGerentes.set(k, derLista.get(j));
+                j++;
+            }
+            k++;
+        }
+
+        while (i < n1) {
+            arregloGerentes.set(k, izqLista.get(i));
+            i++; 
+            k++;
+        }
+
+        while (j < n2) {
+            arregloGerentes.set(k, derLista.get(j));
+            j++; 
+            k++;
+        }
+    }
+
     
 }

@@ -7,7 +7,6 @@ package controlador;
 import java.util.ArrayList;
 import java.util.Collections;
 import modelo.Ciudad;
-import modelo.Pais;
 
 
 
@@ -18,7 +17,7 @@ import modelo.Pais;
 public class ControladorCiudad implements ICRUD{
     //Hola Mundo x Fabi
     //HOLAAAAAAAAA X DANNENREDADA
-    private ArrayList<Ciudad> listaCiudades = new ArrayList<>();
+    public ArrayList<Ciudad> listaCiudades = new ArrayList<>();
     
     
     @Override
@@ -122,6 +121,90 @@ public class ControladorCiudad implements ICRUD{
         }
         return true;
     }
+    // --- ALGORITMO QUICKSORT ---
+    public void quickSort(int bajo, int alto, boolean descendente) {
+        if (bajo < alto) {
+            int pi = particion(bajo, alto, descendente);
+            quickSort(bajo, pi - 1, descendente);
+            quickSort(pi + 1, alto, descendente);
+        }
+    }
+
+    private int particion(int bajo, int alto, boolean descendente) {
+        Ciudad pivote = listaCiudades.get(alto);
+        int i = (bajo - 1);
+        for (int j = bajo; j < alto; j++) {
+            int comparacion = listaCiudades.get(j).compareTo(pivote);
+            boolean condicion = descendente ? (comparacion > 0) : (comparacion < 0);
+            if (condicion) {
+                i++;
+                Ciudad temp = listaCiudades.get(i);
+                listaCiudades.set(i, listaCiudades.get(j));
+                listaCiudades.set(j, temp);
+            }
+        }
+        Ciudad temp = listaCiudades.get(i + 1);
+        listaCiudades.set(i + 1, listaCiudades.get(alto));
+        listaCiudades.set(alto, temp);
+        return i + 1;
+    }
+
+    // --- ALGORITMO MERGESORT ---
+    public void mergeSort(int izquierda, int derecha, boolean descendente) {
+        if (izquierda < derecha) {
+            int medio = izquierda + (derecha - izquierda) / 2;
+            mergeSort(izquierda, medio, descendente);
+            mergeSort(medio + 1, derecha, descendente);
+            merge(izquierda, medio, derecha, descendente);
+        }
+    }
+
+    private void merge(int izquierda, int medio, int derecha, boolean descendente) {
+        int n1 = medio - izquierda + 1;
+        int n2 = derecha - medio;
+
+        ArrayList<Ciudad> izqLista = new ArrayList<>(n1);
+        ArrayList<Ciudad> derLista = new ArrayList<>(n2);
+
+        for (int i = 0; i < n1; i++) izqLista.add(listaCiudades.get(izquierda + i));
+        for (int j = 0; j < n2; j++) derLista.add(listaCiudades.get(medio + 1 + j));
+
+        int i = 0, j = 0, k = izquierda;
+        while (i < n1 && j < n2) {
+            int comparacion = izqLista.get(i).compareTo(derLista.get(j));
+            boolean tomarIzquierda = descendente ? (comparacion >= 0) : (comparacion <= 0);
+            if (tomarIzquierda) {
+                listaCiudades.set(k, izqLista.get(i));
+                i++;
+            } else {
+                listaCiudades.set(k, derLista.get(j));
+                j++;
+            }
+            k++;
+        }
+
+        while (i < n1) {
+            listaCiudades.set(k, izqLista.get(i));
+            i++; k++;
+        }
+
+        while (j < n2) {
+            listaCiudades.set(k, derLista.get(j));
+            j++; k++;
+        }
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     public ArrayList<Ciudad> getListaCiudades() {
         return listaCiudades;
     

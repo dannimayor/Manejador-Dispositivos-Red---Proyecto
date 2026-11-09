@@ -40,7 +40,7 @@ public class IncidenciaGUI extends javax.swing.JFrame {
     private void insertarJTable() {
         model.setRowCount(0); // Limpia filas viejas para evitar duplicados
 
-        for (Incidencia inc : contInc.getArregloIncidencias()) {
+        for (Incidencia inc : contInc.arregloIncidencias) {
             data[0] = inc.getId();
             data[1] = inc.getCodigoError();
             data[2] = inc.getDescripcionFalla();

@@ -52,7 +52,7 @@ public class DataCenterGUI extends javax.swing.JFrame {
     private void insertarJTable() {
         model.setRowCount(0); // Limpia filas viejas
 
-        for (DataCenter dc : controlDC.getListaDataCenters()) {
+        for (DataCenter dc : controlDC.listaDataCenters) {
             data[0] = dc.getIdDataCenter();
             data[1] = dc.getNombre();
             data[2] = "Racks: " + dc.getListaRacks(); // Muestra cuántos racks tiene

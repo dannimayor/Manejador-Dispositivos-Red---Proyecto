@@ -45,7 +45,7 @@ public class PaisGUI extends javax.swing.JFrame {
     private void insertarJTable() {
         model.setRowCount(0); // Limpia filas viejas para evitar duplicados
 
-        for (Pais p : contPais.getListaPaises()) {
+        for (Pais p : contPais.listaPaises) {
             data[0] = p.getIdPais();
             data[1] = p.getNombre();
             data[2] = p.getCodigoISO();

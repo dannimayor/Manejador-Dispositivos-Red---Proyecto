@@ -43,7 +43,7 @@ public class GerenteITGUI extends javax.swing.JFrame {
     
     private void insertarJTable() {  
         model.setRowCount(0); // Limpiar filas viejas
-        for (GerenteIT g : controlGerente.getArregloGerentes()) { // Ajusta el getter si en tu controlador se llama diferente (ej: getListaGerentes)
+       for (GerenteIT g : controlGerente.arregloGerentes) { // Ajusta el getter si en tu controlador se llama diferente (ej: getListaGerentes)
             data[0] = g.getId();
             data[1] = g.getNombre();
             data[2] = g.getApellido();
