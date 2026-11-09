@@ -5,9 +5,9 @@
 package vistaGUI;
 
 import controlador.ControladorRack;
+import javax.swing.DefaultListModel;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
-import modelo.Pais;
 import modelo.Rack;
 
 /**
@@ -17,58 +17,130 @@ import modelo.Rack;
 public class RackGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RackGUI.class.getName());
+    
     ControladorRack contRack;
-    Rack rackOBJ;
-    Object [] data = new Object[3];
+    Rack rackObj;
+    Object[] data = new Object[4];
     DefaultTableModel model;
-
+    
     /**
      * Creates new form RackGUI
      */
+    
     public RackGUI() {
         initComponents();
         this.setLocationRelativeTo(null);
+        
         contRack = new ControladorRack();
-        data = new Object[3];
+        data = new Object[4];
         model = (DefaultTableModel) jTable1.getModel();
-        insertarDatosDefecto();
+        
+        cargarDatosDefecto();
         insertarJTable();
     }
-    private void insertarDatosDefecto (){
-        contRack.insertar(new Rack(1, "2024ABC", 85));
-        contRack.insertar(new Rack(2, "2025ABC", 88));
-        contRack.insertar(new Rack(3, "2026ABC", 8));
+    
+    private void cargarDatosDefecto() {
+        contRack.insertar(new Rack(1, "RK-01", 42));
+        contRack.insertar(new Rack(2, "RK-02", 24));
+        contRack.insertar(new Rack(3, "RK-03", 42));
     }
-    // Recorre el ArrayList del controlador y llena la JTable
+    
     private void insertarJTable() {
-        model.setRowCount(0); // Limpia filas viejas para evitar duplicados
-
-        for (Rack r: contRack.arregloRacks) {
+        model.setRowCount(0); // Limpiar filas viejas
+        for (Rack r : contRack.getArregloRacks()) { // Ajusta el método getter según tu ControladorRack si cambia el nombre
             data[0] = r.getIdRack();
             data[1] = r.getCodigoAlfanumerico();
             data[2] = r.getCapacidadUnidades();
-            model.addRow(data); // Agrega la fila completa con las 3 columnas
-        }
-        jTable1.setModel(model); // Refresca la tabla
-    }
-    private void insertarDatos (){
-        try {
-            rackOBJ = new Rack();
-            rackOBJ.setIdRack(Integer.parseInt(jTid.getText().trim()));
-            rackOBJ.setCodigoAlfanumerico(jTCodeAlfaNum.getText().trim());
-            rackOBJ.setCapacidadUnidades(Integer.parseInt(jTCapUnidades.getText().trim()));
-            if (contRack.insertar(this.rackOBJ)){
-                insertarJTable();
-                JOptionPane.showMessageDialog(rootPane, "País insertado con éxito");
+            String nombreDC;
+            if (r.getDataCenter() != null) {
+                nombreDC = r.getDataCenter().getNombre();
             } else {
-                JOptionPane.showMessageDialog(rootPane, "ID repetido, no se puede insertar");
+                nombreDC = "Sin asignar";
             }
-        } catch (NumberFormatException e){
-            JOptionPane.showMessageDialog(rootPane, "El ID debe ser un número entero válido.");
+            data[3] = nombreDC;
             
+            model.addRow(data);
+        }
+        jTable1.setModel(model);
+    }
+    private void insertarDatos() {
+        try {
+            rackObj = new Rack();
+            rackObj.setIdRack(Integer.parseInt(jTid.getText().trim()));
+            rackObj.setCodigoAlfanumerico(jTcodigoAlfanumerico.getText().trim());
+            rackObj.setCapacidadUnidades(Integer.parseInt(jTcapacidadUnidades.getText().trim()));
+
+            if (contRack.insertar(rackObj)) {
+                insertarJTable();
+                limpiarCampos();
+                JOptionPane.showMessageDialog(rootPane, "Rack insertado con éxito.");
+            } else {
+                JOptionPane.showMessageDialog(rootPane, "ID repetido, no se puede insertar.");
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(rootPane, "El ID y la Capacidad de Unidades deben ser números enteros.");
         }
     }
-    
+
+    private void consultarID(int id) {
+        Rack objProvisional = new Rack();
+        objProvisional.setIdRack(id);
+        Object resultado = contRack.consultarUno(objProvisional);
+
+        if (resultado != null) {
+            Rack r = (Rack) resultado;
+            jTcodigoAlfanumerico.setText(r.getCodigoAlfanumerico());
+            jTcapacidadUnidades.setText(String.valueOf(r.getCapacidadUnidades()));
+            
+            // Pantalla flotante informativa si quieres ver el DataCenter al consultar
+            if (r.getDataCenter() != null) {
+                JOptionPane.showMessageDialog(rootPane, "Rack consultado con éxito.\nDataCenter: " + r.getDataCenter().getNombre());
+            } else {
+                JOptionPane.showMessageDialog(rootPane, "Rack consultado con éxito.\n(Sin DataCenter asignado)");
+            }
+        } else {
+            JOptionPane.showMessageDialog(rootPane, "Rack NO encontrado.");
+        }
+    }
+
+    private void actualizarDatos(int id) {
+        try {
+            Rack rackMod = new Rack();
+            rackMod.setIdRack(id);
+            rackMod.setCodigoAlfanumerico(jTcodigoAlfanumerico.getText().trim());
+            rackMod.setCapacidadUnidades(Integer.parseInt(jTcapacidadUnidades.getText().trim()));
+
+            Object resultado = contRack.update(rackMod);
+            if (resultado != null) {
+                insertarJTable();
+                limpiarCampos();
+                JOptionPane.showMessageDialog(rootPane, "Rack actualizado con éxito.");
+            } else {
+                JOptionPane.showMessageDialog(rootPane, "No se pudo actualizar. Verifique que el ID exista.");
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(rootPane, "Ingrese valores numéricos válidos.");
+        }
+    }
+
+    private void borrarDatos(int id) {
+        Rack objProvisional = new Rack();
+        objProvisional.setIdRack(id);
+
+        if (contRack.borrar(objProvisional)) {
+            insertarJTable();
+            limpiarCampos();
+            JOptionPane.showMessageDialog(rootPane, "Rack eliminado con éxito.");
+        } else {
+            JOptionPane.showMessageDialog(rootPane, "Rack NO encontrado.");
+        }
+    }
+
+    private void limpiarCampos() {
+        jTid.setText("0");
+        jTcodigoAlfanumerico.setText("");
+        jTcapacidadUnidades.setText("0");
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -80,123 +152,139 @@ public class RackGUI extends javax.swing.JFrame {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
+        jTid = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
+        jTcodigoAlfanumerico = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        jBInsertarButton = new javax.swing.JButton();
-        jBborrarButton = new javax.swing.JButton();
-        jConsultarIdButton = new javax.swing.JButton();
-        jConsultarTodosButton = new javax.swing.JButton();
-        jActualizarButton = new javax.swing.JButton();
+        jTcapacidadUnidades = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        jCdataCenter = new javax.swing.JComboBox<>();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
-        jTid = new javax.swing.JTextField();
-        jTCodeAlfaNum = new javax.swing.JTextField();
-        jTCapUnidades = new javax.swing.JTextField();
+        jBinsertar = new javax.swing.JButton();
+        jBBorrar = new javax.swing.JButton();
+        jBConsultarID = new javax.swing.JButton();
+        jBConsultarTodos = new javax.swing.JButton();
+        jBActualizar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText("Capacidad Unidades");
-
-        jLabel2.setText("ID");
-
-        jLabel3.setText("Código AlfaNumerico");
-
-        jBInsertarButton.setText("Insertar");
-
-        jBborrarButton.setText("Borrar");
-        jBborrarButton.addActionListener(this::jBborrarButtonActionPerformed);
-
-        jConsultarIdButton.setText("Consultar Id");
-
-        jConsultarTodosButton.setText("Consultar Todos");
-
-        jActualizarButton.setText("Actualizar");
-        jActualizarButton.addActionListener(this::jActualizarButtonActionPerformed);
-
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
-            },
-            new String [] {
-                "iD", "Codigo AlfaNum", "Capacidad Unidades"
-            }
-        ));
-        jScrollPane1.setViewportView(jTable1);
+        jLabel1.setText("ID");
 
         jTid.setText("0");
         jTid.addActionListener(this::jTidActionPerformed);
+
+        jLabel2.setText("Codigo Alfanumerico");
+
+        jTcodigoAlfanumerico.addActionListener(this::jTcodigoAlfanumericoActionPerformed);
+
+        jLabel3.setText("Capacidad Unidades");
+
+        jTcapacidadUnidades.setText("0");
+        jTcapacidadUnidades.addActionListener(this::jTcapacidadUnidadesActionPerformed);
+
+        jLabel4.setText("Data Center");
+
+        jCdataCenter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "ID", "Codigo Alfanumerico", "Capacidad Unidades", "Data Center"
+            }
+        ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(jTable1);
+
+        jBinsertar.setText("Insertar");
+        jBinsertar.addActionListener(this::jBinsertarActionPerformed);
+
+        jBBorrar.setText("Borrar");
+        jBBorrar.addActionListener(this::jBBorrarActionPerformed);
+
+        jBConsultarID.setText("Consultar ID");
+        jBConsultarID.addActionListener(this::jBConsultarIDActionPerformed);
+
+        jBConsultarTodos.setText("Consultar Todos");
+        jBConsultarTodos.addActionListener(this::jBConsultarTodosActionPerformed);
+
+        jBActualizar.setText("Actualizar");
+        jBActualizar.addActionListener(this::jBActualizarActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+            .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(112, 112, 112)
-                                .addComponent(jTid, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jTCodeAlfaNum, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jTcapacidadUnidades, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jCdataCenter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTid, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTcodigoAlfanumerico, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jBborrarButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jBInsertarButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTCapUnidades, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jActualizarButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jConsultarTodosButton, javax.swing.GroupLayout.DEFAULT_SIZE, 142, Short.MAX_VALUE)
-                            .addComponent(jConsultarIdButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                .addGap(19, 19, 19))
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 513, Short.MAX_VALUE)
-                .addContainerGap())
+                            .addComponent(jBBorrar, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jBinsertar, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jBConsultarID)
+                            .addComponent(jBConsultarTodos)
+                            .addComponent(jBActualizar)))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 375, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(19, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(jTid, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jBinsertar))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(21, 21, 21)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel2)
-                            .addComponent(jBInsertarButton)))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jTid, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel3)
-                        .addComponent(jTCodeAlfaNum, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jBborrarButton))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel1)
-                            .addComponent(jTCapUnidades, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(14, 14, 14)
-                        .addComponent(jConsultarIdButton)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel2)
+                            .addComponent(jTcodigoAlfanumerico, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel3)
+                            .addComponent(jTcapacidadUnidades, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jBBorrar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jBConsultarID)))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(7, 7, 7)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel4)
+                            .addComponent(jCdataCenter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jBConsultarTodos)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jConsultarTodosButton)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jActualizarButton)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jBActualizar)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
@@ -207,13 +295,62 @@ public class RackGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTidActionPerformed
 
-    private void jBborrarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBborrarButtonActionPerformed
+    private void jTcodigoAlfanumericoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTcodigoAlfanumericoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jBborrarButtonActionPerformed
+    }//GEN-LAST:event_jTcodigoAlfanumericoActionPerformed
 
-    private void jActualizarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jActualizarButtonActionPerformed
+    private void jTcapacidadUnidadesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTcapacidadUnidadesActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jActualizarButtonActionPerformed
+    }//GEN-LAST:event_jTcapacidadUnidadesActionPerformed
+
+    private void jBinsertarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBinsertarActionPerformed
+        // TODO add your handling code here:
+        insertarDatos();
+    }//GEN-LAST:event_jBinsertarActionPerformed
+
+    private void jBConsultarTodosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBConsultarTodosActionPerformed
+        // TODO add your handling code here:
+        contRack.consultarTodos();
+        insertarJTable();
+        JOptionPane.showMessageDialog(rootPane, "Racks listados en la tabla.");
+    }//GEN-LAST:event_jBConsultarTodosActionPerformed
+
+    private void jBBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBBorrarActionPerformed
+        // TODO add your handling code here:
+        try {
+            borrarDatos(Integer.parseInt(jTid.getText().trim()));
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(rootPane, "Ingrese un ID válido.");
+        }
+    }//GEN-LAST:event_jBBorrarActionPerformed
+
+    private void jBConsultarIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBConsultarIDActionPerformed
+        // TODO add your handling code here:
+        try {
+            consultarID(Integer.parseInt(jTid.getText().trim()));
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(rootPane, "Ingrese un ID válido.");
+        }
+    }//GEN-LAST:event_jBConsultarIDActionPerformed
+
+    private void jBActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBActualizarActionPerformed
+        // TODO add your handling code here:
+        try {
+            actualizarDatos(Integer.parseInt(jTid.getText().trim()));
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(rootPane, "Ingrese un ID válido.");
+        }
+    }//GEN-LAST:event_jBActualizarActionPerformed
+
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+        // TODO add your handling code here:
+        int fila = jTable1.getSelectedRow();
+        if (fila != -1) {
+            jTid.setText(model.getValueAt(fila, 0).toString());
+            jTcodigoAlfanumerico.setText(model.getValueAt(fila, 1).toString());
+            jTcapacidadUnidades.setText(model.getValueAt(fila, 2).toString());
+        }
+    }//GEN-LAST:event_jTable1MouseClicked
 
     /**
      * @param args the command line arguments
@@ -241,18 +378,20 @@ public class RackGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jActualizarButton;
-    private javax.swing.JButton jBInsertarButton;
-    private javax.swing.JButton jBborrarButton;
-    private javax.swing.JButton jConsultarIdButton;
-    private javax.swing.JButton jConsultarTodosButton;
+    private javax.swing.JButton jBActualizar;
+    private javax.swing.JButton jBBorrar;
+    private javax.swing.JButton jBConsultarID;
+    private javax.swing.JButton jBConsultarTodos;
+    private javax.swing.JButton jBinsertar;
+    private javax.swing.JComboBox<String> jCdataCenter;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField jTCapUnidades;
-    private javax.swing.JTextField jTCodeAlfaNum;
     private javax.swing.JTable jTable1;
+    private javax.swing.JTextField jTcapacidadUnidades;
+    private javax.swing.JTextField jTcodigoAlfanumerico;
     private javax.swing.JTextField jTid;
     // End of variables declaration//GEN-END:variables
 }
