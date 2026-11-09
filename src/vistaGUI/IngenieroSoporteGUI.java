@@ -43,7 +43,7 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
     
     private void insertarJTable() {  
         model.setRowCount(0); // Limpiar filas viejas
-        for (IngenieroSoporte ing : controladorIngenieroSoporte.getArregloIngenieros()) {
+        for (IngenieroSoporte ing : controladorIngenieroSoporte.arregloIngenieros) {
             data[0] = ing.getId();
             data[1] = ing.getNombre();
             data[2] = ing.getApellido();
