@@ -11,7 +11,7 @@ import modelo.IngenieroSoporte;
  */
 public class ControladorIngenieroSoporte implements ICRUD {
 
-    private static ArrayList<IngenieroSoporte> arregloIngenieros = new ArrayList<>(); //private
+    public static ArrayList<IngenieroSoporte> arregloIngenieros = new ArrayList<>(); //private
 
     @Override
     public boolean insertar(Object obj) {
