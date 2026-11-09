@@ -14,7 +14,7 @@ public class PaisGUI extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DispositivosRedGUI.class.getName());
 
 
-    ControladorPais contPais;
+    ControladorPais contPais; //se añade acá 
     Pais paisObj;
     Object[] data = new Object[4];
     DefaultTableModel model;
@@ -188,6 +188,7 @@ public class PaisGUI extends javax.swing.JFrame {
         jLabeListaCiudades.setText("Lista Ciudades");
 
         jTid.setText("0");
+        jTid.addActionListener(this::jTidActionPerformed);
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -344,6 +345,10 @@ public class PaisGUI extends javax.swing.JFrame {
             }
 
     }//GEN-LAST:event_jBActualizarButtonActionPerformed
+
+    private void jTidActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTidActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTidActionPerformed
 
     /**
      * @param args the command line arguments

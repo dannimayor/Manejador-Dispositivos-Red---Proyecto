@@ -55,7 +55,7 @@ public class DataCenterGUI extends javax.swing.JFrame {
         for (DataCenter dc : controlDC.getListaDataCenters()) {
             data[0] = dc.getIdDataCenter();
             data[1] = dc.getNombre();
-            data[2] = "Racks: " + dc.getListaRacks().size(); // Muestra cuántos racks tiene
+            data[2] = "Racks: " + dc.getListaRacks(); // Muestra cuántos racks tiene
 
             model.addRow(data);
         }

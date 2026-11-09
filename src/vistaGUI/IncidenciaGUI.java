@@ -29,6 +29,8 @@ public class IncidenciaGUI extends javax.swing.JFrame {
          contInc = new ControladorIncidencia();
          data = new Object[8];
          model = (DefaultTableModel) jTable.getModel();
+         insertarDatosDefecto();
+         insertarJTable();
     }
     private void insertarDatosDefecto() {
         contInc.insertar(new Incidencia(1, "ERR-500", "Fallo de conexión en Switch", "Crítico", "19/10/2026", "ABIERTA", 10, 101));
