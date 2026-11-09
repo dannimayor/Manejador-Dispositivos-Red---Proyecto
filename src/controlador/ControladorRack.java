@@ -11,7 +11,7 @@ import modelo.Rack;
  */
 public class ControladorRack implements ICRUD {
 
-    private static ArrayList<Rack> arregloRacks = new ArrayList<>(); 
+    public static ArrayList<Rack> arregloRacks = new ArrayList<>(); 
 
     @Override
     public boolean insertar(Object obj) {
