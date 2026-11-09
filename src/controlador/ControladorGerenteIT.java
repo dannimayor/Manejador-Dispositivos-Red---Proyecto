@@ -113,4 +113,9 @@ public class ControladorGerenteIT implements ICRUD {
         }
         return true;
     }
+
+    public ArrayList<GerenteIT> getArregloGerentes() {
+        return arregloGerentes;
+    }
+    
 }
