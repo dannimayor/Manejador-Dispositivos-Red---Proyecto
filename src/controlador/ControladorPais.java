@@ -95,6 +95,7 @@ public class ControladorPais implements ICRUD {
     }
 
     // --- ALGORITMO QUICKSORT ---
+    @Override
     public void quickSort(int bajo, int alto, boolean descendente) {
         if (bajo < alto) {
             int pi = particion(bajo, alto, descendente);
@@ -123,6 +124,7 @@ public class ControladorPais implements ICRUD {
     }
 
     // --- ALGORITMO MERGESORT ---
+    @Override
     public void mergeSort(int izquierda, int derecha, boolean descendente) {
         if (izquierda < derecha) {
             int medio = izquierda + (derecha - izquierda) / 2;

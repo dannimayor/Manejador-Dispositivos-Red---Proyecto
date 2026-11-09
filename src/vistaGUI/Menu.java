@@ -11,8 +11,10 @@ public class Menu extends javax.swing.JFrame {
     /**
      * Creates new form Menu
      */
-    public Menu() {
+    private String tipoUsuario;
+    public Menu(String tipoUsuario) {
         initComponents();
+        this.tipoUsuario = tipoUsuario;
     }
 
     /**
@@ -100,7 +102,24 @@ public class Menu extends javax.swing.JFrame {
     private void ManejadorDispositivosDeRedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManejadorDispositivosDeRedActionPerformed
         // TODO add your handling code here:
         DispositivosRedGUI objDRg = new DispositivosRedGUI();
-        objDRg.setVisible(true);
+        if(tipoUsuario.equals("Gerente TI"))
+        {
+           
+            objDRg.getjBActualizarButton().setVisible(false);
+            objDRg.getjBborrarButton().setEnabled(false);
+            objDRg.getjButton1().setEnabled(false);
+            objDRg.setVisible(true);
+          
+        }else if(tipoUsuario.equals("Ing de Soporte")){
+            objDRg.getjBborrarButton().setEnabled(false);
+            objDRg.setVisible(true);
+        } else if (tipoUsuario.equals("Administrador")){
+            objDRg.setVisible(true);
+            
+        }
+            
+        
+                
         
     }//GEN-LAST:event_ManejadorDispositivosDeRedActionPerformed
 
@@ -170,7 +189,7 @@ public class Menu extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Menu().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new Menu("Administrador").setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

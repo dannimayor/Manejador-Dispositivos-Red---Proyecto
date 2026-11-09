@@ -33,9 +33,6 @@
       </Layout>
     </Container>
   </NonVisualComponents>
-  <Properties>
-    <Property name="defaultCloseOperation" type="int" value="3"/>
-  </Properties>
   <SyntheticProperties>
     <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
     <SyntheticProperty name="generateCenter" type="boolean" value="false"/>
@@ -57,24 +54,7 @@
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="1" attributes="0">
               <EmptySpace pref="20" max="32767" attributes="0"/>
-              <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                  <Group type="102" attributes="0">
-                      <Component id="jLabelid" min="-2" pref="43" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="76" max="-2" attributes="0"/>
-                      <Component id="jTid" min="-2" pref="79" max="-2" attributes="0"/>
-                  </Group>
-                  <Component id="jScrollPane1" min="-2" pref="617" max="-2" attributes="0"/>
-                  <Group type="102" alignment="0" attributes="0">
-                      <Group type="103" groupAlignment="1" attributes="0">
-                          <Component id="jLabelidIngenieroAtendio" alignment="1" min="-2" pref="140" max="-2" attributes="0"/>
-                          <Component id="jLabelidDispositivoAfectado" alignment="0" min="-2" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jTIdDispositivo" min="-2" pref="79" max="-2" attributes="0"/>
-                          <Component id="jTIdIngeniero" min="-2" pref="79" max="-2" attributes="0"/>
-                      </Group>
-                  </Group>
+              <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
@@ -96,7 +76,7 @@
                                   <Group type="102" attributes="0">
                                       <EmptySpace min="-2" pref="272" max="-2" attributes="0"/>
                                       <Component id="jBConsultariDButton" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace min="-2" pref="39" max="-2" attributes="0"/>
+                                      <EmptySpace min="-2" pref="45" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" alignment="1" attributes="0">
                                       <EmptySpace max="32767" attributes="0"/>
@@ -108,12 +88,16 @@
                                                       <Component id="jBborrarButton" alignment="1" min="-2" pref="83" max="-2" attributes="0"/>
                                                       <Component id="jButton1" alignment="1" min="-2" pref="83" max="-2" attributes="0"/>
                                                   </Group>
-                                                  <EmptySpace min="-2" pref="64" max="-2" attributes="0"/>
+                                                  <EmptySpace min="-2" pref="70" max="-2" attributes="0"/>
                                               </Group>
                                               <Group type="102" alignment="1" attributes="0">
                                                   <Component id="jBActualizarButton" min="-2" pref="132" max="-2" attributes="0"/>
-                                                  <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
+                                                  <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
                                               </Group>
+                                          </Group>
+                                          <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
+                                              <Component id="jButtonQuickSort" alignment="0" max="32767" attributes="0"/>
+                                              <Component id="JbMergeSort" alignment="0" pref="132" max="32767" attributes="0"/>
                                           </Group>
                                       </Group>
                                   </Group>
@@ -125,12 +109,33 @@
                                   <Component id="jTFecha" min="-2" pref="79" max="-2" attributes="0"/>
                                   <Component id="jCBEstado" alignment="0" min="-2" pref="95" max="-2" attributes="0"/>
                               </Group>
-                              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0"/>
                           </Group>
                       </Group>
                   </Group>
+                  <Group type="102" attributes="0">
+                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Component id="jLabelid" min="-2" pref="43" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="76" max="-2" attributes="0"/>
+                              <Component id="jTid" min="-2" pref="79" max="-2" attributes="0"/>
+                          </Group>
+                          <Component id="jScrollPane1" min="-2" pref="617" max="-2" attributes="0"/>
+                          <Group type="102" alignment="0" attributes="0">
+                              <Group type="103" groupAlignment="1" attributes="0">
+                                  <Component id="jLabelidIngenieroAtendio" alignment="1" min="-2" pref="140" max="-2" attributes="0"/>
+                                  <Component id="jLabelidDispositivoAfectado" alignment="0" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="jTIdDispositivo" min="-2" pref="79" max="-2" attributes="0"/>
+                                  <Component id="jTIdIngeniero" min="-2" pref="79" max="-2" attributes="0"/>
+                              </Group>
+                          </Group>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                  </Group>
               </Group>
-              <EmptySpace max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -183,13 +188,15 @@
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="jLabelFecha" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="jTFecha" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="JbMergeSort" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="jLabelestado" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="jCBEstado" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="jButtonQuickSort" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="35" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="jLabelidDispositivoAfectado" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="jTIdDispositivo" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -418,6 +425,22 @@
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton1ActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="JbMergeSort">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="MergeSort"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="JbMergeSortActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="jButtonQuickSort">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="QuickSort"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButtonQuickSortActionPerformed"/>
       </Events>
     </Component>
   </SubComponents>

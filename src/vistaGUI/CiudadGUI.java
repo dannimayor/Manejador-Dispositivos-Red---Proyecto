@@ -1,0 +1,427 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to character this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package vistaGUI;
+
+import controlador.ControladorCiudad;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import modelo.Ciudad;
+import modelo.Pais;
+
+/**
+ * Interfaz Gráfica para la gestión de Ciudades.
+ * 
+ * @author Nikol Daniela
+ */
+public class CiudadGUI extends javax.swing.JFrame {
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CiudadGUI.class.getName());
+
+    ControladorCiudad contCiudad;
+    Ciudad ciudadObj;
+    Object[] data = new Object[3];
+    DefaultTableModel model;
+
+    /**
+     * Creates new form CiudadGUI
+     */
+    public CiudadGUI() {
+        initComponents();
+        this.setLocationRelativeTo(null); // Centra la pantalla
+
+        contCiudad = new ControladorCiudad();
+        data = new Object[3];
+        model = (DefaultTableModel) jTable1.getModel();
+
+        insertarDatosDefecto();
+        insertarJTable();
+    }
+
+    private void insertarDatosDefecto() {
+        Pais paisBrasil = new Pais(1, "Brasil", "BRA");
+        Pais paisColombia = new Pais(2, "Colombia", "COL");
+        Pais paisArgentina = new Pais(3, "Argentina", "ARG");
+
+        contCiudad.insertar(new Ciudad(61, "Brasilia", paisBrasil));
+        contCiudad.insertar(new Ciudad(10, "Bogotá", paisColombia));
+        contCiudad.insertar(new Ciudad(80, "Buenos Aires", paisArgentina));
+    }
+
+    private void insertarJTable() {
+        model.setRowCount(0);
+
+        for (Ciudad c : contCiudad.getListaCiudades()) {
+            data[0] = c.getIdCiudad();
+            data[1] = c.getNombre();
+            
+            if (c.getP() != null) {
+                data[2] = c.getP().getNombre();
+            } else {
+                data[2] = "Sin país";
+            }
+
+            model.addRow(data);
+        }
+        jTable1.setModel(model);
+    }
+
+    private void insertarDatos() {
+        try {
+            ciudadObj = new Ciudad();
+            ciudadObj.setIdCiudad(Integer.parseInt(jTiD.getText().trim()));
+            ciudadObj.setNombre(jTNombre.getText().trim());
+
+            Pais pAsociado = new Pais();
+            pAsociado.setNombre(jCPais.getSelectedItem().toString());
+            ciudadObj.setP(pAsociado);
+
+            if (contCiudad.insertar(ciudadObj)) {
+                insertarJTable();
+                limpiarCampos();
+                JOptionPane.showMessageDialog(rootPane, "Ciudad insertada con éxito");
+            } else {
+                JOptionPane.showMessageDialog(rootPane, "ID repetido, no se puede insertar");
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(rootPane, "El ID debe ser un número entero válido.");
+        }
+    }
+
+    private void consultarID(int id) {
+        Ciudad objetoProvisional = new Ciudad();
+        objetoProvisional.setIdCiudad(id);
+
+        Object resultado = contCiudad.consultarUno(objetoProvisional);
+
+        if (resultado != null) {
+            Ciudad c = (Ciudad) resultado;
+            jTiD.setText(String.valueOf(c.getIdCiudad()));
+            jTNombre.setText(c.getNombre());
+            
+            if (c.getP() != null) {
+                jCPais.setSelectedItem(c.getP().getNombre());
+            }
+
+            JOptionPane.showMessageDialog(rootPane, "Ciudad consultada con éxito");
+        } else {
+            JOptionPane.showMessageDialog(rootPane, "Ciudad NO encontrada, inténtelo nuevamente");
+        }
+    }
+
+    private void actualizarDatos(int id) {
+        try {
+            Ciudad ciudadModificada = new Ciudad();
+            ciudadModificada.setIdCiudad(id);
+            ciudadModificada.setNombre(jTNombre.getText().trim());
+
+            Pais pAsociado = new Pais();
+            pAsociado.setNombre(jCPais.getSelectedItem().toString());
+            ciudadModificada.setP(pAsociado);
+
+            Object resultado = contCiudad.update(ciudadModificada);
+
+            if (resultado != null) {
+                insertarJTable();
+                limpiarCampos();
+                JOptionPane.showMessageDialog(rootPane, "Ciudad actualizada con éxito en el sistema.");
+            } else {
+                JOptionPane.showMessageDialog(rootPane, "No se pudo actualizar. Asegúrese de que el ID exista.");
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Error al actualizar los datos.");
+        }
+    }
+
+    private void borrarDatos(int id) {
+        Ciudad objetoProvisional = new Ciudad();
+        objetoProvisional.setIdCiudad(id);
+
+        boolean borrar = contCiudad.borrar(objetoProvisional);
+
+        if (borrar) {
+            insertarJTable();
+            limpiarCampos();
+            JOptionPane.showMessageDialog(rootPane, "Ciudad eliminada con éxito");
+        } else {
+            JOptionPane.showMessageDialog(rootPane, "Ciudad NO encontrada, inténtelo nuevamente");
+        }
+    }
+
+    private void consultarTodos() {
+        contCiudad.consultarTodos();
+        insertarJTable();
+        JOptionPane.showMessageDialog(rootPane, "Se han listado todas las ciudades en la tabla.");
+    }
+
+    private void limpiarCampos() {
+        jTiD.setText("0");
+        jTNombre.setText("");
+        jCPais.setSelectedIndex(0);
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jTiD = new javax.swing.JTextField();
+        jTNombre = new javax.swing.JTextField();
+        jLabel3 = new javax.swing.JLabel();
+        jCPais = new javax.swing.JComboBox<>();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jBinsertarButton = new javax.swing.JButton();
+        jBborrarButton = new javax.swing.JButton();
+        jBConsultariDButton = new javax.swing.JButton();
+        jBConsultarTodosButton = new javax.swing.JButton();
+        jBActualizarButton = new javax.swing.JButton();
+        jButtonMergeSort = new javax.swing.JButton();
+        jButtonQuickSort = new javax.swing.JButton();
+
+        jLabel1.setText("ID");
+
+        jLabel2.setText("Nombre");
+
+        jTiD.setText("0");
+
+        jLabel3.setText("Pais");
+
+        jCPais.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "ID", "Nombre", "Pais"
+            }
+        ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(jTable1);
+
+        jBinsertarButton.setText("Insertar");
+        jBinsertarButton.addActionListener(this::jBinsertarButtonActionPerformed);
+
+        jBborrarButton.setText("Borrar");
+        jBborrarButton.addActionListener(this::jBborrarButtonActionPerformed);
+
+        jBConsultariDButton.setText("Consultar ID");
+        jBConsultariDButton.addActionListener(this::jBConsultariDButtonActionPerformed);
+
+        jBConsultarTodosButton.setText("Consultar Todos");
+        jBConsultarTodosButton.addActionListener(this::jBConsultarTodosButtonActionPerformed);
+
+        jBActualizarButton.setText("Actualizar");
+        jBActualizarButton.addActionListener(this::jBActualizarButtonActionPerformed);
+
+        jButtonMergeSort.setText("MergeSort");
+        jButtonMergeSort.addActionListener(this::jButtonMergeSortActionPerformed);
+
+        jButtonQuickSort.setText("QuickSort");
+        jButtonQuickSort.addActionListener(this::jButtonQuickSortActionPerformed);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                .addGap(6, 6, 6))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jBActualizarButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jButtonMergeSort, javax.swing.GroupLayout.DEFAULT_SIZE, 114, Short.MAX_VALUE)
+                            .addComponent(jButtonQuickSort, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(19, 19, 19)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jCPais, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTiD, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 122, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jBConsultariDButton)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addGap(25, 25, 25)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jBborrarButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jBinsertarButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jBConsultarTodosButton)))
+                .addGap(41, 41, 41))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(23, 23, 23)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(jTiD, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jBinsertarButton))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(jTNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jBborrarButton))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jCPais, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3)
+                    .addComponent(jBConsultariDButton))
+                .addGap(18, 18, 18)
+                .addComponent(jBConsultarTodosButton)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jBActualizarButton)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButtonMergeSort)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButtonQuickSort)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 58, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void jBActualizarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBActualizarButtonActionPerformed
+        // TODO add your handling code here:
+        try {
+            int idAActualizar = Integer.parseInt(jTiD.getText().trim());
+            actualizarDatos(idAActualizar);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(rootPane, "Por favor, ingrese un número de ID válido para poder actualizar.");
+        }
+    }//GEN-LAST:event_jBActualizarButtonActionPerformed
+
+    private void jBinsertarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBinsertarButtonActionPerformed
+        // TODO add your handling code here:
+        insertarDatos();
+        
+    }//GEN-LAST:event_jBinsertarButtonActionPerformed
+
+    private void jBborrarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBborrarButtonActionPerformed
+        // TODO add your handling code here:
+        try {
+            int idABorrar = Integer.parseInt(jTiD.getText().trim());
+            borrarDatos(idABorrar);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(rootPane, "¡Error! Debes ingresar un número válido en el campo ID.");
+        }
+    }//GEN-LAST:event_jBborrarButtonActionPerformed
+
+    private void jBConsultariDButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBConsultariDButtonActionPerformed
+        // TODO add your handling code here:
+        try {
+            int idABuscar = Integer.parseInt(jTiD.getText().trim());
+            consultarID(idABuscar);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(rootPane, "¡Error! Debes ingresar un número válido en el campo ID.");
+        }
+    }//GEN-LAST:event_jBConsultariDButtonActionPerformed
+
+    private void jBConsultarTodosButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBConsultarTodosButtonActionPerformed
+        // TODO add your handling code here:
+        consultarTodos();
+    }//GEN-LAST:event_jBConsultarTodosButtonActionPerformed
+
+    private void jButtonMergeSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonMergeSortActionPerformed
+        // TODO add your handling code here:
+        if (contCiudad.getListaCiudades().isEmpty()) {
+            JOptionPane.showMessageDialog(rootPane, "No hay ciudades registradas para ordenar.");
+            return;
+        }
+        contCiudad.mergeSort(0, contCiudad.getListaCiudades().size() - 1, false);
+        insertarJTable();
+        JOptionPane.showMessageDialog(rootPane, "Ciudades ordenadas exitosamente usando MergeSort.");
+    }//GEN-LAST:event_jButtonMergeSortActionPerformed
+
+    private void jButtonQuickSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonQuickSortActionPerformed
+        // TODO add your handling code here:
+        if (contCiudad.getListaCiudades().isEmpty()) {
+            JOptionPane.showMessageDialog(rootPane, "No hay ciudades registradas para ordenar.");
+            return;
+        }
+        contCiudad.quickSort(0, contCiudad.getListaCiudades().size() - 1, false);
+        insertarJTable();
+        JOptionPane.showMessageDialog(rootPane, "Ciudades ordenadas exitosamente usando QuickSort.");
+    }//GEN-LAST:event_jButtonQuickSortActionPerformed
+
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+        // TODO add your handling code here:
+        int fila = jTable1.getSelectedRow();
+        if (fila != -1) {
+            int idSel = Integer.parseInt(model.getValueAt(fila, 0).toString());
+            consultarID(idSel);
+        }
+    }//GEN-LAST:event_jTable1MouseClicked
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new CiudadGUI().setVisible(true));
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jBActualizarButton;
+    private javax.swing.JButton jBConsultarTodosButton;
+    private javax.swing.JButton jBConsultariDButton;
+    private javax.swing.JButton jBborrarButton;
+    private javax.swing.JButton jBinsertarButton;
+    private javax.swing.JButton jButtonMergeSort;
+    private javax.swing.JButton jButtonQuickSort;
+    private javax.swing.JComboBox<String> jCPais;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextField jTNombre;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JTextField jTiD;
+    // End of variables declaration//GEN-END:variables
+}

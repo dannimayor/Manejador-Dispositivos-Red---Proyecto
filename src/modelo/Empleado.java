@@ -11,6 +11,7 @@ public abstract class Empleado implements Comparable<Empleado> {
     protected String apellido;
     protected String telefono;
     protected String correoCorporativo;
+    public String contrasena;
 
     public Empleado(int id, String nombre, String apellido, String telefono, String correoCorporativo) {
         this.id = id;

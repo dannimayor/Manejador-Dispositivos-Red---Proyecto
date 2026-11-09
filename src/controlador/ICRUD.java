@@ -19,6 +19,8 @@ public interface ICRUD {
     public boolean borrar (Object obj); //D
     public void ordenar (); //D
     public boolean ordenar (boolean descendente); //D
+    public void quickSort(int bajo, int alto, boolean descendente);
+    public void mergeSort(int izquierda, int derecha, boolean descendente);
     
     
     

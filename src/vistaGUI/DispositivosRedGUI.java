@@ -1,6 +1,7 @@
 package vistaGUI;
 
 import controlador.ControladorDispRed;
+import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.DispositivosRed;
@@ -211,12 +212,12 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
         jTable1 = new javax.swing.JTable();
         jComboBoxTipo = new javax.swing.JComboBox<>();
         jComboBoxMarca = new javax.swing.JComboBox<>();
+        jButtonMergeSort = new javax.swing.JButton();
+        jButtonQuickSort = new javax.swing.JButton();
 
         jLabel8.setText("jLabel8");
 
         jLabel11.setText("Tipo");
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -305,6 +306,12 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
 
         jComboBoxMarca.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Huawei", "Cisco", "TP-Link", "Dell", "Ubiquiti" }));
 
+        jButtonMergeSort.setText("MergeSort");
+        jButtonMergeSort.addActionListener(this::jButtonMergeSortActionPerformed);
+
+        jButtonQuickSort.setText("QuickSort");
+        jButtonQuickSort.addActionListener(this::jButtonQuickSortActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -369,13 +376,15 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
                                     .addComponent(jBborrarButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                 .addGap(82, 82, 82))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jBActualizarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addComponent(jButtonQuickSort, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jButtonMergeSort, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jBActualizarButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(jBConsultarTodosButton, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(44, 44, 44))))))
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 633, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addComponent(jScrollPane1)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -395,7 +404,11 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(jBConsultarTodosButton)
                         .addGap(18, 18, 18)
-                        .addComponent(jBActualizarButton))
+                        .addComponent(jBActualizarButton)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jButtonMergeSort)
+                        .addGap(10, 10, 10)
+                        .addComponent(jButtonQuickSort))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(30, 30, 30)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -433,8 +446,8 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel12)
                             .addComponent(jComboBoxTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 415, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 177, Short.MAX_VALUE))
         );
 
@@ -512,10 +525,53 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(rootPane, "¡Error! Debes ingresar un número válido en el campo ID.");
 }
 
-    
-
-
     }//GEN-LAST:event_jBborrarButtonActionPerformed
+
+    private void jButtonMergeSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonMergeSortActionPerformed
+        // TODO add your handling code here:
+        if (contDR.arreglodisp.isEmpty()) {
+            JOptionPane.showMessageDialog(rootPane, "No hay dispositivos registrados para ordenar.");
+            return;
+        }
+        contDR.mergeSort(0, contDR.arreglodisp.size() - 1, false);
+        insertarJTable();
+        JOptionPane.showMessageDialog(rootPane, "Dispositivos ordenados exitosamente usando MergeSort.");
+    }//GEN-LAST:event_jButtonMergeSortActionPerformed
+
+    private void jButtonQuickSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonQuickSortActionPerformed
+        // TODO add your handling code here:
+        if (contDR.arreglodisp.isEmpty()) {
+            JOptionPane.showMessageDialog(rootPane, "No hay dispositivos registrados para ordenar.");
+            return;
+        }
+        contDR.quickSort(0, contDR.arreglodisp.size() - 1, false);
+        insertarJTable();
+        JOptionPane.showMessageDialog(rootPane, "Dispositivos ordenados exitosamente usando QuickSort.");
+    }//GEN-LAST:event_jButtonQuickSortActionPerformed
+
+    public JButton getjBActualizarButton() {
+        return jBActualizarButton;
+    }
+
+    public void setjBActualizarButton(JButton jBActualizarButton) {
+        this.jBActualizarButton = jBActualizarButton;
+    }
+
+    public JButton getjBborrarButton() {
+        return jBborrarButton;
+    }
+
+    public void setjBborrarButton(JButton jBborrarButton) {
+        this.jBborrarButton = jBborrarButton;
+    }
+
+    public JButton getjButton1() {
+        return jButton1;
+    }
+
+    public void setjButton1(JButton jButton1) {
+        this.jButton1 = jButton1;
+    }
 
     /**
      * @param args the command line arguments
@@ -548,6 +604,8 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
     private javax.swing.JButton jBConsultariDButton;
     private javax.swing.JButton jBborrarButton;
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButtonMergeSort;
+    private javax.swing.JButton jButtonQuickSort;
     private javax.swing.JComboBox<String> jCEstado;
     private javax.swing.JComboBox<String> jComboBoxMarca;
     private javax.swing.JComboBox<String> jComboBoxTipo;

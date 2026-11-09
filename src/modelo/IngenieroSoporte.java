@@ -47,7 +47,7 @@ public class IngenieroSoporte extends Empleado {
 
     @Override
     public String toString() {
-        return "IngenieroSoporte{" + "id=" + getId() + ", nombre=" + getNombre() + ", apellido=" + getApellido() + ", telefono=" + getTelefono() + ", correoCorporativo=" + getCorreoCorporativo() + ", especialidad=" + especialidad + ", salario=" + salario + ", turno=" + turno + '}';
+        return "IngenieroSoporte{" + "id=" + getId() + ", Contrasena=" +super.contrasena +", nombre=" + getNombre() + ", apellido=" + getApellido() + ", telefono=" + getTelefono() + ", correoCorporativo=" + getCorreoCorporativo() + ", especialidad=" + especialidad + ", salario=" + salario + ", turno=" + turno + '}';
     }
 
     @Override

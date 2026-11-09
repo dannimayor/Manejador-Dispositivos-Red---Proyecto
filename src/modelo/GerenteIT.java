@@ -7,12 +7,12 @@ package modelo;
 public class GerenteIT extends Empleado {
 
     private String nivelAcceso;
-    private String contrasena;
+    //private String contrasena;
 
     public GerenteIT(int id, String nombre, String apellido, String telefono, String correoCorporativo, String nivelAcceso, String contrasena) {
         super(id, nombre, apellido, telefono, correoCorporativo);
         this.nivelAcceso = nivelAcceso;
-        this.contrasena = contrasena;
+        super.contrasena = contrasena;
     }
 
     public GerenteIT() {

@@ -5,6 +5,7 @@
 package vistaGUI;
 
 import controlador.ControladorGerenteIT;
+import javax.swing.JButton;
 import javax.swing.table.DefaultTableModel;
 import modelo.GerenteIT;
 
@@ -37,8 +38,10 @@ public class GerenteITGUI extends javax.swing.JFrame {
     }
     
     private void cargarDatosDefecto() {
-        controlGerente.insertar(new GerenteIT(1, "Carlos", "Gómez", "3001234567", "carlos.gomez@empresa.com", "Alto", "Admin123"));
-        controlGerente.insertar(new GerenteIT(2, "Ana", "Martínez", "3109876543", "ana.martinez@empresa.com", "Medio", "Pass456"));
+        GerenteIT gg1 = new GerenteIT(1, "Carlos", "Gómez", "3001234567", "carlos.gomez@empresa.com", "Alto", "Admin123");
+        controlGerente.insertar(gg1);
+        GerenteIT gg2 =  new GerenteIT(2, "Ana", "Martínez", "3109876543", "ana.martinez@empresa.com", "Medio", "Pass456");
+        controlGerente.insertar(gg2);
     }
     
     private void insertarJTable() {  
@@ -176,12 +179,12 @@ public class GerenteITGUI extends javax.swing.JFrame {
         jBActualizar = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        jButtonMergeSort = new javax.swing.JButton();
+        jButtonQuickSort = new javax.swing.JButton();
 
         jButton4.setText("jButton1");
 
         jButton6.setText("jButton1");
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jLabel1.setText("ID");
 
@@ -244,6 +247,12 @@ public class GerenteITGUI extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(jTable1);
 
+        jButtonMergeSort.setText("MergeSort");
+        jButtonMergeSort.addActionListener(this::jButtonMergeSortActionPerformed);
+
+        jButtonQuickSort.setText("QuickSort");
+        jButtonQuickSort.addActionListener(this::jButtonQuickSortActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -252,14 +261,10 @@ public class GerenteITGUI extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 580, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGroup(layout.createSequentialGroup()
-                                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGap(83, 83, 83)
-                                    .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                     .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -293,12 +298,21 @@ public class GerenteITGUI extends javax.swing.JFrame {
                                 .addComponent(jBActualizar))))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 580, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(83, 83, 83)
+                                    .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                 .addComponent(jLabel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jButtonQuickSort, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButtonMergeSort, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -331,12 +345,15 @@ public class GerenteITGUI extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
-                    .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButtonMergeSort))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel7)
-                    .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButtonQuickSort)))
+                .addGap(19, 19, 19)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -397,6 +414,30 @@ public class GerenteITGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jTable1MouseClicked
 
+    private void jButtonMergeSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonMergeSortActionPerformed
+        // TODO add your handling code here:
+        if (controlGerente.arregloGerentes.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, "No hay gerentes registrados para ordenar.");
+            return;
+        }
+        // Llama a mergeSort (izquierda, derecha, ascendente=false)
+        controlGerente.mergeSort(0, controlGerente.arregloGerentes.size() - 1, false);
+        insertarJTable();
+        javax.swing.JOptionPane.showMessageDialog(rootPane, "Gerentes ordenados exitosamente usando MergeSort.");
+    }//GEN-LAST:event_jButtonMergeSortActionPerformed
+
+    private void jButtonQuickSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonQuickSortActionPerformed
+        // TODO add your handling code here:
+        if (controlGerente.arregloGerentes.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, "No hay gerentes registrados para ordenar.");
+            return;
+        }
+        // Llama a quickSort (bajo, alto, descendente=false)
+        controlGerente.quickSort(0, controlGerente.arregloGerentes.size() - 1, false);
+        insertarJTable();
+        javax.swing.JOptionPane.showMessageDialog(rootPane, "Gerentes ordenados exitosamente usando QuickSort.");
+    }//GEN-LAST:event_jButtonQuickSortActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -422,6 +463,62 @@ public class GerenteITGUI extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new GerenteITGUI().setVisible(true));
     }
 
+    public JButton getjBActualizar() {
+        return jBActualizar;
+    }
+
+    public void setjBActualizar(JButton jBActualizar) {
+        this.jBActualizar = jBActualizar;
+    }
+
+    public JButton getjBBorrar() {
+        return jBBorrar;
+    }
+
+    public void setjBBorrar(JButton jBBorrar) {
+        this.jBBorrar = jBBorrar;
+    }
+
+    public JButton getjBConsultarID() {
+        return jBConsultarID;
+    }
+
+    public void setjBConsultarID(JButton jBConsultarID) {
+        this.jBConsultarID = jBConsultarID;
+    }
+
+    public JButton getjBConsultarTodos() {
+        return jBConsultarTodos;
+    }
+
+    public void setjBConsultarTodos(JButton jBConsultarTodos) {
+        this.jBConsultarTodos = jBConsultarTodos;
+    }
+
+    public JButton getjBInsertar() {
+        return jBInsertar;
+    }
+
+    public void setjBInsertar(JButton jBInsertar) {
+        this.jBInsertar = jBInsertar;
+    }
+
+    public JButton getjButton4() {
+        return jButton4;
+    }
+
+    public void setjButton4(JButton jButton4) {
+        this.jButton4 = jButton4;
+    }
+
+    public JButton getjButton6() {
+        return jButton6;
+    }
+
+    public void setjButton6(JButton jButton6) {
+        this.jButton6 = jButton6;
+    }
+   
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jBActualizar;
     private javax.swing.JButton jBBorrar;
@@ -430,6 +527,8 @@ public class GerenteITGUI extends javax.swing.JFrame {
     private javax.swing.JButton jBInsertar;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton6;
+    private javax.swing.JButton jButtonMergeSort;
+    private javax.swing.JButton jButtonQuickSort;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

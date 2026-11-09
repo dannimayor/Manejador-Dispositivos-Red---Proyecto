@@ -4,6 +4,8 @@
  */
 package vistaGUI;
 
+import controlador.*;
+import javax.swing.JOptionPane;
 import modelo.GerenteIT;
 import modelo.IngenieroSoporte;
 
@@ -20,11 +22,32 @@ public class Autentificacion extends javax.swing.JFrame {
      */
     IngenieroSoporte ingenieroSopor;
     GerenteIT gerenteIt;
+    ControladorGerenteIT controlGerente;
+    ControladorIngenieroSoporte controlSoporte;
     public Autentificacion() {
         initComponents();
+        controlGerente = new ControladorGerenteIT();
+        controlSoporte = new ControladorIngenieroSoporte();
+        datosUsuarios();
         
         
     }
+    
+    private void datosUsuarios(){
+        
+        GerenteIT gg1 = new GerenteIT(12, "Carlos", "Gómez", "3001234567", "carlos.gomez@empresa.com", "Alto", "Admin123");
+        controlGerente.insertar(gg1);
+        GerenteIT gg2 =  new GerenteIT(21, "Ana", "Martínez", "3109876543", "ana.martinez@empresa.com", "Medio", "Pass456");
+        controlGerente.insertar(gg2);
+        
+        IngenieroSoporte ing = new IngenieroSoporte(13, "Pepito", "Jimenez", "320999999", "pepito@gmail.com", "Tecnico Router", 2000000, "Diurno");
+        ing.contrasena = "Ing123";
+        controlSoporte.insertar(ing);
+        
+        controlGerente.consultarTodos();
+        controlSoporte.consultarTodos();
+    }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -55,6 +78,7 @@ public class Autentificacion extends javax.swing.JFrame {
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jComboBoxTipoDeUsuario.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Administrador", "Gerente TI", "Ing de Soporte" }));
+        jComboBoxTipoDeUsuario.addActionListener(this::jComboBoxTipoDeUsuarioActionPerformed);
 
         jLabel3.setText("Tipo de Usuario");
 
@@ -116,18 +140,44 @@ public class Autentificacion extends javax.swing.JFrame {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
         String usuario = (String) jComboBoxTipoDeUsuario.getSelectedItem();
-       if (usuario.equalsIgnoreCase("Administrador")){
+        
+       if (usuario.equalsIgnoreCase("Administrador") || usuario.equalsIgnoreCase("Gerente TI")){
            gerenteIt = new GerenteIT();
-           gerenteIt.getNivelAcceso().equals("Bajo");
-           Menu mm= new Menu();
-           mm.setVisible(true);
+           gerenteIt.setId(Integer.parseInt(jTextField1.getText()));
+           gerenteIt= (GerenteIT)controlGerente.consultarUno(gerenteIt);
+           String contrasena = new String(jPasswordField1.getPassword());
            
-       }else if (usuario.equalsIgnoreCase("Gerente TI") ){
-           
+           if(gerenteIt.getNivelAcceso().equals("Bajo") && gerenteIt.contrasena.equals(contrasena)) //Gerente de IT
+           {
+                  Menu mm= new Menu("Gerente TI");
+                  mm.setVisible(true);
+           }
+           else if(gerenteIt.getNivelAcceso().equals("Alto") && gerenteIt.contrasena.equals(contrasena))//Administrador 
+           {
+               Menu mm= new Menu("Administrador");
+               mm.setVisible(true);
+           }
+           else
+               JOptionPane.showMessageDialog(rootPane, "Usuario no existe");
+       }else if (usuario.equalsIgnoreCase("Ing de Soporte")){
+              IngenieroSoporte ing= new IngenieroSoporte();
+              ing.setId(Integer.parseInt(jTextField1.getText()));
+              ing= (IngenieroSoporte)controlSoporte.consultarUno(ing);
+              String contrasena = new String(jPasswordField1.getPassword());
+              if(ing.contrasena.equals(contrasena))
+              {
+                   Menu mm= new Menu("Ing de Soporte");
+                   mm.setVisible(true);
+              }
+              
        } else{
-           
+           JOptionPane.showMessageDialog(rootPane, "Usuario no Existe");
        }
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jComboBoxTipoDeUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxTipoDeUsuarioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jComboBoxTipoDeUsuarioActionPerformed
 
     /**
      * @param args the command line arguments

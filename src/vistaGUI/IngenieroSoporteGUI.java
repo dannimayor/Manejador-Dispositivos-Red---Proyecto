@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+
 package vistaGUI;
 
 import controlador.ControladorIngenieroSoporte;
@@ -68,7 +65,7 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
             ingenieroObj.setCorreoCorporativo(jTextField5.getText().trim());
             ingenieroObj.setEspecialidad(jTextField6.getText().trim());
             ingenieroObj.setSalario(Double.parseDouble(jTextField7.getText().trim()));
-            ingenieroObj.setTurno(jTextField8.getText().trim());
+            ingenieroObj.setTurno(jComboBox.getActionCommand().trim());
 
             if (controladorIngenieroSoporte.insertar(ingenieroObj)) {
                 insertarJTable();
@@ -92,7 +89,8 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
             ingenieroMod.setCorreoCorporativo(jTextField5.getText().trim());
             ingenieroMod.setEspecialidad(jTextField6.getText().trim());
             ingenieroMod.setSalario(Double.parseDouble(jTextField7.getText().trim()));
-            ingenieroMod.setTurno(jTextField8.getText().trim());
+            ingenieroMod.setTurno(String.valueOf(jComboBox.getSelectedItem()).trim());
+
 
             Object resultado = controladorIngenieroSoporte.update(ingenieroMod);
             if (resultado != null) {
@@ -127,8 +125,11 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
         jTextField5.setText("");
         jTextField6.setText("");
         jTextField7.setText("0.0");
-        jTextField8.setText("");
+
+        
+        jComboBox.setSelectedIndex(0); 
     }
+
     
     private void consultarID(int id) {
         IngenieroSoporte objProvisional = new IngenieroSoporte(id, "", "", "", "", "", 0.0, "");
@@ -142,7 +143,10 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
             jTextField5.setText(ing.getCorreoCorporativo());
             jTextField6.setText(ing.getEspecialidad());
             jTextField7.setText(String.valueOf(ing.getSalario()));
-            jTextField8.setText(ing.getTurno());
+            if (ing.getTurno() != null) {
+                jComboBox.setSelectedItem(ing.getTurno());
+             }
+
             javax.swing.JOptionPane.showMessageDialog(rootPane, "Ingeniero de soporte encontrado con éxito.");
         } else {
             javax.swing.JOptionPane.showMessageDialog(rootPane, "Ingeniero de soporte NO encontrado.");
@@ -159,6 +163,7 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
     private void initComponents() {
 
         jButton3 = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
@@ -174,7 +179,6 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         jTextField7 = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
-        jTextField8 = new javax.swing.JTextField();
         jBInsertar = new javax.swing.JButton();
         jBBorrar = new javax.swing.JButton();
         jBConsultarID = new javax.swing.JButton();
@@ -182,42 +186,33 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
         jBActualizar = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        jComboBox = new javax.swing.JComboBox<>();
+        jButtonQuickSort = new javax.swing.JButton();
+        jButtonMergeSort = new javax.swing.JButton();
 
         jButton3.setText("jButton1");
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jButton1.setText("jButton1");
 
         jLabel1.setText("ID");
 
-        jTextField1.setText("jTextField1");
+        jTextField1.setText("0");
 
         jLabel2.setText("Nombre");
 
-        jTextField2.setText("jTextField1");
-
         jLabel3.setText("Apellido");
 
-        jTextField3.setText("jTextField1");
+        jTextField3.addActionListener(this::jTextField3ActionPerformed);
 
         jLabel4.setText("Teléfono");
 
-        jTextField4.setText("jTextField1");
-
         jLabel5.setText("Correo Corporativo");
-
-        jTextField5.setText("jTextField1");
 
         jLabel6.setText("Especialidad");
 
-        jTextField6.setText("jTextField1");
-
         jLabel7.setText("Salario");
 
-        jTextField7.setText("jTextField1");
-
         jLabel8.setText("Turno");
-
-        jTextField8.setText("jTextField1");
 
         jBInsertar.setText("Insertar");
         jBInsertar.addActionListener(this::jBInsertarActionPerformed);
@@ -251,6 +246,15 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
             }
         });
         jScrollPane1.setViewportView(jTable1);
+
+        jComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Mañana", "Tarde", "Noche" }));
+        jComboBox.addActionListener(this::jComboBoxActionPerformed);
+
+        jButtonQuickSort.setText("QuickSort");
+        jButtonQuickSort.addActionListener(this::jButtonQuickSortActionPerformed);
+
+        jButtonMergeSort.setText("MergeSort");
+        jButtonMergeSort.addActionListener(this::jButtonMergeSortActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -288,19 +292,20 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
                                     .addComponent(jBBorrar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jBConsultarID, javax.swing.GroupLayout.Alignment.TRAILING)))
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jBConsultarTodos))
-                            .addGroup(layout.createSequentialGroup()
                                 .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(jBActualizar))
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(0, 0, Short.MAX_VALUE)))))
+                                    .addComponent(jComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jBConsultarTodos, javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jButtonMergeSort, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jButtonQuickSort, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE))))))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -336,15 +341,19 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel6)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel7)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel8))
+                        .addComponent(jLabel7))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButtonMergeSort))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButtonQuickSort))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel8)
+                            .addComponent(jComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -403,9 +412,48 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
             jTextField5.setText(model.getValueAt(fila, 4).toString());
             jTextField6.setText(model.getValueAt(fila, 5).toString());
             jTextField7.setText(model.getValueAt(fila, 6).toString());
-            jTextField8.setText(model.getValueAt(fila, 7).toString());
+            Object turnoFila = model.getValueAt(fila, 7); // Asegúrate de que el 7 sea la columna correcta
+            if (turnoFila != null) { 
+                // .trim() elimina espacios vacíos que arruinan la coincidencia exacta
+                    jComboBox.setSelectedItem(turnoFila.toString().trim()); 
+            }
+
         }
     }//GEN-LAST:event_jTable1MouseClicked
+
+    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField3ActionPerformed
+
+    private void jButtonMergeSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonMergeSortActionPerformed
+        // TODO add your handling code here:
+        if (controladorIngenieroSoporte.arregloIngenieros.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, "No hay ingenieros registrados para ordenar.");
+            return;
+        }
+        // Invoca el MergeSort del controlador (pasando índices inicial, final y false para ascendente)
+        controladorIngenieroSoporte.mergeSort(0, controladorIngenieroSoporte.arregloIngenieros.size() - 1, false);
+        insertarJTable();
+        javax.swing.JOptionPane.showMessageDialog(rootPane, "Registros ordenados exitosamente usando MergeSort.");
+        
+        
+    }//GEN-LAST:event_jButtonMergeSortActionPerformed
+
+    private void jButtonQuickSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonQuickSortActionPerformed
+        // TODO add your handling code here:
+        if (controladorIngenieroSoporte.arregloIngenieros.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, "No hay ingenieros registrados para ordenar.");
+            return;
+        }
+        // Invoca el QuickSort del controlador (pasando bajo, alto y false para ascendente)
+        controladorIngenieroSoporte.quickSort(0, controladorIngenieroSoporte.arregloIngenieros.size() - 1, false);
+        insertarJTable();
+        javax.swing.JOptionPane.showMessageDialog(rootPane, "Registros ordenados exitosamente usando QuickSort.");
+    }//GEN-LAST:event_jButtonQuickSortActionPerformed
+
+    private void jComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jComboBoxActionPerformed
 
     /**
      * @param args the command line arguments
@@ -438,7 +486,11 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
     private javax.swing.JButton jBConsultarID;
     private javax.swing.JButton jBConsultarTodos;
     private javax.swing.JButton jBInsertar;
+    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButtonMergeSort;
+    private javax.swing.JButton jButtonQuickSort;
+    private javax.swing.JComboBox<String> jComboBox;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -456,6 +508,5 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
     private javax.swing.JTextField jTextField5;
     private javax.swing.JTextField jTextField6;
     private javax.swing.JTextField jTextField7;
-    private javax.swing.JTextField jTextField8;
     // End of variables declaration//GEN-END:variables
 }
