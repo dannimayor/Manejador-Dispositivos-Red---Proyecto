@@ -36,8 +36,6 @@ public class Menu extends javax.swing.JFrame {
         jCheckBoxMenuItem6 = new javax.swing.JCheckBoxMenuItem();
         jMenu2 = new javax.swing.JMenu();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-
         jMenu1.setText("Menú");
 
         ManejadorDispositivosDeRed.setText("Manejador Dispositivos de red");
@@ -49,28 +47,33 @@ public class Menu extends javax.swing.JFrame {
         jMenu1.add(Incidencia);
 
         jCheckBoxMenuItem1.setSelected(true);
-        jCheckBoxMenuItem1.setText("jCheckBoxMenuItem1");
+        jCheckBoxMenuItem1.setText("Data Center");
         jCheckBoxMenuItem1.addActionListener(this::jCheckBoxMenuItem1ActionPerformed);
         jMenu1.add(jCheckBoxMenuItem1);
 
         jCheckBoxMenuItem3.setSelected(true);
-        jCheckBoxMenuItem3.setText("jCheckBoxMenuItem3");
+        jCheckBoxMenuItem3.setText("Pais");
+        jCheckBoxMenuItem3.addActionListener(this::jCheckBoxMenuItem3ActionPerformed);
         jMenu1.add(jCheckBoxMenuItem3);
 
         jCheckBoxMenuItem2.setSelected(true);
-        jCheckBoxMenuItem2.setText("jCheckBoxMenuItem2");
+        jCheckBoxMenuItem2.setText("Ciudad");
+        jCheckBoxMenuItem2.addActionListener(this::jCheckBoxMenuItem2ActionPerformed);
         jMenu1.add(jCheckBoxMenuItem2);
 
         jCheckBoxMenuItem4.setSelected(true);
-        jCheckBoxMenuItem4.setText("jCheckBoxMenuItem4");
+        jCheckBoxMenuItem4.setText("Rack");
+        jCheckBoxMenuItem4.addActionListener(this::jCheckBoxMenuItem4ActionPerformed);
         jMenu1.add(jCheckBoxMenuItem4);
 
         jCheckBoxMenuItem5.setSelected(true);
-        jCheckBoxMenuItem5.setText("jCheckBoxMenuItem5");
+        jCheckBoxMenuItem5.setText("Gerente IT");
+        jCheckBoxMenuItem5.addActionListener(this::jCheckBoxMenuItem5ActionPerformed);
         jMenu1.add(jCheckBoxMenuItem5);
 
         jCheckBoxMenuItem6.setSelected(true);
-        jCheckBoxMenuItem6.setText("jCheckBoxMenuItem6");
+        jCheckBoxMenuItem6.setText("Ingeniero Soporte");
+        jCheckBoxMenuItem6.addActionListener(this::jCheckBoxMenuItem6ActionPerformed);
         jMenu1.add(jCheckBoxMenuItem6);
 
         jMenuBar1.add(jMenu1);
@@ -109,7 +112,40 @@ public class Menu extends javax.swing.JFrame {
 
     private void jCheckBoxMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxMenuItem1ActionPerformed
         // TODO add your handling code here:
+        DataCenterGUI objDC = new DataCenterGUI();
+        objDC.setVisible(true);
+        
     }//GEN-LAST:event_jCheckBoxMenuItem1ActionPerformed
+
+    private void jCheckBoxMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxMenuItem3ActionPerformed
+        // TODO add your handling code here:
+        PaisGUI objP = new PaisGUI();
+        objP.setVisible(true);
+    }//GEN-LAST:event_jCheckBoxMenuItem3ActionPerformed
+
+    private void jCheckBoxMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxMenuItem2ActionPerformed
+        // TODO add your handling code here:
+        
+    }//GEN-LAST:event_jCheckBoxMenuItem2ActionPerformed
+
+    private void jCheckBoxMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxMenuItem4ActionPerformed
+        // TODO add your handling code here:
+        RackGUI objR = new RackGUI();
+        objR.setVisible(true);
+        
+    }//GEN-LAST:event_jCheckBoxMenuItem4ActionPerformed
+
+    private void jCheckBoxMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxMenuItem5ActionPerformed
+        // TODO add your handling code here:
+        GerenteITGUI objGit = new GerenteITGUI();
+        objGit.setVisible(true);
+    }//GEN-LAST:event_jCheckBoxMenuItem5ActionPerformed
+
+    private void jCheckBoxMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxMenuItem6ActionPerformed
+        // TODO add your handling code here:
+        IngenieroSoporteGUI objINg = new IngenieroSoporteGUI();
+        objINg.setVisible(true);
+    }//GEN-LAST:event_jCheckBoxMenuItem6ActionPerformed
 
     
     /**
