@@ -207,7 +207,6 @@ public class IncidenciaGUI extends javax.swing.JFrame {
         jBConsultariDButton = new javax.swing.JButton();
         jBActualizarButton = new javax.swing.JButton();
         jButton1 = new javax.swing.JButton();
-        JbMergeSort = new javax.swing.JButton();
         jButtonQuickSort = new javax.swing.JButton();
 
         javax.swing.GroupLayout jFrame1Layout = new javax.swing.GroupLayout(jFrame1.getContentPane());
@@ -292,9 +291,6 @@ public class IncidenciaGUI extends javax.swing.JFrame {
         jButton1.setText("Insertar");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
-        JbMergeSort.setText("MergeSort");
-        JbMergeSort.addActionListener(this::JbMergeSortActionPerformed);
-
         jButtonQuickSort.setText("QuickSort");
         jButtonQuickSort.addActionListener(this::jButtonQuickSortActionPerformed);
 
@@ -337,9 +333,7 @@ public class IncidenciaGUI extends javax.swing.JFrame {
                                                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                                                     .addComponent(jBActualizarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
                                                     .addGap(21, 21, 21)))
-                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                                .addComponent(jButtonQuickSort, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                                .addComponent(JbMergeSort, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 132, Short.MAX_VALUE))))))
+                                            .addComponent(jButtonQuickSort, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jCBSeveridad, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -401,12 +395,11 @@ public class IncidenciaGUI extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabelFecha)
                     .addComponent(jTFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(JbMergeSort))
+                    .addComponent(jButtonQuickSort))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabelestado)
-                    .addComponent(jCBEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonQuickSort))
+                    .addComponent(jCBEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(35, 35, 35)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabelidDispositivoAfectado)
@@ -478,24 +471,13 @@ public class IncidenciaGUI extends javax.swing.JFrame {
         consultarTodos();
     }//GEN-LAST:event_jBConsultarTodosButtonActionPerformed
 
-    private void JbMergeSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JbMergeSortActionPerformed
-        // TODO add your handling code here:
-        if (contInc.arregloIncidencias.isEmpty()) {
-            JOptionPane.showMessageDialog(rootPane, "No hay incidencias registradas para ordenar.");
-            return;
-        }
-        contInc.mergeSort(0, contInc.arregloIncidencias.size() - 1, false);
-        insertarJTable();
-        JOptionPane.showMessageDialog(rootPane, "Incidencias ordenadas exitosamente usando MergeSort.");
-    }//GEN-LAST:event_JbMergeSortActionPerformed
-
     private void jButtonQuickSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonQuickSortActionPerformed
         // TODO add your handling code here:
         if (contInc.arregloIncidencias.isEmpty()) {
             JOptionPane.showMessageDialog(rootPane, "No hay incidencias registradas para ordenar.");
             return;
         }
-        contInc.quickSort(0, contInc.arregloIncidencias.size() - 1, false);
+        contInc.quickSort(0, contInc.arregloIncidencias.size() - 1, true);
         insertarJTable();
         JOptionPane.showMessageDialog(rootPane, "Incidencias ordenadas exitosamente usando QuickSort.");
     }//GEN-LAST:event_jButtonQuickSortActionPerformed
@@ -526,7 +508,6 @@ public class IncidenciaGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton JbMergeSort;
     private javax.swing.JButton jBActualizarButton;
     private javax.swing.JButton jBConsultarTodosButton;
     private javax.swing.JButton jBConsultariDButton;

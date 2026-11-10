@@ -393,7 +393,7 @@ public class DataCenterGUI extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(rootPane, "No hay DataCenters registrados para ordenar.");
             return;
         }
-        controlDC.quickSort(0, controlDC.listaDataCenters.size() - 1, false);
+        controlDC.quickSort(0, controlDC.listaDataCenters.size() - 1, true);
         insertarJTable();
         JOptionPane.showMessageDialog(rootPane, "DataCenters ordenados exitosamente usando QuickSort.");
     }//GEN-LAST:event_jButtonQuickSortActionPerformed

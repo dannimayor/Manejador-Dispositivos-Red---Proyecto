@@ -165,7 +165,6 @@ public class RackGUI extends javax.swing.JFrame {
         jBConsultarID = new javax.swing.JButton();
         jBConsultarTodos = new javax.swing.JButton();
         jBActualizar = new javax.swing.JButton();
-        jButtonMergesort = new javax.swing.JButton();
         jButtonQuicksort = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -221,9 +220,6 @@ public class RackGUI extends javax.swing.JFrame {
         jBActualizar.setText("Actualizar");
         jBActualizar.addActionListener(this::jBActualizarActionPerformed);
 
-        jButtonMergesort.setText("Mergesort");
-        jButtonMergesort.addActionListener(this::jButtonMergesortActionPerformed);
-
         jButtonQuicksort.setText("QuickSort");
         jButtonQuicksort.addActionListener(this::jButtonQuicksortActionPerformed);
 
@@ -254,9 +250,7 @@ public class RackGUI extends javax.swing.JFrame {
                             .addComponent(jBConsultarID)
                             .addComponent(jBConsultarTodos)
                             .addComponent(jBActualizar)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(jButtonQuicksort, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButtonMergesort, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 115, Short.MAX_VALUE)))
+                            .addComponent(jButtonQuicksort, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap(128, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
@@ -294,10 +288,8 @@ public class RackGUI extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jBActualizar)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButtonMergesort)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButtonQuicksort)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 52, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -366,25 +358,13 @@ public class RackGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jTable1MouseClicked
 
-    private void jButtonMergesortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonMergesortActionPerformed
-        // TODO add your handling code here:
-        if (contRack.arregloRacks.isEmpty()) {
-            JOptionPane.showMessageDialog(rootPane, "No hay racks registrados para ordenar.");
-            return;
-        }
-        contRack.mergeSort(0, contRack.arregloRacks.size() - 1, false);
-        insertarJTable();
-        JOptionPane.showMessageDialog(rootPane, "Racks ordenados exitosamente usando MergeSort.");
-        
-    }//GEN-LAST:event_jButtonMergesortActionPerformed
-
     private void jButtonQuicksortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonQuicksortActionPerformed
         // TODO add your handling code here:
         if (contRack.arregloRacks.isEmpty()) {
             JOptionPane.showMessageDialog(rootPane, "No hay racks registrados para ordenar.");
             return;
         }
-        contRack.quickSort(0, contRack.arregloRacks.size() - 1, false);
+        contRack.quickSort(0, contRack.arregloRacks.size() - 1, true);
         insertarJTable();
         JOptionPane.showMessageDialog(rootPane, "Racks ordenados exitosamente usando QuickSort.");
     }//GEN-LAST:event_jButtonQuicksortActionPerformed
@@ -420,7 +400,6 @@ public class RackGUI extends javax.swing.JFrame {
     private javax.swing.JButton jBConsultarID;
     private javax.swing.JButton jBConsultarTodos;
     private javax.swing.JButton jBinsertar;
-    private javax.swing.JButton jButtonMergesort;
     private javax.swing.JButton jButtonQuicksort;
     private javax.swing.JComboBox<String> jCdataCenter;
     private javax.swing.JLabel jLabel1;

@@ -144,6 +144,8 @@ public class Menu extends javax.swing.JFrame {
 
     private void jCheckBoxMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxMenuItem2ActionPerformed
         // TODO add your handling code here:
+        CiudadGUI objC = new CiudadGUI();
+        objC.setVisible(true);
         
     }//GEN-LAST:event_jCheckBoxMenuItem2ActionPerformed
 

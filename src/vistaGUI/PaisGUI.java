@@ -173,7 +173,7 @@ public class PaisGUI extends javax.swing.JFrame {
         jBConsultarTodosButton = new javax.swing.JButton();
         jBActualizarButton = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        jButtonInsertar = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
         jButtonMergeSort = new javax.swing.JButton();
         jButtonQuickSort = new javax.swing.JButton();
@@ -225,7 +225,8 @@ public class PaisGUI extends javax.swing.JFrame {
 
         jButton2.setText("jButton2");
 
-        jButton3.setText("jButton3");
+        jButtonInsertar.setText("Insertar");
+        jButtonInsertar.addActionListener(this::jButtonInsertarActionPerformed);
 
         jButton4.setText("jButton4");
 
@@ -254,7 +255,7 @@ public class PaisGUI extends javax.swing.JFrame {
                                         .addComponent(jBinsertarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addComponent(jBConsultarTodosButton, javax.swing.GroupLayout.DEFAULT_SIZE, 172, Short.MAX_VALUE)
                                         .addComponent(jBConsultariDButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jButtonInsertar, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 580, Short.MAX_VALUE))
                         .addContainerGap())
@@ -320,7 +321,7 @@ public class PaisGUI extends javax.swing.JFrame {
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addComponent(jButtonMergeSort))))
                             .addComponent(jButton2)
-                            .addComponent(jButton3)
+                            .addComponent(jButtonInsertar)
                             .addComponent(jButton4))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -405,10 +406,15 @@ public class PaisGUI extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(rootPane, "No hay países registrados para ordenar.");
             return;
         }
-        contPais.quickSort(0, contPais.listaPaises.size() - 1, false);
+        contPais.quickSort(0, contPais.listaPaises.size() - 1, true);
         insertarJTable();
         JOptionPane.showMessageDialog(rootPane, "Países ordenados exitosamente usando QuickSort.");
     }//GEN-LAST:event_jButtonQuickSortActionPerformed
+
+    private void jButtonInsertarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonInsertarActionPerformed
+        // TODO add your handling code here:
+        insertarDatos();
+    }//GEN-LAST:event_jButtonInsertarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -443,8 +449,8 @@ public class PaisGUI extends javax.swing.JFrame {
     private javax.swing.JButton jBinsertarButton;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButtonInsertar;
     private javax.swing.JButton jButtonMergeSort;
     private javax.swing.JButton jButtonQuickSort;
     private javax.swing.JLabel jLabeListaCiudades;

@@ -1,3 +1,7 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 package controlador;
 
 import java.util.ArrayList;
@@ -14,7 +18,6 @@ public class ControladorIngenieroSoporte implements ICRUD {
     public static ArrayList<IngenieroSoporte> arregloIngenieros = new ArrayList<>();
 
     @Override
-
     public boolean insertar(Object obj) {
         if (obj == null) {
             return false;
@@ -105,7 +108,7 @@ public class ControladorIngenieroSoporte implements ICRUD {
         return true;
     }
 
-    // --- ALGORITMO QUICKSORT ---
+    // --- ALGORITMO QUICKSORT (Estrictamente por ID) ---
     public void quickSort(int bajo, int alto, boolean descendente) {
         if (bajo < alto) {
             int pi = particion(bajo, alto, descendente);
@@ -133,7 +136,8 @@ public class ControladorIngenieroSoporte implements ICRUD {
         return i + 1;
     }
 
-    // --- ALGORITMO MERGESORT ---
+    // --- ALGORITMO MERGESORT (Ordenamiento alfabético por Nombres) ---
+    @Override
     public void mergeSort(int izquierda, int derecha, boolean descendente) {
         if (izquierda < derecha) {
             int medio = izquierda + (derecha - izquierda) / 2;
@@ -155,7 +159,11 @@ public class ControladorIngenieroSoporte implements ICRUD {
 
         int i = 0, j = 0, k = izquierda;
         while (i < n1 && j < n2) {
-            int comparacion = izqLista.get(i).compareTo(derLista.get(j));
+            // Compara alfabéticamente por NOMBRE en lugar del ID
+            String nombre1 = izqLista.get(i).getNombre() != null ? izqLista.get(i).getNombre() : "";
+            String nombre2 = derLista.get(j).getNombre() != null ? derLista.get(j).getNombre() : "";
+            int comparacion = nombre1.compareToIgnoreCase(nombre2);
+
             boolean tomarIzquierda = descendente ? (comparacion >= 0) : (comparacion <= 0);
             if (tomarIzquierda) {
                 arregloIngenieros.set(k, izqLista.get(i));
@@ -179,6 +187,4 @@ public class ControladorIngenieroSoporte implements ICRUD {
             k++;
         }
     }
-
-   
 }

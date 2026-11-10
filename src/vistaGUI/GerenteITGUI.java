@@ -35,18 +35,25 @@ public class GerenteITGUI extends javax.swing.JFrame {
         
         cargarDatosDefecto();
         insertarJTable();
+        solicitarIdYBorrar();
     }
     
     private void cargarDatosDefecto() {
-        GerenteIT gg1 = new GerenteIT(1, "Carlos", "Gómez", "3001234567", "carlos.gomez@empresa.com", "Alto", "Admin123");
-        controlGerente.insertar(gg1);
-        GerenteIT gg2 =  new GerenteIT(2, "Ana", "Martínez", "3109876543", "ana.martinez@empresa.com", "Medio", "Pass456");
-        controlGerente.insertar(gg2);
+        GerenteIT g1 = new GerenteIT(1, "Carlos", "Gómez", "3001234567", "carlos@empresa.com", "Alto", "123");
+        GerenteIT g2 = new GerenteIT(2, "Ana", "Martínez", "3109876543", "ana@empresa.com", "Medio", "456");
+        GerenteIT g3 = new GerenteIT(3, "Luis", "Pérez", "3201112233", "luis@empresa.com", "Bajo", "789");
+        GerenteIT g4 = new GerenteIT(1, "Carlos", "Gómez", "3001234567", "carlos@empresa.com", "Alto", "123"); // Intento repetido a propósito
+
+        // 2. Almacenarlos en el controlador (validando que no se creen repetidos)
+        controlGerente.insertar(g1);
+        controlGerente.insertar(g2);
+        controlGerente.insertar(g3);
+        controlGerente.insertar(g4);
     }
     
     private void insertarJTable() {  
         model.setRowCount(0); // Limpiar filas viejas
-       for (GerenteIT g : controlGerente.arregloGerentes) { // Ajusta el getter si en tu controlador se llama diferente (ej: getListaGerentes)
+       for (GerenteIT g : controlGerente.getArregloGerentes()) { // Ajusta el getter si en tu controlador se llama diferente (ej: getListaGerentes)
             data[0] = g.getId();
             data[1] = g.getNombre();
             data[2] = g.getApellido();
@@ -59,6 +66,29 @@ public class GerenteITGUI extends javax.swing.JFrame {
         }
         jTable1.setModel(model);
     }
+    //BORRAR // BORRAR
+    private void solicitarIdYBorrar() {
+    try {
+        String input = javax.swing.JOptionPane.showInputDialog(rootPane, "Ingrese el ID del registro que desea borrar:");
+        if (input != null && !input.trim().isEmpty()) {
+            int idBuscado = Integer.parseInt(input.trim());
+            
+            // Objeto provisional para que la búsqueda binaria y el borrado lo encuentren
+            GerenteIT provisional = new GerenteIT(idBuscado, "", "", "", "", "", "");
+            
+            boolean eliminado = controlGerente.borrar(provisional);
+            
+            if (eliminado) {
+                javax.swing.JOptionPane.showMessageDialog(rootPane, "¡Registro borrado con éxito!");
+                insertarJTable(); // Actualiza la tabla inmediatamente
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(rootPane, "No se encontró ningún registro con el ID ingresado.");
+            }
+        }
+    } catch (NumberFormatException e) {
+        javax.swing.JOptionPane.showMessageDialog(rootPane, "Por favor, ingrese un número entero válido.");
+    }
+}
     
     private void insertarDatos() {
         try {
@@ -125,6 +155,7 @@ public class GerenteITGUI extends javax.swing.JFrame {
         }
     }
     
+    
     private void borrarDatos(int id) {
         GerenteIT objProvisional = new GerenteIT(id, "", "", "", "", "", "");
 
@@ -188,29 +219,19 @@ public class GerenteITGUI extends javax.swing.JFrame {
 
         jLabel1.setText("ID");
 
-        jTextField1.setText("jTextField1");
-
-        jTextField2.setText("jTextField1");
+        jTextField1.setText("0");
 
         jLabel2.setText("Nombre");
 
-        jTextField3.setText("jTextField1");
-
         jLabel3.setText("Apellido");
 
-        jTextField4.setText("jTextField1");
+        jTextField4.addActionListener(this::jTextField4ActionPerformed);
 
         jLabel4.setText("Telefono");
 
-        jTextField5.setText("jTextField1");
-
         jLabel5.setText("Correo");
 
-        jTextField6.setText("jTextField1");
-
         jLabel6.setText("Nivel Acceso");
-
-        jTextField7.setText("jTextField1");
 
         jLabel7.setText("Contraseña");
 
@@ -421,7 +442,7 @@ public class GerenteITGUI extends javax.swing.JFrame {
             return;
         }
         // Llama a mergeSort (izquierda, derecha, ascendente=false)
-        controlGerente.mergeSort(0, controlGerente.arregloGerentes.size() - 1, false);
+        controlGerente.mergeSort(0, controlGerente.arregloGerentes.size() - 1, true);
         insertarJTable();
         javax.swing.JOptionPane.showMessageDialog(rootPane, "Gerentes ordenados exitosamente usando MergeSort.");
     }//GEN-LAST:event_jButtonMergeSortActionPerformed
@@ -437,6 +458,10 @@ public class GerenteITGUI extends javax.swing.JFrame {
         insertarJTable();
         javax.swing.JOptionPane.showMessageDialog(rootPane, "Gerentes ordenados exitosamente usando QuickSort.");
     }//GEN-LAST:event_jButtonQuickSortActionPerformed
+
+    private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField4ActionPerformed
 
     /**
      * @param args the command line arguments

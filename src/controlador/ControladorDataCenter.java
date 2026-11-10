@@ -1,3 +1,7 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 package controlador;
 
 import java.util.ArrayList;
@@ -93,7 +97,6 @@ public class ControladorDataCenter implements ICRUD {
         for (int i = 0; i < n - 1; i++) {
             for (int j = 0; j < n - 1 - i; j++) {
                 int comparacion = listaDataCenters.get(j).compareTo(listaDataCenters.get(j + 1));
-
                 boolean debeIntercambiar = descendente ? (comparacion < 0) : (comparacion > 0);
 
                 if (debeIntercambiar) {
@@ -105,7 +108,9 @@ public class ControladorDataCenter implements ICRUD {
         }
         return true;
     }
-    // --- ALGORITMO QUICKSORT ---
+
+    // --- ALGORITMO QUICKSORT (Estrictamente por ID) ---
+    @Override
     public void quickSort(int bajo, int alto, boolean descendente) {
         if (bajo < alto) {
             int pi = particion(bajo, alto, descendente);
@@ -133,7 +138,7 @@ public class ControladorDataCenter implements ICRUD {
         return i + 1;
     }
 
-    // --- ALGORITMO MERGESORT ---
+    // --- ALGORITMO MERGESORT (Ordenamiento alfabético por Nombres) ---
     public void mergeSort(int izquierda, int derecha, boolean descendente) {
         if (izquierda < derecha) {
             int medio = izquierda + (derecha - izquierda) / 2;
@@ -155,7 +160,11 @@ public class ControladorDataCenter implements ICRUD {
 
         int i = 0, j = 0, k = izquierda;
         while (i < n1 && j < n2) {
-            int comparacion = izqLista.get(i).compareTo(derLista.get(j));
+            // Compara alfabéticamente por NOMBRE en lugar del ID
+            String nombre1 = izqLista.get(i).getNombre() != null ? izqLista.get(i).getNombre() : "";
+            String nombre2 = derLista.get(j).getNombre() != null ? derLista.get(j).getNombre() : "";
+            int comparacion = nombre1.compareToIgnoreCase(nombre2);
+
             boolean tomarIzquierda = descendente ? (comparacion >= 0) : (comparacion <= 0);
             if (tomarIzquierda) {
                 listaDataCenters.set(k, izqLista.get(i));
@@ -179,9 +188,5 @@ public class ControladorDataCenter implements ICRUD {
             k++;
         }
     }
-    
-    
-    
-    
 
 }

@@ -95,10 +95,7 @@
                                                   <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
                                               </Group>
                                           </Group>
-                                          <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
-                                              <Component id="jButtonQuickSort" alignment="0" max="32767" attributes="0"/>
-                                              <Component id="JbMergeSort" alignment="0" pref="132" max="32767" attributes="0"/>
-                                          </Group>
+                                          <Component id="jButtonQuickSort" alignment="0" min="-2" pref="132" max="-2" attributes="0"/>
                                       </Group>
                                   </Group>
                               </Group>
@@ -188,13 +185,12 @@
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="jLabelFecha" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="jTFecha" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="JbMergeSort" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="jButtonQuickSort" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="jLabelestado" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="jCBEstado" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="jButtonQuickSort" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="35" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
@@ -425,14 +421,6 @@
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton1ActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="javax.swing.JButton" name="JbMergeSort">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="MergeSort"/>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="JbMergeSortActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JButton" name="jButtonQuickSort">

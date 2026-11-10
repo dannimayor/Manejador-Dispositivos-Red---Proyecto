@@ -52,7 +52,7 @@ public class CiudadGUI extends javax.swing.JFrame {
     private void insertarJTable() {
         model.setRowCount(0);
 
-        for (Ciudad c : contCiudad.getListaCiudades()) {
+        for (Ciudad c : contCiudad.listaCiudades) {
             data[0] = c.getIdCiudad();
             data[1] = c.getNombre();
             
@@ -353,22 +353,22 @@ public class CiudadGUI extends javax.swing.JFrame {
 
     private void jButtonMergeSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonMergeSortActionPerformed
         // TODO add your handling code here:
-        if (contCiudad.getListaCiudades().isEmpty()) {
+        if (contCiudad.listaCiudades.isEmpty()) {
             JOptionPane.showMessageDialog(rootPane, "No hay ciudades registradas para ordenar.");
             return;
         }
-        contCiudad.mergeSort(0, contCiudad.getListaCiudades().size() - 1, false);
+        contCiudad.mergeSort(0, contCiudad.listaCiudades.size() - 1, false);
         insertarJTable();
         JOptionPane.showMessageDialog(rootPane, "Ciudades ordenadas exitosamente usando MergeSort.");
     }//GEN-LAST:event_jButtonMergeSortActionPerformed
 
     private void jButtonQuickSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonQuickSortActionPerformed
         // TODO add your handling code here:
-        if (contCiudad.getListaCiudades().isEmpty()) {
+        if (contCiudad.listaCiudades.isEmpty()) {
             JOptionPane.showMessageDialog(rootPane, "No hay ciudades registradas para ordenar.");
             return;
         }
-        contCiudad.quickSort(0, contCiudad.getListaCiudades().size() - 1, false);
+        contCiudad.quickSort(0, contCiudad.listaCiudades.size() - 1, true);
         insertarJTable();
         JOptionPane.showMessageDialog(rootPane, "Ciudades ordenadas exitosamente usando QuickSort.");
     }//GEN-LAST:event_jButtonQuickSortActionPerformed

@@ -8,17 +8,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import modelo.Ciudad;
 
-
-
 /**
  *
  * @author Nikol Daniela
  */
 public class ControladorCiudad implements ICRUD{
-    //Hola Mundo x Fabi
-    //HOLAAAAAAAAA X DANNENREDADA
     public ArrayList<Ciudad> listaCiudades = new ArrayList<>();
-    
     
     @Override
     public boolean insertar(Object obj) {
@@ -26,12 +21,11 @@ public class ControladorCiudad implements ICRUD{
             return false;
         }
         Ciudad c = (Ciudad) obj; // Casting explícito
-        if (!listaCiudades.contains(c)) {   
+        if (!listaCiudades.contains(c)) {    
             listaCiudades.add(c);
             return true;
         }
         return false;
-    
     }
 
     @Override
@@ -41,14 +35,13 @@ public class ControladorCiudad implements ICRUD{
         }
         Ciudad objCiudad = (Ciudad) obj;
         ordenar();
-        int pos = Collections.binarySearch (listaCiudades, objCiudad);
+        int pos = Collections.binarySearch(listaCiudades, objCiudad);
         
         if (pos >= 0) {
             return listaCiudades.get(pos);
         } else {
             return null;
         }
-        
     }
 
     @Override
@@ -57,12 +50,10 @@ public class ControladorCiudad implements ICRUD{
             System.out.println("No se puede consultar porque la lista de Ciudades está vacía");
         }
         System.out.println("\n=== LISTA DE CIUDADES ===");
-        for (Ciudad c : listaCiudades) 
-        {
+        for (Ciudad c : listaCiudades) {
             System.out.println(c.toString());
         }
-        
-            }
+    }
 
     @Override
     public Object update(Object obj) {
@@ -77,10 +68,8 @@ public class ControladorCiudad implements ICRUD{
            listaCiudades.set(pos, ciudad); 
            return ciudad;
         } else {
-        return null;
-          }
-        
-        
+           return null;
+        }
     }
 
     @Override
@@ -94,7 +83,6 @@ public class ControladorCiudad implements ICRUD{
     @Override
     public void ordenar() {
         Collections.sort(listaCiudades);
-        
     }
 
     @Override
@@ -106,13 +94,9 @@ public class ControladorCiudad implements ICRUD{
         for (int i = 0; i < n - 1; i++) {
             for (int j = 0; j < n - 1 - i; j++) {
                 int comparacion = listaCiudades.get(j).compareTo(listaCiudades.get(j + 1));
-                
-                // Si descendente es true, intercambia cuando el elemento actual sea menor (< 0)
-                // Si descendente es false, intercambia cuando el elemento actual sea mayor (> 0)
                 boolean debeIntercambiar = descendente ? (comparacion < 0) : (comparacion > 0);
                 
                 if (debeIntercambiar) {
-                    // Intercambio (swap) usando una variable auxiliar
                     Ciudad temp = listaCiudades.get(j);
                     listaCiudades.set(j, listaCiudades.get(j + 1));
                     listaCiudades.set(j + 1, temp);
@@ -121,7 +105,8 @@ public class ControladorCiudad implements ICRUD{
         }
         return true;
     }
-    // --- ALGORITMO QUICKSORT ---
+
+    // --- ALGORITMO QUICKSORT (Estrictamente por ID de manera descendente) ---
     @Override
     public void quickSort(int bajo, int alto, boolean descendente) {
         if (bajo < alto) {
@@ -135,7 +120,9 @@ public class ControladorCiudad implements ICRUD{
         Ciudad pivote = listaCiudades.get(alto);
         int i = (bajo - 1);
         for (int j = bajo; j < alto; j++) {
+            // Compara por ID (compareTo de Ciudad)
             int comparacion = listaCiudades.get(j).compareTo(pivote);
+            // Si descendente es true, queremos los mayores a la izquierda del pivote
             boolean condicion = descendente ? (comparacion > 0) : (comparacion < 0);
             if (condicion) {
                 i++;
@@ -150,7 +137,7 @@ public class ControladorCiudad implements ICRUD{
         return i + 1;
     }
 
-    // --- ALGORITMO MERGESORT ---
+    // --- ALGORITMO MERGESORT (Ordenamiento alfabético por Nombres) ---
     public void mergeSort(int izquierda, int derecha, boolean descendente) {
         if (izquierda < derecha) {
             int medio = izquierda + (derecha - izquierda) / 2;
@@ -172,7 +159,11 @@ public class ControladorCiudad implements ICRUD{
 
         int i = 0, j = 0, k = izquierda;
         while (i < n1 && j < n2) {
-            int comparacion = izqLista.get(i).compareTo(derLista.get(j));
+            // Cambio clave: Compara alfabéticamente por NOMBRE en lugar del compareTo por ID
+            String nombre1 = izqLista.get(i).getNombre() != null ? izqLista.get(i).getNombre() : "";
+            String nombre2 = derLista.get(j).getNombre() != null ? derLista.get(j).getNombre() : "";
+            int comparacion = nombre1.compareToIgnoreCase(nombre2);
+
             boolean tomarIzquierda = descendente ? (comparacion >= 0) : (comparacion <= 0);
             if (tomarIzquierda) {
                 listaCiudades.set(k, izqLista.get(i));
@@ -193,23 +184,6 @@ public class ControladorCiudad implements ICRUD{
             listaCiudades.set(k, derLista.get(j));
             j++; k++;
         }
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    public ArrayList<Ciudad> getListaCiudades() {
-        return listaCiudades;
-    
-        
     }
     
 }
