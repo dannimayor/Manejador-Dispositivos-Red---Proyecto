@@ -37,8 +37,6 @@ public class Autentificacion extends javax.swing.JFrame {
         
         GerenteIT gg1 = new GerenteIT(12, "Carlos", "Gómez", "3001234567", "carlos.gomez@empresa.com", "Alto", "Admin123");
         controlGerente.insertar(gg1);
-        GerenteIT gg2 =  new GerenteIT(21, "Ana", "Martínez", "3109876543", "ana.martinez@empresa.com", "Medio", "Pass456");
-        controlGerente.insertar(gg2);
         GerenteIT gg3 = new GerenteIT(22, "Anyela", "mmm", "3125896320", "Anyela@gmail", "Bajo", "123A");
         controlGerente.insertar(gg3);
         IngenieroSoporte ing = new IngenieroSoporte(13, "Pepito", "Jimenez", "320999999", "pepito@gmail.com", "Tecnico Router", 2000000, "Diurno");

@@ -11,11 +11,11 @@ import modelo.DispositivosRed;
  * @author Nikol Daniela
  */
 public class DispositivosRedGUI extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DispositivosRedGUI.class.getName());
     ControladorDispRed contDR;
     modelo.DispositivosRed dispored;
-    Object [] data = new Object[8];
+    Object[] data = new Object[8];
     DefaultTableModel model;
 
     /**
@@ -24,14 +24,33 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
     public DispositivosRedGUI() {
         initComponents(); //INICIAR COMPONENTES 
         contDR = new ControladorDispRed();
-        data = new Object [8];
+        data = new Object[8];
         model = (DefaultTableModel) jTable1.getModel();
+        insertarDatosPorDefecto();
+        insertarJTable();
         
-        
+
     }
-    private void insertarJTable () {
+
+    private void insertarDatosPorDefecto() {
+        // Ejemplo con un Router Cisco
+        DispositivosRed dd = new DispositivosRed(
+            1,                  // id (int)
+            "Cisco",            // marca (String)
+            "ISR 4331",         // modelo (String)
+            "FDO2145A0B1",      // numeroSerie (String)
+            "192.168.1.1",      // direccionIP (String)
+            250,                // consumoElectrico en Watts (int)
+            "Activo",           // estado (String)
+            "Router"            // tipo (String)
+        );
+        contDR.insertar(dd);
+
+    }
+
+    private void insertarJTable() {
         model.setRowCount(0); // Limpia filas viejas para evitar duplicados
-    
+
         for (DispositivosRed dr : contDR.arreglodisp) {
             data[0] = dr.getId();
             data[1] = dr.getMarca();
@@ -46,13 +65,13 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
         }
         jTable1.setModel(model); // Refresca la tabla una sola vez al terminar el ciclo
     }
-    
-    private void consultarID (int id){
+
+    private void consultarID(int id) {
         DispositivosRed objetoProvisional = new DispositivosRed();
         objetoProvisional.setId(id);
         Object resultado = contDR.consultarUno(objetoProvisional);
-        if (resultado != null){
-            DispositivosRed dr =  (DispositivosRed) resultado ;
+        if (resultado != null) {
+            DispositivosRed dr = (DispositivosRed) resultado;
             jTSerial.setText(dr.getNumeroSerie());
             jTModelo.setText(dr.getModelo());
             jTConsumoelectrico.setText(String.valueOf(dr.getConsumoElectrico())); // Convertir int a String
@@ -60,20 +79,21 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
 
             // NOTA: Asegúrate de que el jTNombre corresponda al atributo que manejes en tu modelo
             // jTNombre.setText(dr.getNombre()); 
-
             // Para los JComboBox, seleccionamos el ítem que coincida con el texto guardado
             jComboBoxMarca.setSelectedItem(dr.getMarca());
             jComboBoxTipo.setSelectedItem(dr.getTipo());
             jCEstado.setSelectedItem(dr.getEstado());
 
-            insertarJTable();JOptionPane.showMessageDialog(rootPane, "Dispositivo consultado con exito con éxito");
-            
+            insertarJTable();
+            JOptionPane.showMessageDialog(rootPane, "Dispositivo consultado con exito con éxito");
+
         } else {
             JOptionPane.showMessageDialog(rootPane, "Dispositivo NO encontrado, inténtelo nuevamente");
-            
+
         }
-        
+
     }
+
     private void actualizarDatos(int id) {
         // 1. Creamos el objeto donde guardaremos los datos modificados
         DispositivosRed dispModificado = new DispositivosRed();
@@ -115,64 +135,62 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
         } else {
             JOptionPane.showMessageDialog(rootPane, "No se pudo actualizar. Asegúrese de que el ID exista.");
         }
-}
+    }
 
-    
-  
-    
-    private void consultarTodos (){
+    private void consultarTodos() {
         contDR.consultarTodos();
         insertarJTable();
         // 3. (Opcional) Notifica al usuario en la pantalla que los datos han sido cargados
         JOptionPane.showMessageDialog(rootPane, "Se han listado todos los dispositivos en la tabla.");
-        
-        
+
     }
-            
-    private void borrarDatos (int id){
+
+    private void borrarDatos(int id) {
         DispositivosRed objetoProvisional = new DispositivosRed();
         objetoProvisional.setId(id);
-    
+
         // Ahora le enviamos el OBJETO completo al controlador, no el número entero
-        boolean borrar = contDR.borrar(objetoProvisional); 
-        if (borrar){
-            insertarJTable();JOptionPane.showMessageDialog(rootPane, "Dispositivo eliminado con éxito");
+        boolean borrar = contDR.borrar(objetoProvisional);
+        if (borrar) {
+            insertarJTable();
+            JOptionPane.showMessageDialog(rootPane, "Dispositivo eliminado con éxito");
         } else {
             JOptionPane.showMessageDialog(rootPane, "Dispositivo NO encontrado, inténtelo nuevamente");
         }
     }
-    private void insertarDatos (){
+
+    private void insertarDatos() {
+    try {
         dispored = new DispositivosRed();
-        
-        dispored.setNumeroSerie(jTSerial.getText()); //NUMERO DE SERIE
-        
-        int indt = jComboBoxTipo.getSelectedIndex(); //TIPO
-        dispored.setTipo(jComboBoxTipo.getItemAt(indt)); //TIPO 
-        
-        
-        int indm = jComboBoxMarca.getSelectedIndex(); //MARCA
-        dispored.setMarca(jComboBoxMarca.getItemAt(indm)); //MARCA
-        
-        
-        dispored.setConsumoElectrico(Integer.parseInt(jTConsumoelectrico.getText()));
-        dispored.setDireccionIP(jTDireccionIP.getText());
-        dispored.setModelo(jTModelo.getText());
-        dispored.setId(Integer.parseInt(jTid.getText())); //ACÁ HICIMOS UN CASTING
-        
-        
-        
-        
-        int ind = jCEstado.getSelectedIndex(); //AVERIGUAR ESTO
-        dispored.setEstado(jCEstado.getItemAt(ind)); //
-        if (contDR.insertar(this.dispored)){
+
+        dispored.setNumeroSerie(jTSerial.getText().trim());
+
+        int indt = jComboBoxTipo.getSelectedIndex();
+        dispored.setTipo(jComboBoxTipo.getItemAt(indt));
+
+        int indm = jComboBoxMarca.getSelectedIndex();
+        dispored.setMarca(jComboBoxMarca.getItemAt(indm));
+
+        // .trim() elimina espacios accidentales antes de convertir a número
+        dispored.setConsumoElectrico(Integer.parseInt(jTConsumoelectrico.getText().trim()));
+        dispored.setDireccionIP(jTDireccionIP.getText().trim());
+        dispored.setModelo(jTModelo.getText().trim());
+        dispored.setId(Integer.parseInt(jTid.getText().trim()));
+
+        int ind = jCEstado.getSelectedIndex();
+        dispored.setEstado(jCEstado.getItemAt(ind));
+
+        if (contDR.insertar(this.dispored)) {
             insertarJTable();
-            JOptionPane.showMessageDialog(rootPane, "Dispositivo insertado con exito");
-            
-        } else{
-            JOptionPane.showMessageDialog(rootPane, "Id repetido, no se puede instertar");   
-        }    
+            JOptionPane.showMessageDialog(rootPane, "Dispositivo insertado con éxito");
+        } else {
+            JOptionPane.showMessageDialog(rootPane, "Id repetido, no se puede insertar");
+        }
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(rootPane, "Error: El ID y el Consumo Eléctrico deben ser números enteros.");
     }
-    
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -449,14 +467,14 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
 
     private void jTSerialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTSerialActionPerformed
         // TODO add your handling code here: // LO QUE HACE ESTO ES DISPARAR PARA QUE SE EJECUTE ESTAS INSTRUCCIONES
-       
+
 
     }//GEN-LAST:event_jTSerialActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-         insertarDatos();
-        contDR.consultarTodos();
+        insertarDatos();
+        
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jTConsumoelectricoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTConsumoelectricoActionPerformed
@@ -471,8 +489,8 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
         try {
             int idABuscar = Integer.parseInt(jTid.getText());
-            consultarID (idABuscar);
-            
+            consultarID(idABuscar);
+
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(rootPane, "¡Error! Debes ingresar un número válido en el campo ID.");
         }
@@ -480,7 +498,7 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
 
     private void jBConsultarTodosButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBConsultarTodosButtonActionPerformed
         // TODO add your handling code here:
-        consultarTodos ();
+        consultarTodos();
     }//GEN-LAST:event_jBConsultarTodosButtonActionPerformed
 
     private void jComboBoxTipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxTipoActionPerformed
@@ -498,25 +516,25 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
             actualizarDatos(idAActualizar);
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(rootPane, "Por favor, ingrese un número de ID válido para poder actualizar.");
-            }
+        }
     }//GEN-LAST:event_jBActualizarButtonActionPerformed
 
     private void jBborrarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBborrarButtonActionPerformed
         // TODO add your handling code here:
         try {
-    // 1. INTENTAMOS convertir el texto a número
+            // 1. INTENTAMOS convertir el texto a número
             int idABorrar = Integer.parseInt(jTid.getText());
-    
-    // Si la conversión funciona, continúa con el borrado normalmente
+
+            // Si la conversión funciona, continúa con el borrado normalmente
             borrarDatos(idABorrar);
 
         } catch (NumberFormatException e) {
-    // 2. Si el usuario escribió letras o lo dejó vacío, Java salta DIRECTO a este bloque
-    // "e" es una variable que guarda la información detallada del error.
-    
-    // Aquí controlas la situación avisándole amablemente al usuario
-                JOptionPane.showMessageDialog(rootPane, "¡Error! Debes ingresar un número válido en el campo ID.");
-}
+            // 2. Si el usuario escribió letras o lo dejó vacío, Java salta DIRECTO a este bloque
+            // "e" es una variable que guarda la información detallada del error.
+
+            // Aquí controlas la situación avisándole amablemente al usuario
+            JOptionPane.showMessageDialog(rootPane, "¡Error! Debes ingresar un número válido en el campo ID.");
+        }
 
     }//GEN-LAST:event_jBborrarButtonActionPerformed
 
