@@ -5,6 +5,7 @@
 package vistaGUI;
 
 import controlador.ControladorIncidencia;
+import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.Incidencia;
@@ -481,6 +482,54 @@ public class IncidenciaGUI extends javax.swing.JFrame {
         insertarJTable();
         JOptionPane.showMessageDialog(rootPane, "Incidencias ordenadas exitosamente usando QuickSort.");
     }//GEN-LAST:event_jButtonQuickSortActionPerformed
+
+    public JButton getjBActualizarButton() {
+        return jBActualizarButton;
+    }
+
+    public void setjBActualizarButton(JButton jBActualizarButton) {
+        this.jBActualizarButton = jBActualizarButton;
+    }
+
+    public JButton getjBConsultarTodosButton() {
+        return jBConsultarTodosButton;
+    }
+
+    public void setjBConsultarTodosButton(JButton jBConsultarTodosButton) {
+        this.jBConsultarTodosButton = jBConsultarTodosButton;
+    }
+
+    public JButton getjBConsultariDButton() {
+        return jBConsultariDButton;
+    }
+
+    public void setjBConsultariDButton(JButton jBConsultariDButton) {
+        this.jBConsultariDButton = jBConsultariDButton;
+    }
+
+    public JButton getjBborrarButton() {
+        return jBborrarButton;
+    }
+
+    public void setjBborrarButton(JButton jBborrarButton) {
+        this.jBborrarButton = jBborrarButton;
+    }
+
+    public JButton getjButton1() {
+        return jButton1;
+    }
+
+    public void setjButton1(JButton jButton1) {
+        this.jButton1 = jButton1;
+    }
+
+    public JButton getjButtonQuickSort() {
+        return jButtonQuickSort;
+    }
+
+    public void setjButtonQuickSort(JButton jButtonQuickSort) {
+        this.jButtonQuickSort = jButtonQuickSort;
+    }
 
     /**
      * @param args the command line arguments

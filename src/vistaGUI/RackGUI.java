@@ -5,6 +5,7 @@
 package vistaGUI;
 
 import controlador.ControladorRack;
+import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.Rack;
@@ -392,6 +393,46 @@ public class RackGUI extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new RackGUI().setVisible(true));
+    }
+
+    public JButton getjBActualizar() {
+        return jBActualizar;
+    }
+
+    public void setjBActualizar(JButton jBActualizar) {
+        this.jBActualizar = jBActualizar;
+    }
+
+    public JButton getjBBorrar() {
+        return jBBorrar;
+    }
+
+    public void setjBBorrar(JButton jBBorrar) {
+        this.jBBorrar = jBBorrar;
+    }
+
+    public JButton getjBConsultarID() {
+        return jBConsultarID;
+    }
+
+    public void setjBConsultarID(JButton jBConsultarID) {
+        this.jBConsultarID = jBConsultarID;
+    }
+
+    public JButton getjBConsultarTodos() {
+        return jBConsultarTodos;
+    }
+
+    public void setjBConsultarTodos(JButton jBConsultarTodos) {
+        this.jBConsultarTodos = jBConsultarTodos;
+    }
+
+    public JButton getjBinsertar() {
+        return jBinsertar;
+    }
+
+    public void setjBinsertar(JButton jBinsertar) {
+        this.jBinsertar = jBinsertar;
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

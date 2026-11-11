@@ -5,6 +5,7 @@
 package vistaGUI;
 
 import controlador.ControladorCiudad;
+import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.Ciudad;
@@ -194,7 +195,7 @@ public class CiudadGUI extends javax.swing.JFrame {
 
         jLabel3.setText("Pais");
 
-        jCPais.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jCPais.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Colombia", "Argentina", "Brasil" }));
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -260,10 +261,10 @@ public class CiudadGUI extends javax.swing.JFrame {
                             .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jCPais, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jTNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTiD, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 122, Short.MAX_VALUE)
+                            .addComponent(jTiD, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jCPais, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 78, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jBConsultariDButton)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
@@ -405,6 +406,46 @@ public class CiudadGUI extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new CiudadGUI().setVisible(true));
+    }
+
+    public JButton getjBActualizarButton() {
+        return jBActualizarButton;
+    }
+
+    public void setjBActualizarButton(JButton jBActualizarButton) {
+        this.jBActualizarButton = jBActualizarButton;
+    }
+
+    public JButton getjBConsultarTodosButton() {
+        return jBConsultarTodosButton;
+    }
+
+    public void setjBConsultarTodosButton(JButton jBConsultarTodosButton) {
+        this.jBConsultarTodosButton = jBConsultarTodosButton;
+    }
+
+    public JButton getjBConsultariDButton() {
+        return jBConsultariDButton;
+    }
+
+    public void setjBConsultariDButton(JButton jBConsultariDButton) {
+        this.jBConsultariDButton = jBConsultariDButton;
+    }
+
+    public JButton getjBborrarButton() {
+        return jBborrarButton;
+    }
+
+    public void setjBborrarButton(JButton jBborrarButton) {
+        this.jBborrarButton = jBborrarButton;
+    }
+
+    public JButton getjBinsertarButton() {
+        return jBinsertarButton;
+    }
+
+    public void setjBinsertarButton(JButton jBinsertarButton) {
+        this.jBinsertarButton = jBinsertarButton;
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

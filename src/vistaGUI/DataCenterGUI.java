@@ -2,6 +2,7 @@ package vistaGUI;
 
 import controlador.ControladorDataCenter;
 import javax.swing.DefaultListModel;
+import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.DataCenter;
@@ -421,6 +422,70 @@ public class DataCenterGUI extends javax.swing.JFrame {
 
         /* Create and display the form */  
         java.awt.EventQueue.invokeLater(() -> new DataCenterGUI().setVisible(true));
+    }
+
+    public JButton getjBActualizarButton() {
+        return jBActualizarButton;
+    }
+
+    public void setjBActualizarButton(JButton jBActualizarButton) {
+        this.jBActualizarButton = jBActualizarButton;
+    }
+
+    public JButton getjBConsultarTodosButton() {
+        return jBConsultarTodosButton;
+    }
+
+    public void setjBConsultarTodosButton(JButton jBConsultarTodosButton) {
+        this.jBConsultarTodosButton = jBConsultarTodosButton;
+    }
+
+    public JButton getjBConsultariDButton() {
+        return jBConsultariDButton;
+    }
+
+    public void setjBConsultariDButton(JButton jBConsultariDButton) {
+        this.jBConsultariDButton = jBConsultariDButton;
+    }
+
+    public JButton getjBborrarButton() {
+        return jBborrarButton;
+    }
+
+    public void setjBborrarButton(JButton jBborrarButton) {
+        this.jBborrarButton = jBborrarButton;
+    }
+
+    public JButton getjBinsertarButton() {
+        return jBinsertarButton;
+    }
+
+    public void setjBinsertarButton(JButton jBinsertarButton) {
+        this.jBinsertarButton = jBinsertarButton;
+    }
+
+    public JButton getjButton2() {
+        return jButton2;
+    }
+
+    public void setjButton2(JButton jButton2) {
+        this.jButton2 = jButton2;
+    }
+
+    public JButton getjButtonMergeSort() {
+        return jButtonMergeSort;
+    }
+
+    public void setjButtonMergeSort(JButton jButtonMergeSort) {
+        this.jButtonMergeSort = jButtonMergeSort;
+    }
+
+    public JButton getjButtonQuickSort() {
+        return jButtonQuickSort;
+    }
+
+    public void setjButtonQuickSort(JButton jButtonQuickSort) {
+        this.jButtonQuickSort = jButtonQuickSort;
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

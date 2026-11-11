@@ -1,6 +1,7 @@
 package vistaGUI;
 
 import controlador.ControladorPais;
+import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.Pais;
@@ -441,6 +442,48 @@ public class PaisGUI extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new PaisGUI().setVisible(true));
     }
 
+    public JButton getjBActualizarButton() {
+        return jBActualizarButton;
+    }
+
+    public void setjBActualizarButton(JButton jBActualizarButton) {
+        this.jBActualizarButton = jBActualizarButton;
+    }
+
+    public JButton getjBConsultarTodosButton() {
+        return jBConsultarTodosButton;
+    }
+
+    public void setjBConsultarTodosButton(JButton jBConsultarTodosButton) {
+        this.jBConsultarTodosButton = jBConsultarTodosButton;
+    }
+
+    public JButton getjBConsultariDButton() {
+        return jBConsultariDButton;
+    }
+
+    public void setjBConsultariDButton(JButton jBConsultariDButton) {
+        this.jBConsultariDButton = jBConsultariDButton;
+    }
+
+    public JButton getjBborrarButton() {
+        return jBborrarButton;
+    }
+
+    public void setjBborrarButton(JButton jBborrarButton) {
+        this.jBborrarButton = jBborrarButton;
+    }
+
+    public JButton getjBinsertarButton() {
+        return jBinsertarButton;
+    }
+
+    public void setjBinsertarButton(JButton jBinsertarButton) {
+        this.jBinsertarButton = jBinsertarButton;
+    }
+
+    
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jBActualizarButton;
     private javax.swing.JButton jBConsultarTodosButton;

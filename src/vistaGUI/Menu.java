@@ -36,7 +36,6 @@ public class Menu extends javax.swing.JFrame {
         jCheckBoxMenuItem4 = new javax.swing.JCheckBoxMenuItem();
         jCheckBoxMenuItem5 = new javax.swing.JCheckBoxMenuItem();
         jCheckBoxMenuItem6 = new javax.swing.JCheckBoxMenuItem();
-        jMenu2 = new javax.swing.JMenu();
 
         jMenu1.setText("Menú");
 
@@ -80,20 +79,17 @@ public class Menu extends javax.swing.JFrame {
 
         jMenuBar1.add(jMenu1);
 
-        jMenu2.setText("Edit");
-        jMenuBar1.add(jMenu2);
-
         setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGap(0, 695, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 274, Short.MAX_VALUE)
+            .addGap(0, 427, Short.MAX_VALUE)
         );
 
         pack();
@@ -126,33 +122,107 @@ public class Menu extends javax.swing.JFrame {
     private void IncidenciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IncidenciaActionPerformed
         // TODO add your handling code here:
         IncidenciaGUI objIG = new IncidenciaGUI();
-        objIG.setVisible(true);
+        if (tipoUsuario.equals("Gerente TI"))
+        {
+           
+            objIG.getjBActualizarButton().setVisible(false);
+            objIG.getjBborrarButton().setEnabled(false);
+            objIG.getjButton1().setEnabled(false);
+            objIG.setVisible(true);
+          
+        }else if(tipoUsuario.equals("Ing de Soporte")){
+            objIG.getjBborrarButton().setEnabled(false);
+            objIG.setVisible(true);
+        } else if (tipoUsuario.equals("Administrador")){
+            objIG.setVisible(true);
+            
+        }
     }//GEN-LAST:event_IncidenciaActionPerformed
 
     private void jCheckBoxMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxMenuItem1ActionPerformed
         // TODO add your handling code here:
         DataCenterGUI objDC = new DataCenterGUI();
-        objDC.setVisible(true);
+        if (tipoUsuario.equals("Gerente TI"))
+        {
+           
+            objDC.getjBActualizarButton().setVisible(false);
+            objDC.getjBborrarButton().setEnabled(false);
+            objDC.getjBinsertarButton().setEnabled(false);
+            objDC.setVisible(true);
+          
+        }else if(tipoUsuario.equals("Ing de Soporte")){
+            objDC.getjBborrarButton().setEnabled(false);
+            objDC.setVisible(true);
+        } else if (tipoUsuario.equals("Administrador")){
+            objDC.setVisible(true);
+            
+        }
+        
         
     }//GEN-LAST:event_jCheckBoxMenuItem1ActionPerformed
 
     private void jCheckBoxMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxMenuItem3ActionPerformed
         // TODO add your handling code here:
         PaisGUI objP = new PaisGUI();
-        objP.setVisible(true);
+        if (tipoUsuario.equals("Gerente TI"))
+        {
+           
+            objP.getjBActualizarButton().setVisible(false);
+            objP.getjBborrarButton().setEnabled(false);
+            objP.getjBinsertarButton().setEnabled(false);
+            objP.setVisible(true);
+          
+        }else if(tipoUsuario.equals("Ing de Soporte")){
+            objP.getjBborrarButton().setEnabled(false);
+            objP.setVisible(true);
+        } else if (tipoUsuario.equals("Administrador")){
+            objP.setVisible(true);
+            
+        }
+        
     }//GEN-LAST:event_jCheckBoxMenuItem3ActionPerformed
 
     private void jCheckBoxMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxMenuItem2ActionPerformed
         // TODO add your handling code here:
         CiudadGUI objC = new CiudadGUI();
-        objC.setVisible(true);
+        if (tipoUsuario.equals("Gerente TI"))
+        {
+           
+            objC.getjBActualizarButton().setVisible(false);
+            objC.getjBborrarButton().setEnabled(false);
+            objC.getjBinsertarButton().setEnabled(false);
+            objC.setVisible(true);
+          
+        }else if(tipoUsuario.equals("Ing de Soporte")){
+            objC.getjBborrarButton().setEnabled(false);
+            objC.setVisible(true);
+        } else if (tipoUsuario.equals("Administrador")){
+            objC.setVisible(true);
+            
+        }
+        
         
     }//GEN-LAST:event_jCheckBoxMenuItem2ActionPerformed
 
     private void jCheckBoxMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxMenuItem4ActionPerformed
         // TODO add your handling code here:
         RackGUI objR = new RackGUI();
-        objR.setVisible(true);
+        if (tipoUsuario.equals("Gerente TI"))
+        {
+           
+            objR.getjBActualizar().setVisible(false);
+            objR.getjBBorrar().setEnabled(false);
+            objR.getjBinsertar().setEnabled(false);
+            objR.setVisible(true);
+          
+        }else if(tipoUsuario.equals("Ing de Soporte")){
+            objR.getjBBorrar().setEnabled(false);
+            objR.setVisible(true);
+        } else if (tipoUsuario.equals("Administrador")){
+            objR.setVisible(true);
+            
+        }
+        
         
     }//GEN-LAST:event_jCheckBoxMenuItem4ActionPerformed
 
@@ -165,7 +235,21 @@ public class Menu extends javax.swing.JFrame {
     private void jCheckBoxMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxMenuItem6ActionPerformed
         // TODO add your handling code here:
         IngenieroSoporteGUI objINg = new IngenieroSoporteGUI();
-        objINg.setVisible(true);
+        if (tipoUsuario.equals("Gerente TI"))
+        {
+           
+            objINg.getjBActualizar().setVisible(false);
+            objINg.getjBBorrar().setEnabled(false);
+            objINg.setVisible(true);
+          
+        }else if(tipoUsuario.equals("Ing de Soporte")){
+            objINg.getjBBorrar().setEnabled(false);
+            objINg.setVisible(true);
+        } else if (tipoUsuario.equals("Administrador")){
+            objINg.setVisible(true);
+            
+        }
+        
     }//GEN-LAST:event_jCheckBoxMenuItem6ActionPerformed
 
     
@@ -204,7 +288,6 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JCheckBoxMenuItem jCheckBoxMenuItem5;
     private javax.swing.JCheckBoxMenuItem jCheckBoxMenuItem6;
     private javax.swing.JMenu jMenu1;
-    private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
     // End of variables declaration//GEN-END:variables
 }
