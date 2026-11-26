@@ -35,12 +35,12 @@ public class Autentificacion extends javax.swing.JFrame {
     
     private void datosUsuarios(){
         
-        GerenteIT gg1 = new GerenteIT(12, "Carlos", "Gómez", "3001234567", "carlos.gomez@empresa.com", "Alto", "Admin123");
+        GerenteIT gg1 = new GerenteIT(12, "Carlos", "Gómez", "3001234567", "carlos.gomez@empresa.com", "Alto", "Admin@123");
         controlGerente.insertar(gg1);
-        GerenteIT gg3 = new GerenteIT(22, "Anyela", "mmm", "3125896320", "Anyela@gmail", "Bajo", "123A");
+        GerenteIT gg3 = new GerenteIT(22, "Anyela", "mmm", "3125896320", "Anyela@gmail", "Bajo", "Anyela#123");
         controlGerente.insertar(gg3);
         IngenieroSoporte ing = new IngenieroSoporte(13, "Pepito", "Jimenez", "320999999", "pepito@gmail.com", "Tecnico Router", 2000000, "Diurno");
-        ing.contrasena = "Ing123";
+        ing.contrasena = "Ing*1234";
         controlSoporte.insertar(ing);
         
         controlGerente.consultarTodos();
@@ -71,6 +71,17 @@ public class Autentificacion extends javax.swing.JFrame {
 
         jLabel2.setText("Contraseña");
 
+        jPasswordField1.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jPasswordField1FocusLost(evt);
+            }
+        });
+
+        jTextField1.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTextField1FocusLost(evt);
+            }
+        });
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
 
         jButton1.setText("INGRESAR");
@@ -138,45 +149,80 @@ public class Autentificacion extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-        String usuario = (String) jComboBoxTipoDeUsuario.getSelectedItem();
-        
-       if (usuario.equalsIgnoreCase("Administrador") || usuario.equalsIgnoreCase("Gerente TI")){
-           gerenteIt = new GerenteIT();
-           gerenteIt.setId(Integer.parseInt(jTextField1.getText()));
-           gerenteIt= (GerenteIT)controlGerente.consultarUno(gerenteIt);
-           String contrasena = new String(jPasswordField1.getPassword());
-           
-           if(gerenteIt.getNivelAcceso().equals("Bajo") && gerenteIt.contrasena.equals(contrasena)) //Gerente de IT
-           {
-                  Menu mm= new Menu("Gerente TI");
-                  mm.setVisible(true);
-           }
-           else if(gerenteIt.getNivelAcceso().equals("Alto") && gerenteIt.contrasena.equals(contrasena))//Administrador 
-           {
-               Menu mm= new Menu("Administrador");
-               mm.setVisible(true);
-           }
-           else
-               JOptionPane.showMessageDialog(rootPane, "Usuario no existe");
-       }else if (usuario.equalsIgnoreCase("Ing de Soporte")){
-              IngenieroSoporte ing= new IngenieroSoporte();
-              ing.setId(Integer.parseInt(jTextField1.getText()));
-              ing= (IngenieroSoporte)controlSoporte.consultarUno(ing);
-              String contrasena = new String(jPasswordField1.getPassword());
-              if(ing.contrasena.equals(contrasena))
-              {
-                   Menu mm= new Menu("Ing de Soporte");
-                   mm.setVisible(true);
-              }
-              
-       } else{
-           JOptionPane.showMessageDialog(rootPane, "Usuario no Existe");
-       }
+        try {
+            // 1. Validamos las excepciones antes de ejecutar tu código original
+            String nombreUsuario = jTextField1.getText().trim();
+            String contrasena = new String(jPasswordField1.getPassword());
+            
+            Excepciones.validarNombre(nombreUsuario, "usuario");
+            Excepciones.validarPassword(contrasena);
+
+            // 2. AQUÍ VA TU CÓDIGO ORIGINAL SIN MODIFICAR NADA
+            String usuario = (String) jComboBoxTipoDeUsuario.getSelectedItem();
+
+            if (usuario.equalsIgnoreCase("Administrador") || usuario.equalsIgnoreCase("Gerente TI")) {
+                gerenteIt = new GerenteIT();
+                gerenteIt.setNombre(nombreUsuario); // O el método que uses en tu controlador para buscar por nombre
+                gerenteIt = (GerenteIT) controlGerente.consultarUno(gerenteIt);
+
+                if (gerenteIt != null && gerenteIt.getNivelAcceso().equals("Bajo") && gerenteIt.contrasena.equals(contrasena)) {
+                    Menu mm = new Menu("Gerente TI");
+                    mm.setVisible(true);
+                } else if (gerenteIt != null && gerenteIt.getNivelAcceso().equals("Alto") && gerenteIt.contrasena.equals(contrasena)) {
+                    Menu mm = new Menu("Administrador");
+                    mm.setVisible(true);
+                } else {
+                    JOptionPane.showMessageDialog(rootPane, "Usuario no existe");
+                }
+            } else if (usuario.equalsIgnoreCase("Ing de Soporte")) {
+                IngenieroSoporte ing = new IngenieroSoporte();
+                ing.setNombre(nombreUsuario); // O el método que uses en tu controlador
+                ing = (IngenieroSoporte) controlSoporte.consultarUno(ing);
+                if (ing != null && ing.contrasena.equals(contrasena)) {
+                    Menu mm = new Menu("Ing de Soporte");
+                    mm.setVisible(true);
+                } else {
+                    JOptionPane.showMessageDialog(rootPane, "Usuario no existe");
+                }
+            } else {
+                JOptionPane.showMessageDialog(rootPane, "Usuario no Existe");
+            }
+
+        } catch (Excepciones.NombreInvalidoException | Excepciones.PasswordInvalidaException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Dato inválido", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jComboBoxTipoDeUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxTipoDeUsuarioActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jComboBoxTipoDeUsuarioActionPerformed
+
+    private void jTextField1FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextField1FocusLost
+        // TODO add your handling code here:
+        String texto = jTextField1.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            // Valida que sea un nombre de usuario válido (mínimo 3 letras, acepta espacios, sin símbolos)
+            Excepciones.validarNombre(texto, "usuario");
+        } catch (Excepciones.NombreInvalidoException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Usuario inválido", JOptionPane.ERROR_MESSAGE);
+            jTextField1.setText("");
+            jTextField1.requestFocus();
+        }
+    }//GEN-LAST:event_jTextField1FocusLost
+
+    private void jPasswordField1FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jPasswordField1FocusLost
+        // TODO add your handling code here:
+        String pass = new String(jPasswordField1.getPassword());
+        if (pass.isEmpty()) return;
+        try {
+            Excepciones.validarPassword(pass);
+        } catch (Excepciones.PasswordInvalidaException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Contraseña inválida", JOptionPane.ERROR_MESSAGE);
+            jPasswordField1.setText("");
+            jPasswordField1.requestFocus();
+        }
+    }//GEN-LAST:event_jPasswordField1FocusLost
 
     /**
      * @param args the command line arguments

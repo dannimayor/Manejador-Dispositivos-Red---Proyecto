@@ -1,7 +1,7 @@
 
 package vistaGUI;
 
-import controlador.ControladorIngenieroSoporte;
+import controlador.*;
 import javax.swing.JButton;
 import javax.swing.table.DefaultTableModel;
 import modelo.IngenieroSoporte;
@@ -56,17 +56,31 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
         jTable1.setModel(model);
     }
     
-    private void insertarDatos() {
+        private void insertarDatos() {
         try {
+            int id = Integer.parseInt(jTextField1.getText().trim());
+            String nombre = jTextField2.getText().trim();
+            String apellido = jTextField3.getText().trim();
+            String telefono = jTextField4.getText().trim();
+            String correo = jTextField5.getText().trim();
+            String especialidad = jTextField6.getText().trim();
+            String salarioTexto = jTextField7.getText().trim();
+
+            // Validamos con tus excepciones personalizadas
+            Excepciones.validarNombre(nombre, "ingeniero");
+            Excepciones.validarNombre(apellido, "apellido");
+            Excepciones.validarCorreo(correo);
+            Excepciones.validarNumero(salarioTexto, "Salario", true);
+
             ingenieroObj = new IngenieroSoporte();
-            ingenieroObj.setId(Integer.parseInt(jTextField1.getText().trim()));
-            ingenieroObj.setNombre(jTextField2.getText().trim());
-            ingenieroObj.setApellido(jTextField3.getText().trim());
-            ingenieroObj.setTelefono(jTextField4.getText().trim());
-            ingenieroObj.setCorreoCorporativo(jTextField5.getText().trim());
-            ingenieroObj.setEspecialidad(jTextField6.getText().trim());
-            ingenieroObj.setSalario(Double.parseDouble(jTextField7.getText().trim()));
-            ingenieroObj.setTurno(jComboBox.getActionCommand().trim());
+            ingenieroObj.setId(id);
+            ingenieroObj.setNombre(nombre);
+            ingenieroObj.setApellido(apellido);
+            ingenieroObj.setTelefono(telefono);
+            ingenieroObj.setCorreoCorporativo(correo);
+            ingenieroObj.setEspecialidad(especialidad);
+            ingenieroObj.setSalario(Double.parseDouble(salarioTexto));
+            ingenieroObj.setTurno(String.valueOf(jComboBox.getSelectedItem()).trim());
 
             if (controladorIngenieroSoporte.insertar(ingenieroObj)) {
                 insertarJTable();
@@ -76,22 +90,37 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
                 javax.swing.JOptionPane.showMessageDialog(rootPane, "ID repetido, no se puede insertar.");
             }
         } catch (NumberFormatException e) {
-            javax.swing.JOptionPane.showMessageDialog(rootPane, "Verifique que el ID sea entero y el salario un número válido.");
+            javax.swing.JOptionPane.showMessageDialog(rootPane, "El ID debe ser un número entero válido.");
+        } catch (Excepciones.NombreInvalidoException | Excepciones.CorreoInvalidoException | Excepciones.DatoNumericoInvalidoException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Dato inválido", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }
+
     
-    private void actualizarDatos(int id) {
+        private void actualizarDatos(int id) {
         try {
+            String nombre = jTextField2.getText().trim();
+            String apellido = jTextField3.getText().trim();
+            String telefono = jTextField4.getText().trim();
+            String correo = jTextField5.getText().trim();
+            String especialidad = jTextField6.getText().trim();
+            String salarioTexto = jTextField7.getText().trim();
+
+            // Validamos con tus excepciones personalizadas
+            Excepciones.validarNombre(nombre, "ingeniero");
+            Excepciones.validarNombre(apellido, "apellido");
+            Excepciones.validarCorreo(correo);
+            Excepciones.validarNumero(salarioTexto, "Salario", true);
+
             IngenieroSoporte ingenieroMod = new IngenieroSoporte();
             ingenieroMod.setId(id);
-            ingenieroMod.setNombre(jTextField2.getText().trim());
-            ingenieroMod.setApellido(jTextField3.getText().trim());
-            ingenieroMod.setTelefono(jTextField4.getText().trim());
-            ingenieroMod.setCorreoCorporativo(jTextField5.getText().trim());
-            ingenieroMod.setEspecialidad(jTextField6.getText().trim());
-            ingenieroMod.setSalario(Double.parseDouble(jTextField7.getText().trim()));
+            ingenieroMod.setNombre(nombre);
+            ingenieroMod.setApellido(apellido);
+            ingenieroMod.setTelefono(telefono);
+            ingenieroMod.setCorreoCorporativo(correo);
+            ingenieroMod.setEspecialidad(especialidad);
+            ingenieroMod.setSalario(Double.parseDouble(salarioTexto));
             ingenieroMod.setTurno(String.valueOf(jComboBox.getSelectedItem()).trim());
-
 
             Object resultado = controladorIngenieroSoporte.update(ingenieroMod);
             if (resultado != null) {
@@ -101,10 +130,13 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
             } else {
                 javax.swing.JOptionPane.showMessageDialog(rootPane, "No se pudo actualizar. Verifique que el ID exista.");
             }
-        } catch (NumberFormatException e) {
-            javax.swing.JOptionPane.showMessageDialog(rootPane, "Ingrese valores numéricos válidos en ID y Salario.");
+        } catch (Excepciones.NombreInvalidoException | Excepciones.CorreoInvalidoException | Excepciones.DatoNumericoInvalidoException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Dato inválido", javax.swing.JOptionPane.ERROR_MESSAGE);
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, "Error al actualizar los datos.");
         }
     }
+
     
     private void borrarDatos(int id) {
         IngenieroSoporte objProvisional = new IngenieroSoporte(id, "", "", "", "", "", 0.0, "");
@@ -198,20 +230,54 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
         jLabel1.setText("ID");
 
         jTextField1.setText("0");
+        jTextField1.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTextField1FocusLost(evt);
+            }
+        });
 
         jLabel2.setText("Nombre");
 
+        jTextField2.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTextField2FocusLost(evt);
+            }
+        });
+
         jLabel3.setText("Apellido");
 
+        jTextField3.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTextField3FocusLost(evt);
+            }
+        });
         jTextField3.addActionListener(this::jTextField3ActionPerformed);
 
         jLabel4.setText("Teléfono");
 
+        jTextField4.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTextField4FocusLost(evt);
+            }
+        });
+
         jLabel5.setText("Correo Corporativo");
+
+        jTextField5.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTextField5FocusLost(evt);
+            }
+        });
 
         jLabel6.setText("Especialidad");
 
         jLabel7.setText("Salario");
+
+        jTextField7.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTextField7FocusLost(evt);
+            }
+        });
 
         jLabel8.setText("Turno");
 
@@ -455,6 +521,107 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
     private void jComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jComboBoxActionPerformed
+
+    private void jTextField1FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextField1FocusLost
+        // TODO add your handling code here:
+        String texto = jTextField1.getText().trim();
+
+        // Si está vacío, no bloqueamos al usuario todavía
+        if (texto.isEmpty()) {
+            return;
+        }
+
+        try {
+            // Valida que sea entero (si tiene letras o punto decimal como "12.5", falla y va al catch)
+            int id = Integer.parseInt(texto);
+
+            // Evita números negativos
+            if (id < 0) {
+                throw new NumberFormatException("El ID no puede ser negativo.");
+            }
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, 
+                "El ID solo debe contener números enteros (sin letras ni decimales).", 
+                "Dato inválido", 
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            
+            // Regresa el valor a "0" (igual que en tu método limpiarCampos)
+            jTextField1.setText("0");
+            
+            // Devuelve el cursor obligatoriamente al campo del ID
+            jTextField1.requestFocus();
+        }
+
+        
+    }//GEN-LAST:event_jTextField1FocusLost
+
+    private void jTextField2FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextField2FocusLost
+        // TODO add your handling code here:
+        String texto = jTextField2.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarNombre(texto, "ingeniero");
+        } catch (Excepciones.NombreInvalidoException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Nombre inválido", javax.swing.JOptionPane.ERROR_MESSAGE);
+            jTextField2.setText("");
+            jTextField2.requestFocus();
+        }
+        
+    }//GEN-LAST:event_jTextField2FocusLost
+
+    private void jTextField5FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextField5FocusLost
+        // TODO add your handling code here:
+        String texto = jTextField5.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarCorreo(texto);
+        } catch (Excepciones.CorreoInvalidoException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Correo inválido", javax.swing.JOptionPane.ERROR_MESSAGE);
+            jTextField5.setText("");
+            jTextField5.requestFocus();
+        } 
+    }//GEN-LAST:event_jTextField5FocusLost
+
+    private void jTextField7FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextField7FocusLost
+        // TODO add your handling code here:
+        String texto = jTextField7.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarNumero(texto, "Salario", true);
+        } catch (Excepciones.DatoNumericoInvalidoException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Salario inválido", javax.swing.JOptionPane.ERROR_MESSAGE);
+            jTextField7.setText("0.0");
+            jTextField7.requestFocus();
+        }
+    }//GEN-LAST:event_jTextField7FocusLost
+
+    private void jTextField3FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextField3FocusLost
+        // TODO add your handling code here:
+         String texto = jTextField3.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarNombre(texto, "apellido");
+        } catch (Excepciones.NombreInvalidoException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Apellido inválido", javax.swing.JOptionPane.ERROR_MESSAGE);
+            jTextField3.setText("");
+            jTextField3.requestFocus();
+        }
+        
+    }//GEN-LAST:event_jTextField3FocusLost
+
+    private void jTextField4FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextField4FocusLost
+        // TODO add your handling code here:
+        String texto = jTextField4.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarNumero(texto, "Teléfono", false);
+        } catch (Excepciones.DatoNumericoInvalidoException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Teléfono inválido", javax.swing.JOptionPane.ERROR_MESSAGE);
+            jTextField4.setText("");
+            jTextField4.requestFocus();
+        }
+    }//GEN-LAST:event_jTextField4FocusLost
 
     /**
      * @param args the command line arguments

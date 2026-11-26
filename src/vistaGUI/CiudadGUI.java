@@ -4,7 +4,7 @@
  */
 package vistaGUI;
 
-import controlador.ControladorCiudad;
+import controlador.*;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -68,11 +68,17 @@ public class CiudadGUI extends javax.swing.JFrame {
         jTable1.setModel(model);
     }
 
-    private void insertarDatos() {
+        private void insertarDatos() {
         try {
+            int id = Integer.parseInt(jTiD.getText().trim());
+            String nombre = jTNombre.getText().trim();
+
+            // Validamos el nombre con tu excepción personalizada antes de crear el objeto
+            Excepciones.validarNombre(nombre, "ciudad");
+
             ciudadObj = new Ciudad();
-            ciudadObj.setIdCiudad(Integer.parseInt(jTiD.getText().trim()));
-            ciudadObj.setNombre(jTNombre.getText().trim());
+            ciudadObj.setIdCiudad(id);
+            ciudadObj.setNombre(nombre);
 
             Pais pAsociado = new Pais();
             pAsociado.setNombre(jCPais.getSelectedItem().toString());
@@ -87,8 +93,11 @@ public class CiudadGUI extends javax.swing.JFrame {
             }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(rootPane, "El ID debe ser un número entero válido.");
+        } catch (Excepciones.NombreInvalidoException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Nombre inválido", JOptionPane.ERROR_MESSAGE);
         }
     }
+
 
     private void consultarID(int id) {
         Ciudad objetoProvisional = new Ciudad();
@@ -111,11 +120,16 @@ public class CiudadGUI extends javax.swing.JFrame {
         }
     }
 
-    private void actualizarDatos(int id) {
+        private void actualizarDatos(int id) {
         try {
+            String nombre = jTNombre.getText().trim();
+            
+            // Validamos también al actualizar
+            Excepciones.validarNombre(nombre, "ciudad");
+
             Ciudad ciudadModificada = new Ciudad();
             ciudadModificada.setIdCiudad(id);
-            ciudadModificada.setNombre(jTNombre.getText().trim());
+            ciudadModificada.setNombre(nombre);
 
             Pais pAsociado = new Pais();
             pAsociado.setNombre(jCPais.getSelectedItem().toString());
@@ -130,10 +144,13 @@ public class CiudadGUI extends javax.swing.JFrame {
             } else {
                 JOptionPane.showMessageDialog(rootPane, "No se pudo actualizar. Asegúrese de que el ID exista.");
             }
+        } catch (Excepciones.NombreInvalidoException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Nombre inválido", JOptionPane.ERROR_MESSAGE);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Error al actualizar los datos.");
         }
     }
+
 
     private void borrarDatos(int id) {
         Ciudad objetoProvisional = new Ciudad();
@@ -192,6 +209,17 @@ public class CiudadGUI extends javax.swing.JFrame {
         jLabel2.setText("Nombre");
 
         jTiD.setText("0");
+        jTiD.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTiDFocusLost(evt);
+            }
+        });
+
+        jTNombre.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTNombreFocusLost(evt);
+            }
+        });
 
         jLabel3.setText("Pais");
 
@@ -382,6 +410,62 @@ public class CiudadGUI extends javax.swing.JFrame {
             consultarID(idSel);
         }
     }//GEN-LAST:event_jTable1MouseClicked
+
+    private void jTNombreFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTNombreFocusLost
+        // TODO add your handling code here:
+         String texto = jTNombre.getText().trim();
+
+        // Si está vacío, dejamos que salga sin bloquear (por si solo quiere cerrar la ventana)
+        if (texto.isEmpty()) {
+            return;
+        }
+
+        try {
+            // Llamas a tu validador que lanza NombreInvalidoException si no cumple
+            Excepciones.validarNombre(texto, "ciudad");
+
+        } catch (Excepciones.NombreInvalidoException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Nombre inválido", JOptionPane.ERROR_MESSAGE);
+            jTNombre.setText(""); // Lo limpiamos para evitar un bucle infinito con jTiD
+            jTNombre.requestFocus();
+        }
+        
+    }//GEN-LAST:event_jTNombreFocusLost
+
+    private void jTiDFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTiDFocusLost
+        // TODO add your handling code here:
+        String texto = jTiD.getText().trim();
+
+        // Si el campo está vacío, no bloqueamos al usuario todavía
+        if (texto.isEmpty()) {
+            return;
+        }
+
+        try {
+            // Intentamos convertir a entero. Si tiene letras o punto decimal (ej: "12.5"),
+            // Java lanzará automáticamente una NumberFormatException.
+            int id = Integer.parseInt(texto);
+
+            // Opcional: Si no quieres permitir números negativos
+            if (id < 0) {
+                throw new NumberFormatException("El ID no puede ser negativo.");
+            }
+
+        } catch (NumberFormatException e) {
+            // 1. Mostrar mensaje de error
+            JOptionPane.showMessageDialog(rootPane, 
+                "El ID solo debe contener números enteros (sin letras ni decimales).", 
+                "Dato inválido", 
+                JOptionPane.ERROR_MESSAGE);
+            
+            // 2. Regresar el valor a "0" (como lo tienes en limpiarCampos)
+            jTiD.setText("0");
+            
+            // 3. Devolver el cursor obligatoriamente a jTiD para no dejarlo avanzar
+            jTiD.requestFocus();
+        }
+       
+    }//GEN-LAST:event_jTiDFocusLost
 
     /**
      * @param args the command line arguments

@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import modelo.Ciudad;
 
+
 /**
  *
  * @author Nikol Daniela
@@ -185,5 +186,4 @@ public class ControladorCiudad implements ICRUD{
             j++; k++;
         }
     }
-    
 }

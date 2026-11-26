@@ -1,6 +1,6 @@
 package vistaGUI;
 
-import controlador.ControladorDispRed;
+import controlador.*;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -94,48 +94,48 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
 
     }
 
-    private void actualizarDatos(int id) {
-        // 1. Creamos el objeto donde guardaremos los datos modificados
-        DispositivosRed dispModificado = new DispositivosRed();
-
-        // 2. Le asignamos el ID (el cual pasamos por parámetro y no debe cambiar)
-        dispModificado.setId(id);
-
-        // 3. Capturamos los nuevos valores desde los componentes de la interfaz
-        dispModificado.setNumeroSerie(jTSerial.getText());
-        dispModificado.setModelo(jTModelo.getText());
-        dispModificado.setDireccionIP(jTDireccionIP.getText());
-
-        // Convertimos el texto del consumo eléctrico a entero de forma segura
+        private void actualizarDatos(int id) {
         try {
-            dispModificado.setConsumoElectrico(Integer.parseInt(jTConsumoelectrico.getText()));
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(rootPane, "El consumo eléctrico debe ser un número entero válido.");
-            return; // Detiene la ejecución si el número es inválido
-        }
+            String serial = jTSerial.getText().trim();
+            String modelo = jTModelo.getText().trim();
+            String consumoTexto = jTConsumoelectrico.getText().trim();
+            String ip = jTDireccionIP.getText().trim();
 
-        // Capturamos las selecciones de los JComboBox
-        int indt = jComboBoxTipo.getSelectedIndex();
-        dispModificado.setTipo(jComboBoxTipo.getItemAt(indt));
+            // Validamos con tus excepciones personalizadas
+            Excepciones.validarNumero(consumoTexto, "Consumo Eléctrico", false);
+            Excepciones.validarIP(ip);
 
-        int indm = jComboBoxMarca.getSelectedIndex();
-        dispModificado.setMarca(jComboBoxMarca.getItemAt(indm));
+            DispositivosRed dispModificado = new DispositivosRed();
+            dispModificado.setId(id);
+            dispModificado.setNumeroSerie(serial);
+            dispModificado.setModelo(modelo);
+            dispModificado.setConsumoElectrico(Integer.parseInt(consumoTexto));
+            dispModificado.setDireccionIP(ip);
 
-        int ind = jCEstado.getSelectedIndex();
-        dispModificado.setEstado(jCEstado.getItemAt(ind));
+            int indt = jComboBoxTipo.getSelectedIndex();
+            dispModificado.setTipo(jComboBoxTipo.getItemAt(indt));
 
-        // 4. LE ENVIAMOS EL OBJETO COMPLETO AL CONTROLADOR
-        Object resultado = contDR.update(dispModificado);
+            int indm = jComboBoxMarca.getSelectedIndex();
+            dispModificado.setMarca(jComboBoxMarca.getItemAt(indm));
 
-        // 5. Evaluamos la respuesta del controlador
-        if (resultado != null) {
-            // Si el controlador lo actualizó con éxito, refrescamos la tabla visual
-            insertarJTable();
-            JOptionPane.showMessageDialog(rootPane, "Dispositivo actualizado con éxito en el sistema.");
-        } else {
-            JOptionPane.showMessageDialog(rootPane, "No se pudo actualizar. Asegúrese de que el ID exista.");
+            int ind = jCEstado.getSelectedIndex();
+            dispModificado.setEstado(jCEstado.getItemAt(ind));
+
+            Object resultado = contDR.update(dispModificado);
+
+            if (resultado != null) {
+                insertarJTable();
+                JOptionPane.showMessageDialog(rootPane, "Dispositivo actualizado con éxito en el sistema.");
+            } else {
+                JOptionPane.showMessageDialog(rootPane, "No se pudo actualizar. Asegúrese de que el ID exista.");
+            }
+        } catch (Excepciones.DatoNumericoInvalidoException | Excepciones.IpInvalidaException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Dato inválido", JOptionPane.ERROR_MESSAGE);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Error al actualizar los datos.");
         }
     }
+
 
     private void consultarTodos() {
         contDR.consultarTodos();
@@ -159,37 +159,47 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
         }
     }
 
-    private void insertarDatos() {
-    try {
-        dispored = new DispositivosRed();
+        private void insertarDatos() {
+        try {
+            int id = Integer.parseInt(jTid.getText().trim());
+            String serial = jTSerial.getText().trim();
+            String modelo = jTModelo.getText().trim();
+            String consumoTexto = jTConsumoelectrico.getText().trim();
+            String ip = jTDireccionIP.getText().trim();
 
-        dispored.setNumeroSerie(jTSerial.getText().trim());
+            // Validamos con tus excepciones personalizadas
+            Excepciones.validarNumero(consumoTexto, "Consumo Eléctrico", false);
+            Excepciones.validarIP(ip);
 
-        int indt = jComboBoxTipo.getSelectedIndex();
-        dispored.setTipo(jComboBoxTipo.getItemAt(indt));
+            dispored = new DispositivosRed();
+            dispored.setId(id);
+            dispored.setNumeroSerie(serial);
+            dispored.setModelo(modelo);
+            dispored.setConsumoElectrico(Integer.parseInt(consumoTexto));
+            dispored.setDireccionIP(ip);
 
-        int indm = jComboBoxMarca.getSelectedIndex();
-        dispored.setMarca(jComboBoxMarca.getItemAt(indm));
+            int indt = jComboBoxTipo.getSelectedIndex();
+            dispored.setTipo(jComboBoxTipo.getItemAt(indt));
 
-        // .trim() elimina espacios accidentales antes de convertir a número
-        dispored.setConsumoElectrico(Integer.parseInt(jTConsumoelectrico.getText().trim()));
-        dispored.setDireccionIP(jTDireccionIP.getText().trim());
-        dispored.setModelo(jTModelo.getText().trim());
-        dispored.setId(Integer.parseInt(jTid.getText().trim()));
+            int indm = jComboBoxMarca.getSelectedIndex();
+            dispored.setMarca(jComboBoxMarca.getItemAt(indm));
 
-        int ind = jCEstado.getSelectedIndex();
-        dispored.setEstado(jCEstado.getItemAt(ind));
+            int ind = jCEstado.getSelectedIndex();
+            dispored.setEstado(jCEstado.getItemAt(ind));
 
-        if (contDR.insertar(this.dispored)) {
-            insertarJTable();
-            JOptionPane.showMessageDialog(rootPane, "Dispositivo insertado con éxito");
-        } else {
-            JOptionPane.showMessageDialog(rootPane, "Id repetido, no se puede insertar");
+            if (contDR.insertar(this.dispored)) {
+                insertarJTable();
+                JOptionPane.showMessageDialog(rootPane, "Dispositivo insertado con éxito");
+            } else {
+                JOptionPane.showMessageDialog(rootPane, "Id repetido, no se puede insertar");
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(rootPane, "El ID debe ser un número entero válido.");
+        } catch (Excepciones.DatoNumericoInvalidoException | Excepciones.IpInvalidaException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Dato inválido", JOptionPane.ERROR_MESSAGE);
         }
-    } catch (NumberFormatException e) {
-        JOptionPane.showMessageDialog(rootPane, "Error: El ID y el Consumo Eléctrico deben ser números enteros.");
     }
-}
+
 
 
     /**
@@ -282,9 +292,24 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
         jTSerial.addActionListener(this::jTSerialActionPerformed);
 
         jTid.setText("0");
+        jTid.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTidFocusLost(evt);
+            }
+        });
 
+        jTConsumoelectrico.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTConsumoelectricoFocusLost(evt);
+            }
+        });
         jTConsumoelectrico.addActionListener(this::jTConsumoelectricoActionPerformed);
 
+        jTDireccionIP.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTDireccionIPFocusLost(evt);
+            }
+        });
         jTDireccionIP.addActionListener(this::jTDireccionIPActionPerformed);
 
         jButton1.setText("Insertar");
@@ -548,6 +573,64 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
         insertarJTable();
         JOptionPane.showMessageDialog(rootPane, "Dispositivos ordenados exitosamente usando QuickSort.");
     }//GEN-LAST:event_jButtonQuickSortActionPerformed
+
+    private void jTidFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTidFocusLost
+        // TODO add your handling code here:
+        String texto = jTid.getText().trim();
+
+        // Si está vacío, no bloqueamos al usuario todavía
+        if (texto.isEmpty()) {
+            return;
+        }
+
+        try {
+            // Valida que sea entero (si tiene letras o punto decimal como "12.5", falla y va al catch)
+            int id = Integer.parseInt(texto);
+
+            // Evita números negativos
+            if (id < 0) {
+                throw new NumberFormatException("El ID no puede ser negativo.");
+            }
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, 
+                "El ID solo debe contener números enteros (sin letras ni decimales).", 
+                "Dato inválido", 
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            
+            // Regresa el valor a "0" (igual que en tu método limpiarCampos)
+            jTid.setText("0");
+            
+            // Devuelve el cursor obligatoriamente al campo del ID
+            jTid.requestFocus();
+        }
+    }//GEN-LAST:event_jTidFocusLost
+
+    private void jTConsumoelectricoFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTConsumoelectricoFocusLost
+        // TODO add your handling code here:
+        String texto = jTConsumoelectrico.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarNumero(texto, "Consumo Eléctrico", false);
+        } catch (Excepciones.DatoNumericoInvalidoException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Consumo inválido", JOptionPane.ERROR_MESSAGE);
+            jTConsumoelectrico.setText("0");
+            jTConsumoelectrico.requestFocus();
+        }
+    }//GEN-LAST:event_jTConsumoelectricoFocusLost
+
+    private void jTDireccionIPFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTDireccionIPFocusLost
+        // TODO add your handling code here:
+        String texto = jTDireccionIP.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarIP(texto);
+        } catch (Excepciones.IpInvalidaException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "IP inválida", JOptionPane.ERROR_MESSAGE);
+            jTDireccionIP.setText("");
+            jTDireccionIP.requestFocus();
+        }
+    }//GEN-LAST:event_jTDireccionIPFocusLost
 
     public JButton getjBActualizarButton() {
         return jBActualizarButton;

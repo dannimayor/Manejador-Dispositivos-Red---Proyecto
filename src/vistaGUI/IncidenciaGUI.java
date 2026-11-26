@@ -246,6 +246,11 @@ public class IncidenciaGUI extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTable);
 
         jTid.setText("0");
+        jTid.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTidFocusLost(evt);
+            }
+        });
         jTid.addActionListener(this::jTidActionPerformed);
 
         jLabelid.setText("ID");
@@ -482,6 +487,10 @@ public class IncidenciaGUI extends javax.swing.JFrame {
         insertarJTable();
         JOptionPane.showMessageDialog(rootPane, "Incidencias ordenadas exitosamente usando QuickSort.");
     }//GEN-LAST:event_jButtonQuickSortActionPerformed
+
+    private void jTidFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTidFocusLost
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTidFocusLost
 
     public JButton getjBActualizarButton() {
         return jBActualizarButton;

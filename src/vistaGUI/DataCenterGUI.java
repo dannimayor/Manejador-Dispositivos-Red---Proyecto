@@ -1,7 +1,7 @@
 package vistaGUI;
 
-import controlador.ControladorDataCenter;
-import javax.swing.DefaultListModel;
+import controlador.*;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -19,7 +19,7 @@ public class DataCenterGUI extends javax.swing.JFrame {
     DataCenter dataCenterObj;
     Object[] data = new Object[3];
     DefaultTableModel model;
-    DefaultListModel<String> modelListaRacks;
+    DefaultComboBoxModel<String> modelListaRacks;
 
     /**
      * Creates new form DataCenterGUI
@@ -31,14 +31,14 @@ public class DataCenterGUI extends javax.swing.JFrame {
         data = new Object[3];
         model = (DefaultTableModel) jTable1.getModel();
         
-        modelListaRacks = new DefaultListModel<>();
+        modelListaRacks = new DefaultComboBoxModel<>();
         jListRacks.setModel(modelListaRacks);
+
         cargarDatosDefecto();
         insertarJTable();
     }
 
     private void cargarDatosDefecto() {
-        // Usamos el constructor completo de Rack(id, codigo, capacidad)
         DataCenter dc1 = new DataCenter(1, "DC Bogotá Central", null, null);
         dc1.agregarRack(new Rack(101, "Rack-A01", 42));
         dc1.agregarRack(new Rack(102, "Rack-A02", 36));
@@ -56,7 +56,8 @@ public class DataCenterGUI extends javax.swing.JFrame {
         for (DataCenter dc : controlDC.listaDataCenters) {
             data[0] = dc.getIdDataCenter();
             data[1] = dc.getNombre();
-            data[2] = "Racks: " + dc.getListaRacks(); // Muestra cuántos racks tiene
+            int cantidadRacks = (dc.getListaRacks() != null) ? dc.getListaRacks().size() : 0;
+            data[2] = "Racks: " + cantidadRacks;
 
             model.addRow(data);
         }
@@ -64,7 +65,7 @@ public class DataCenterGUI extends javax.swing.JFrame {
     }
 
     private void cargarRacksEnLista(DataCenter dc) {
-        modelListaRacks.clear();
+        modelListaRacks.removeAllElements();
         if (dc != null && dc.getListaRacks() != null) {
             for (Rack r : dc.getListaRacks()) {
                 modelListaRacks.addElement(r.getCodigoAlfanumerico() + " (" + r.getCapacidadUnidades() + "U)");
@@ -78,10 +79,8 @@ public class DataCenterGUI extends javax.swing.JFrame {
             int id = Integer.parseInt(jTid.getText().trim());
             String nombre = jTNombre.getText().trim();
 
-            if (nombre.isEmpty()) {
-                JOptionPane.showMessageDialog(rootPane, "El nombre no puede estar vacío.");
-                return;
-            }
+            // Validamos con tu excepción personalizada
+            Excepciones.validarNombre(nombre, "DataCenter");
 
             dataCenterObj = new DataCenter(id, nombre, null, null);
 
@@ -94,6 +93,8 @@ public class DataCenterGUI extends javax.swing.JFrame {
             }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(rootPane, "El ID debe ser un número entero válido.");
+        } catch (Excepciones.NombreInvalidoException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Nombre inválido", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -106,7 +107,7 @@ public class DataCenterGUI extends javax.swing.JFrame {
             DataCenter dc = (DataCenter) resultado;
 
             jTNombre.setText(dc.getNombre());
-            cargarRacksEnLista(dc); // Muestra sus racks en la JList
+            cargarRacksEnLista(dc); // Muestra sus racks en el ComboBox
 
             JOptionPane.showMessageDialog(rootPane, "DataCenter consultado con éxito");
         } else {
@@ -118,6 +119,10 @@ public class DataCenterGUI extends javax.swing.JFrame {
     private void actualizarDatos(int id) {
         try {
             String nuevoNombre = jTNombre.getText().trim();
+            
+            // Validamos con tu excepción personalizada
+            Excepciones.validarNombre(nuevoNombre, "DataCenter");
+
             DataCenter dcModificado = new DataCenter(id, nuevoNombre, null, null);
 
             Object resultado = controlDC.update(dcModificado);
@@ -129,6 +134,8 @@ public class DataCenterGUI extends javax.swing.JFrame {
             } else {
                 JOptionPane.showMessageDialog(rootPane, "No se pudo actualizar. Asegúrese de que el ID exista.");
             }
+        } catch (Excepciones.NombreInvalidoException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Nombre inválido", JOptionPane.ERROR_MESSAGE);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Error al actualizar los datos.");
         }
@@ -159,12 +166,16 @@ public class DataCenterGUI extends javax.swing.JFrame {
     private void limpiarCampos() {
         jTid.setText("0");
         jTNombre.setText("");
-        modelListaRacks.clear();
+        modelListaRacks.removeAllElements();
     }
+
+
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         jButton2 = new javax.swing.JButton();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jList1 = new javax.swing.JList<>();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         jTid = new javax.swing.JTextField();
@@ -176,13 +187,19 @@ public class DataCenterGUI extends javax.swing.JFrame {
         jBConsultariDButton = new javax.swing.JButton();
         jBConsultarTodosButton = new javax.swing.JButton();
         jBActualizarButton = new javax.swing.JButton();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        jListRacks = new javax.swing.JList<>();
         jLabel1 = new javax.swing.JLabel();
         jButtonMergeSort = new javax.swing.JButton();
         jButtonQuickSort = new javax.swing.JButton();
+        jListRacks = new javax.swing.JComboBox<>();
 
         jButton2.setText("jButton2");
+
+        jList1.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            public int getSize() { return strings.length; }
+            public String getElementAt(int i) { return strings[i]; }
+        });
+        jScrollPane3.setViewportView(jList1);
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -203,12 +220,22 @@ public class DataCenterGUI extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTable1);
 
         jTid.setText("0");
+        jTid.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTidFocusLost(evt);
+            }
+        });
         jTid.addActionListener(this::jTidActionPerformed);
 
         jLabelId.setText("ID");
 
         jLabelNombre.setText("Nombre");
 
+        jTNombre.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTNombreFocusLost(evt);
+            }
+        });
         jTNombre.addActionListener(this::jTNombreActionPerformed);
 
         jBinsertarButton.setText("Insertar");
@@ -226,8 +253,6 @@ public class DataCenterGUI extends javax.swing.JFrame {
         jBActualizarButton.setText("Actualizar");
         jBActualizarButton.addActionListener(this::jBActualizarButtonActionPerformed);
 
-        jScrollPane2.setViewportView(jListRacks);
-
         jLabel1.setText("Racks");
 
         jButtonMergeSort.setText("MergeSort");
@@ -235,6 +260,8 @@ public class DataCenterGUI extends javax.swing.JFrame {
 
         jButtonQuickSort.setText("QuickSort");
         jButtonQuickSort.addActionListener(this::jButtonQuickSortActionPerformed);
+
+        jListRacks.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selectivo", "Compacto", "Dinámico", "Móvil" }));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -254,9 +281,9 @@ public class DataCenterGUI extends javax.swing.JFrame {
                             .addComponent(jTid, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(42, 42, 42)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jListRacks, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(12, 12, 12)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jBinsertarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jBborrarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -281,10 +308,10 @@ public class DataCenterGUI extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabelNombre)
                             .addComponent(jTNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(35, 35, 35)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel1)))
+                        .addGap(32, 32, 32)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel1)
+                            .addComponent(jListRacks, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -297,11 +324,11 @@ public class DataCenterGUI extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jBConsultarTodosButton)
                         .addGap(10, 10, 10)
-                        .addComponent(jBActualizarButton)))
-                .addGap(18, 18, 18)
-                .addComponent(jButtonMergeSort)
-                .addGap(18, 18, 18)
-                .addComponent(jButtonQuickSort)
+                        .addComponent(jBActualizarButton)
+                        .addGap(18, 18, 18)
+                        .addComponent(jButtonMergeSort)
+                        .addGap(18, 18, 18)
+                        .addComponent(jButtonQuickSort)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 23, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -398,6 +425,51 @@ public class DataCenterGUI extends javax.swing.JFrame {
         insertarJTable();
         JOptionPane.showMessageDialog(rootPane, "DataCenters ordenados exitosamente usando QuickSort.");
     }//GEN-LAST:event_jButtonQuickSortActionPerformed
+
+    private void jTidFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTidFocusLost
+        // TODO add your handling code here:
+        String texto = jTid.getText().trim();
+
+        // Si está vacío, no bloqueamos al usuario todavía
+        if (texto.isEmpty()) {
+            return;
+        }
+
+        try {
+            // Valida que sea entero (si tiene letras o punto decimal como "12.5", falla y va al catch)
+            int id = Integer.parseInt(texto);
+
+            // Evita números negativos
+            if (id < 0) {
+                throw new NumberFormatException("El ID no puede ser negativo.");
+            }
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, 
+                "El ID solo debe contener números enteros (sin letras ni decimales).", 
+                "Dato inválido", 
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            
+            // Regresa el valor a "0" (igual que en tu método limpiarCampos)
+            jTid.setText("0");
+            
+            // Devuelve el cursor obligatoriamente al campo del ID
+            jTid.requestFocus();
+        } 
+    }//GEN-LAST:event_jTidFocusLost
+
+    private void jTNombreFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTNombreFocusLost
+        // TODO add your handling code here:
+        String texto = jTNombre.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarNombre(texto, "DataCenter");
+        } catch (Excepciones.NombreInvalidoException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Nombre inválido", JOptionPane.ERROR_MESSAGE);
+            jTNombre.setText("");
+            jTNombre.requestFocus();
+        }
+    }//GEN-LAST:event_jTNombreFocusLost
 
     /**
      * @param args the command line arguments
@@ -500,9 +572,10 @@ public class DataCenterGUI extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabelId;
     private javax.swing.JLabel jLabelNombre;
-    private javax.swing.JList<String> jListRacks;
+    private javax.swing.JList<String> jList1;
+    private javax.swing.JComboBox<String> jListRacks;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTextField jTNombre;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTid;
