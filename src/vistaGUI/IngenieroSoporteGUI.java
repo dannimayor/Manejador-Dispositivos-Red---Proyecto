@@ -31,11 +31,58 @@ public class IngenieroSoporteGUI extends javax.swing.JFrame {
         model = (DefaultTableModel) jTable1.getModel();
         
         cargarDatosDefecto();
+        datosUsuarios();
         insertarJTable();
     }
-    
+    private void datosUsuarios(){
+        IngenieroSoporte ing = new IngenieroSoporte(13, "Pepito", "Jimenez", "320999999", "pepito@gmail.com", "Tecnico Router", 2000000, "Diurno");
+        ing.contrasena = "Ing*1234";
+        controladorIngenieroSoporte.insertar(ing);
+        IngenieroSoporte ing2 = new IngenieroSoporte(1, "Luis", "Pérez", "3201112233", "luis.perez@empresa.com", "Redes", 2500.0, "Mañana");
+        ing.contrasena = "Ing*1233";
+        controladorIngenieroSoporte.insertar(ing2);
+        IngenieroSoporte u1 = new IngenieroSoporte(101, "Carlos Alberto", "Gomez Ruiz", "3001112201", "carlos.gomez@empresa.com", "Redes", 2800000.0, "Mañana");
+        u1.contrasena = "Ing*1001";
+        controladorIngenieroSoporte.insertar(u1);
+
+        IngenieroSoporte u2 = new IngenieroSoporte(102, "Laura Sofia", "Martinez Diaz", "3001112202", "laura.martinez@empresa.com", "Servidores", 3200000.0, "Tarde");
+        u2.contrasena = "Ing*1002";
+        controladorIngenieroSoporte.insertar(u2);
+
+        IngenieroSoporte u3 = new IngenieroSoporte(103, "Andres Felipe", "Torres Lopez", "3001112203", "andres.torres@empresa.com", "Seguridad", 3500000.0, "Noche");
+        u3.contrasena = "Ing*1003";
+        controladorIngenieroSoporte.insertar(u3);
+
+        IngenieroSoporte u4 = new IngenieroSoporte(104, "Valentina", "Rojas Castro", "3001112204", "valentina.rojas@empresa.com", "Soporte Nivel 2", 2400000.0, "Mañana");
+        u4.contrasena = "Ing*1004";
+        controladorIngenieroSoporte.insertar(u4);
+
+        IngenieroSoporte u5 = new IngenieroSoporte(105, "Mateo", "Vargas Gil", "3001112205", "mateo.vargas@empresa.com", "Cloud", 3800000.0, "Tarde");
+        u5.contrasena = "Ing*1005";
+        controladorIngenieroSoporte.insertar(u5);
+
+        IngenieroSoporte u6 = new IngenieroSoporte(106, "Camila Andrea", "Mendoza Ortiz", "3001112206", "camila.mendoza@empresa.com", "Bases de Datos", 3400000.0, "Noche");
+        u6.contrasena = "Ing*1006";
+        controladorIngenieroSoporte.insertar(u6);
+
+        IngenieroSoporte u7 = new IngenieroSoporte(107, "Sebastian", "Herrera Silva", "3001112207", "sebastian.herrera@empresa.com", "Tecnico Router", 2300000.0, "Mañana");
+        u7.contrasena = "Ing*1007";
+        controladorIngenieroSoporte.insertar(u7);
+
+        IngenieroSoporte u8 = new IngenieroSoporte(108, "Daniela", "Castro Rios", "3001112208", "daniela.castro@empresa.com", "Virtualizacion", 3100000.0, "Tarde");
+        u8.contrasena = "Ing*1008";
+        controladorIngenieroSoporte.insertar(u8);
+
+        IngenieroSoporte u9 = new IngenieroSoporte(109, "Julian David", "Navarro Mora", "3001112209", "julian.navarro@empresa.com", "Monitoreo NOC", 2600000.0, "Noche");
+        u9.contrasena = "Ing*1009";
+        controladorIngenieroSoporte.insertar(u9);
+
+        IngenieroSoporte u10 = new IngenieroSoporte(110, "Natalia", "Pineda Cruz", "3001112210", "natalia.pineda@empresa.com", "Infraestructura", 2950000.0, "Mañana");
+        u10.contrasena = "Ing*1010";
+        controladorIngenieroSoporte.insertar(u10);
+        
+    }
     private void cargarDatosDefecto() {
-        controladorIngenieroSoporte.insertar(new IngenieroSoporte(1, "Luis", "Pérez", "3201112233", "luis.perez@empresa.com", "Redes", 2500.0, "Mañana"));
         controladorIngenieroSoporte.insertar(new IngenieroSoporte(2, "Sofía", "Ramírez", "3104445566", "sofia.ramirez@empresa.com", "Servidores", 3000.0, "Tarde"));
     }
     
