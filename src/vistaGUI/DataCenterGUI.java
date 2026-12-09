@@ -39,15 +39,51 @@ public class DataCenterGUI extends javax.swing.JFrame {
     }
 
     private void cargarDatosDefecto() {
-        DataCenter dc1 = new DataCenter(1, "DC Bogotá Central", null, null);
+        DataCenter dc1 = new DataCenter(1, "DC Bogota Central", null, null);
         dc1.agregarRack(new Rack(101, "Rack-A01", 42));
         dc1.agregarRack(new Rack(102, "Rack-A02", 36));
 
-        DataCenter dc2 = new DataCenter(2, "DC Medellín Sur", null, null);
+        DataCenter dc2 = new DataCenter(2, "DC Medellin Sur", null, null);
         dc2.agregarRack(new Rack(201, "Rack-B01", 42));
+
+        DataCenter dc3 = new DataCenter(3, "DC Cali Norte", null, null);
+        dc3.agregarRack(new Rack(301, "Rack-C01", 48));
+        dc3.agregarRack(new Rack(302, "Rack-C02", 42));
+
+        DataCenter dc4 = new DataCenter(4, "DC Barranquilla Este", null, null);
+        dc4.agregarRack(new Rack(401, "Rack-D01", 36));
+
+        DataCenter dc5 = new DataCenter(5, "DC Manizales Principal", null, null);
+        dc5.agregarRack(new Rack(501, "Rack-E01", 42));
+        dc5.agregarRack(new Rack(502, "Rack-E02", 42));
+
+        DataCenter dc6 = new DataCenter(6, "DC Cartagena Costa", null, null);
+        dc6.agregarRack(new Rack(601, "Rack-F01", 48));
+
+        DataCenter dc7 = new DataCenter(7, "DC Bucaramanga Norte", null, null);
+        dc7.agregarRack(new Rack(701, "Rack-G01", 42));
+
+        DataCenter dc8 = new DataCenter(8, "DC Pereira Centro", null, null);
+        dc8.agregarRack(new Rack(801, "Rack-H01", 36));
+        dc8.agregarRack(new Rack(802, "Rack-H02", 42));
+
+        DataCenter dc9 = new DataCenter(9, "DC Santa Marta Sur", null, null);
+        dc9.agregarRack(new Rack(901, "Rack-I01", 42));
+
+        DataCenter dc10 = new DataCenter(10, "DC Cundinamarca Oeste", null, null);
+        dc10.agregarRack(new Rack(1001, "Rack-J01", 48));
+        dc10.agregarRack(new Rack(1002, "Rack-J02", 48));
 
         controlDC.insertar(dc1);
         controlDC.insertar(dc2);
+        controlDC.insertar(dc3);
+        controlDC.insertar(dc4);
+        controlDC.insertar(dc5);
+        controlDC.insertar(dc6);
+        controlDC.insertar(dc7);
+        controlDC.insertar(dc8);
+        controlDC.insertar(dc9);
+        controlDC.insertar(dc10);
     }
 
     private void insertarJTable() {
@@ -116,10 +152,11 @@ public class DataCenterGUI extends javax.swing.JFrame {
     }
 
     // 3. ACTUALIZAR DATOS
+    // 3. ACTUALIZAR DATOS
     private void actualizarDatos(int id) {
         try {
             String nuevoNombre = jTNombre.getText().trim();
-            
+
             // Validamos con tu excepción personalizada
             Excepciones.validarNombre(nuevoNombre, "DataCenter");
 

@@ -27,11 +27,24 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
         data = new Object[8];
         model = (DefaultTableModel) jTable1.getModel();
         insertarDatosPorDefecto();
+        insertarDiezDispositivos();
         insertarJTable();
         
 
     }
-
+    private void insertarDiezDispositivos() {
+        contDR.insertar(new DispositivosRed(101, "Cisco", "ISR 4331", "FDO2145A101", "192.168.10.1", 250, "Activo", "Router"));
+        contDR.insertar(new DispositivosRed(102, "Huawei", "S5720-28P", "HW2145A102", "192.168.10.2", 180, "Activo", "Switch"));
+        contDR.insertar(new DispositivosRed(103, "TP-Link", "Archer VR2800", "TPL2145A103", "192.168.10.3", 45, "Activo", "Módem"));
+        contDR.insertar(new DispositivosRed(104, "Dell", "PowerSwitch N3048", "DLL2145A104", "192.168.10.4", 210, "Inactivo", "Switch"));
+        contDR.insertar(new DispositivosRed(105, "Ubiquiti", "EdgeRouter 4", "UBQ2145A105", "192.168.10.5", 65, "Activo", "Router"));
+        contDR.insertar(new DispositivosRed(106, "Cisco", "Catalyst 2960-X", "FDO2145A106", "192.168.10.6", 195, "Activo", "Switch"));
+        contDR.insertar(new DispositivosRed(107, "Huawei", "AR161FW", "HW2145A107", "192.168.10.7", 90, "Inactivo", "Brouter"));
+        contDR.insertar(new DispositivosRed(108, "TP-Link", "TL-SG1016D", "TPL2145A108", "192.168.10.8", 35, "Activo", "Hub"));
+        contDR.insertar(new DispositivosRed(109, "Dell", "EMC S4148F", "DLL2145A109", "192.168.10.9", 340, "Activo", "Switch"));
+        contDR.insertar(new DispositivosRed(110, "Ubiquiti", "UniFi Dream Machine", "UBQ2145A110", "192.168.10.10", 120, "Activo", "Router"));
+    }
+    
     private void insertarDatosPorDefecto() {
         // Ejemplo con un Router Cisco
         DispositivosRed dd = new DispositivosRed(
@@ -569,7 +582,7 @@ public class DispositivosRedGUI extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(rootPane, "No hay dispositivos registrados para ordenar.");
             return;
         }
-        contDR.quickSort(0, contDR.arreglodisp.size() - 1, true);
+        contDR.quickSort(0, contDR.arreglodisp.size() - 1, false);
         insertarJTable();
         JOptionPane.showMessageDialog(rootPane, "Dispositivos ordenados exitosamente usando QuickSort.");
     }//GEN-LAST:event_jButtonQuickSortActionPerformed
