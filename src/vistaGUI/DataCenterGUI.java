@@ -262,12 +262,13 @@ public class DataCenterGUI extends javax.swing.JFrame {
         jButtonQuickSort.addActionListener(this::jButtonQuickSortActionPerformed);
 
         jListRacks.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selectivo", "Compacto", "Dinámico", "Móvil" }));
+        jListRacks.addActionListener(this::jListRacksActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 665, Short.MAX_VALUE)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -293,7 +294,7 @@ public class DataCenterGUI extends javax.swing.JFrame {
                         .addComponent(jButtonQuickSort, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jButtonMergeSort, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jBActualizarButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 134, Short.MAX_VALUE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(221, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -470,6 +471,10 @@ public class DataCenterGUI extends javax.swing.JFrame {
             jTNombre.requestFocus();
         }
     }//GEN-LAST:event_jTNombreFocusLost
+
+    private void jListRacksActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jListRacksActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jListRacksActionPerformed
 
     /**
      * @param args the command line arguments

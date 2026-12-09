@@ -5,6 +5,7 @@
 package vistaGUI;
 
 import controlador.ControladorRack;
+import controlador.Excepciones;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -43,6 +44,13 @@ public class RackGUI extends javax.swing.JFrame {
         contRack.insertar(new Rack(1, "RK-01", 42));
         contRack.insertar(new Rack(2, "RK-02", 24));
         contRack.insertar(new Rack(3, "RK-03", 42));
+        contRack.insertar(new Rack(4, "RK-04", 48));
+        contRack.insertar(new Rack(5, "RK-05", 42));
+        contRack.insertar(new Rack(6, "RK-06", 24));
+        contRack.insertar(new Rack(7, "RK-07", 42));
+        contRack.insertar(new Rack(8, "RK-08", 18));
+        contRack.insertar(new Rack(9, "RK-09", 42));
+        contRack.insertar(new Rack(10, "RK-10", 48));
     }
     
     private void insertarJTable() {
@@ -65,10 +73,17 @@ public class RackGUI extends javax.swing.JFrame {
     }
     private void insertarDatos() {
         try {
+            int id = Integer.parseInt(jTid.getText().trim());
+            String codigo = jTcodigoAlfanumerico.getText().trim();
+            String capacidadTexto = jTcapacidadUnidades.getText().trim();
+
+            Excepciones.validarCodigoRack(codigo);
+            Excepciones.validarNumero(capacidadTexto, "Capacidad Unidades", false);
+
             rackObj = new Rack();
-            rackObj.setIdRack(Integer.parseInt(jTid.getText().trim()));
-            rackObj.setCodigoAlfanumerico(jTcodigoAlfanumerico.getText().trim());
-            rackObj.setCapacidadUnidades(Integer.parseInt(jTcapacidadUnidades.getText().trim()));
+            rackObj.setIdRack(id);
+            rackObj.setCodigoAlfanumerico(codigo);
+            rackObj.setCapacidadUnidades(Integer.parseInt(capacidadTexto));
 
             if (contRack.insertar(rackObj)) {
                 insertarJTable();
@@ -78,7 +93,9 @@ public class RackGUI extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(rootPane, "ID repetido, no se puede insertar.");
             }
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(rootPane, "El ID y la Capacidad de Unidades deben ser números enteros.");
+            JOptionPane.showMessageDialog(rootPane, "El ID debe ser un número entero válido.");
+        } catch (Excepciones.CodigoAlfanumericoInvalidoException | Excepciones.DatoNumericoInvalidoException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Dato inválido", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -173,15 +190,30 @@ public class RackGUI extends javax.swing.JFrame {
         jLabel1.setText("ID");
 
         jTid.setText("0");
+        jTid.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTidFocusLost(evt);
+            }
+        });
         jTid.addActionListener(this::jTidActionPerformed);
 
         jLabel2.setText("Codigo Alfanumerico");
 
+        jTcodigoAlfanumerico.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTcodigoAlfanumericoFocusLost(evt);
+            }
+        });
         jTcodigoAlfanumerico.addActionListener(this::jTcodigoAlfanumericoActionPerformed);
 
         jLabel3.setText("Capacidad Unidades");
 
         jTcapacidadUnidades.setText("0");
+        jTcapacidadUnidades.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTcapacidadUnidadesFocusLost(evt);
+            }
+        });
         jTcapacidadUnidades.addActionListener(this::jTcapacidadUnidadesActionPerformed);
 
         jLabel4.setText("Data Center");
@@ -369,6 +401,64 @@ public class RackGUI extends javax.swing.JFrame {
         insertarJTable();
         JOptionPane.showMessageDialog(rootPane, "Racks ordenados exitosamente usando QuickSort.");
     }//GEN-LAST:event_jButtonQuicksortActionPerformed
+
+    private void jTidFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTidFocusLost
+        // TODO add your handling code here:
+        String texto = jTid.getText().trim();
+
+        // Si está vacío, no bloqueamos al usuario todavía
+        if (texto.isEmpty()) {
+            return;
+        }
+
+        try {
+            // Valida que sea entero (si tiene letras o punto decimal como "12.5", falla y va al catch)
+            int id = Integer.parseInt(texto);
+
+            // Evita números negativos
+            if (id < 0) {
+                throw new NumberFormatException("El ID no puede ser negativo.");
+            }
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, 
+                "El ID solo debe contener números enteros (sin letras ni decimales).", 
+                "Dato inválido", 
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            
+            // Regresa el valor a "0" (igual que en tu método limpiarCampos)
+            jTid.setText("0");
+            
+            // Devuelve el cursor obligatoriamente al campo del ID
+            jTid.requestFocus();
+        } 
+    }//GEN-LAST:event_jTidFocusLost
+
+    private void jTcapacidadUnidadesFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTcapacidadUnidadesFocusLost
+        // TODO add your handling code here:
+        String texto = jTcapacidadUnidades.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarNumero(texto, "Salario", true);
+        } catch (Excepciones.DatoNumericoInvalidoException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Salario inválido", javax.swing.JOptionPane.ERROR_MESSAGE);
+            jTcapacidadUnidades.setText("0.0");
+            jTcapacidadUnidades.requestFocus();
+        }
+    }//GEN-LAST:event_jTcapacidadUnidadesFocusLost
+
+    private void jTcodigoAlfanumericoFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTcodigoAlfanumericoFocusLost
+        // TODO add your handling code here:
+        String texto = jTcodigoAlfanumerico.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarCodigoRack(texto);
+        } catch (Excepciones.CodigoAlfanumericoInvalidoException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Código inválido", JOptionPane.ERROR_MESSAGE);
+            jTcodigoAlfanumerico.setText("");
+            jTcodigoAlfanumerico.requestFocus();
+        }
+    }//GEN-LAST:event_jTcodigoAlfanumericoFocusLost
 
     /**
      * @param args the command line arguments

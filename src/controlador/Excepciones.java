@@ -55,6 +55,10 @@ public class Excepciones {
             super(mensaje); 
         }
     }
+    
+    public static class CodigoAlfanumericoInvalidoException extends Exception {
+        public CodigoAlfanumericoInvalidoException(String mensaje) { super(mensaje); }
+    }
 
     // 2. MÉTODOS DE VALIDACIÓN (LANZAN LAS EXCEPCIONES)
 
@@ -161,6 +165,16 @@ public class Excepciones {
             throw new PasswordInvalidaException(
                 "La contraseña debe tener mínimo 8 caracteres, al menos 1 mayúscula, 1 número y 1 carácter especial."
             );
+        }
+    }
+    
+    public static void validarCodigoRack(String codigo) throws CodigoAlfanumericoInvalidoException {
+        if (codigo == null || codigo.trim().isEmpty()) {
+            throw new CodigoAlfanumericoInvalidoException("El código alfanumérico no puede estar vacío.");
+        }
+        // Acepta 2 letras, guion y 2 números (ej. RK-01)
+        if (!codigo.trim().matches("^[A-Za-z]{2}-[0-9]{2}$")) {
+            throw new CodigoAlfanumericoInvalidoException("Código inválido. Debe tener 2 letras, guion y 2 números (ej. RK-01).");
         }
     }
 

@@ -1,6 +1,7 @@
 package vistaGUI;
 
-import controlador.ControladorPais;
+import controlador.*;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -12,13 +13,14 @@ import modelo.Pais;
  * @author Nikol Daniela
  */
 public class PaisGUI extends javax.swing.JFrame {
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DispositivosRedGUI.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PaisGUI.class.getName());
 
 
     ControladorPais contPais; //se añade acá 
     Pais paisObj;
     Object[] data = new Object[4];
     DefaultTableModel model;
+    DefaultComboBoxModel<String> modelListaCiudad;
 
     /**
      * Creates new form PaisGUI
@@ -28,7 +30,6 @@ public class PaisGUI extends javax.swing.JFrame {
         this.setLocationRelativeTo(null); // Centra la pantalla
 
         contPais = new ControladorPais();
-        data = new Object[4];
         model = (DefaultTableModel) jTable1.getModel();
 
         // Datos iniciales de prueba
@@ -40,6 +41,13 @@ public class PaisGUI extends javax.swing.JFrame {
         contPais.insertar(new Pais(1, "Brasil", "BRA", "País más grande de Sudamérica"));
         contPais.insertar(new Pais(2, "Colombia", "COL", "Ubicado en Sudamérica"));
         contPais.insertar(new Pais(3, "Argentina", "ARG", "Ubicado en el sur del continente"));
+        contPais.insertar(new Pais(4, "México", "MEX", "Ubicado en Norteamérica"));
+        contPais.insertar(new Pais(5, "Perú", "PER", "Conocido por su historia andina y gastronomía"));
+        contPais.insertar(new Pais(6, "Chile", "CHL", "Franja larga y angosta en el cono sur"));
+        contPais.insertar(new Pais(7, "España", "ESP", "Ubicado en la península ibérica"));
+        contPais.insertar(new Pais(8, "Estados Unidos", "USA", "País de Norteamérica con gran diversidad geográfica"));
+        contPais.insertar(new Pais(9, "Canadá", "CAN", "Segundo país más grande del mundo por superficie"));
+        contPais.insertar(new Pais(10, "Japón", "JPN", "Archipiélago ubicado en el este de Asia"));
     }
 
     // Recorre el ArrayList del controlador y llena la JTable
@@ -60,14 +68,19 @@ public class PaisGUI extends javax.swing.JFrame {
     // 1. INSERTAR DATOS
     private void insertarDatos() {
         try {
-            paisObj = new Pais();
+            int id = Integer.parseInt(jTid.getText().trim());
+            String nombre = jTNombre.getText().trim();
 
-            paisObj.setIdPais(Integer.parseInt(jTid.getText().trim()));
-            paisObj.setNombre(jTNombre.getText().trim());
+            // Validamos con tu excepción personalizada
+            Excepciones.validarNombre(nombre, "Pais");
+
+            paisObj = new Pais();
+            paisObj.setIdPais(id);
+            paisObj.setNombre(nombre);
             paisObj.setCodigoISO(jTCodigoISO.getText().trim());
             paisObj.setDecrip(jTDescripcion.getText().trim());
 
-            if (contPais.insertar(this.paisObj)) {
+            if (contPais.insertar(paisObj)) {
                 insertarJTable();
                 limpiarCampos();
                 JOptionPane.showMessageDialog(rootPane, "País insertado con éxito");
@@ -75,7 +88,9 @@ public class PaisGUI extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(rootPane, "ID repetido, no se puede insertar");
             }
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(rootPane, "El ID debe ser un número entero válido.");
+                JOptionPane.showMessageDialog(rootPane, "El ID debe ser un número entero válido.");
+        } catch (Excepciones.NombreInvalidoException e) {
+                JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Nombre inválido", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -101,11 +116,15 @@ public class PaisGUI extends javax.swing.JFrame {
 
     // 3. ACTUALIZAR DATOS
     private void actualizarDatos(int id) {
-        try {
+            try {
+            String nuevoNombre = jTNombre.getText().trim();
+
+            // Validamos con tu excepción personalizada
+            Excepciones.validarNombre(nuevoNombre, "Pais");
+
             Pais paisModificado = new Pais();
             paisModificado.setIdPais(id);
-
-            paisModificado.setNombre(jTNombre.getText().trim());
+            paisModificado.setNombre(nuevoNombre);
             paisModificado.setCodigoISO(jTCodigoISO.getText().trim());
             paisModificado.setDecrip(jTDescripcion.getText().trim());
 
@@ -114,10 +133,12 @@ public class PaisGUI extends javax.swing.JFrame {
             if (resultado != null) {
                 insertarJTable();
                 limpiarCampos();
-                JOptionPane.showMessageDialog(rootPane, "País actualizado con éxito en el sistema.");
+                JOptionPane.showMessageDialog(rootPane, "País actualizado con éxito.");
             } else {
                 JOptionPane.showMessageDialog(rootPane, "No se pudo actualizar. Asegúrese de que el ID exista.");
             }
+        } catch (Excepciones.NombreInvalidoException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Nombre inválido", JOptionPane.ERROR_MESSAGE);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Error al actualizar los datos.");
         }
@@ -148,10 +169,11 @@ public class PaisGUI extends javax.swing.JFrame {
 
     // Método auxiliar para limpiar cajas
     private void limpiarCampos() {
-        jTid.setText("0");
+        jTid.setText("");
         jTNombre.setText("");
         jTCodigoISO.setText("");
         jTDescripcion.setText("");
+        jTid.requestFocus();
     }
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -173,11 +195,9 @@ public class PaisGUI extends javax.swing.JFrame {
         jBConsultariDButton = new javax.swing.JButton();
         jBConsultarTodosButton = new javax.swing.JButton();
         jBActualizarButton = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButtonInsertar = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
         jButtonMergeSort = new javax.swing.JButton();
         jButtonQuickSort = new javax.swing.JButton();
+        jComboBox1 = new javax.swing.JComboBox<>();
 
         jButton1.setText("jButton1");
 
@@ -192,6 +212,11 @@ public class PaisGUI extends javax.swing.JFrame {
         jLabeListaCiudades.setText("Lista Ciudades");
 
         jTid.setText("0");
+        jTid.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTidFocusLost(evt);
+            }
+        });
         jTid.addActionListener(this::jTidActionPerformed);
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
@@ -205,9 +230,25 @@ public class PaisGUI extends javax.swing.JFrame {
                 "ID", "Nombre", "Código ISO", "Descripción"
             }
         ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(jTable1);
 
+        jTNombre.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTNombreFocusLost(evt);
+            }
+        });
         jTNombre.addActionListener(this::jTNombreActionPerformed);
+
+        jTCodigoISO.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTCodigoISOFocusLost(evt);
+            }
+        });
 
         jBinsertarButton.setText("Insertar");
         jBinsertarButton.addActionListener(this::jBinsertarButtonActionPerformed);
@@ -224,18 +265,14 @@ public class PaisGUI extends javax.swing.JFrame {
         jBActualizarButton.setText("Actualizar");
         jBActualizarButton.addActionListener(this::jBActualizarButtonActionPerformed);
 
-        jButton2.setText("jButton2");
-
-        jButtonInsertar.setText("Insertar");
-        jButtonInsertar.addActionListener(this::jButtonInsertarActionPerformed);
-
-        jButton4.setText("jButton4");
-
         jButtonMergeSort.setText("MergeSort");
         jButtonMergeSort.addActionListener(this::jButtonMergeSortActionPerformed);
 
         jButtonQuickSort.setText("QuickSort");
         jButtonQuickSort.addActionListener(this::jButtonQuickSortActionPerformed);
+
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Brasilia", "Bogotá", "Buenos Aires" }));
+        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -247,18 +284,13 @@ public class PaisGUI extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addGap(0, 0, Short.MAX_VALUE)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                        .addComponent(jBActualizarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(jBborrarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(jBinsertarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(jBConsultarTodosButton, javax.swing.GroupLayout.DEFAULT_SIZE, 172, Short.MAX_VALUE)
-                                        .addComponent(jBConsultariDButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                    .addComponent(jButtonInsertar, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 580, Short.MAX_VALUE))
+                                .addGap(0, 418, Short.MAX_VALUE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jBActualizarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jBborrarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jBConsultarTodosButton, javax.swing.GroupLayout.DEFAULT_SIZE, 172, Short.MAX_VALUE)
+                                    .addComponent(jBConsultariDButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addComponent(jScrollPane1))
                         .addContainerGap())
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -270,68 +302,69 @@ public class PaisGUI extends javax.swing.JFrame {
                                 .addComponent(jLabeliD, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(62, 62, 62)
                                 .addComponent(jTid, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jLabeListaCiudades)
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabelCoodigoISO, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabelDescripcion))
+                                    .addComponent(jLabelDescripcion)
+                                    .addComponent(jLabeListaCiudades))
                                 .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jTDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jTCodigoISO, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE))))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jButtonMergeSort, javax.swing.GroupLayout.DEFAULT_SIZE, 111, Short.MAX_VALUE)
-                            .addComponent(jButtonQuickSort, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(jButtonMergeSort, javax.swing.GroupLayout.DEFAULT_SIZE, 111, Short.MAX_VALUE)
+                                .addComponent(jButtonQuickSort, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(jBinsertarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(67, 67, 67))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
+                        .addGap(32, 32, 32)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabeliD)
+                            .addComponent(jTid, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jBborrarButton))
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(jBinsertarButton)
-                                .addGap(3, 3, 3)
+                                .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(jLabeliD)
-                                    .addComponent(jTid, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jBborrarButton))
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGap(18, 18, 18)
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                            .addComponent(jLabelNombre)
-                                            .addComponent(jTNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGap(3, 3, 3)
-                                        .addComponent(jBConsultariDButton)
-                                        .addGap(7, 7, 7)
-                                        .addComponent(jBConsultarTodosButton)))
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGap(18, 18, 18)
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                            .addComponent(jLabelCoodigoISO)
-                                            .addComponent(jTCodigoISO, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGap(10, 10, 10)
-                                        .addComponent(jBActualizarButton)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(jButtonMergeSort))))
-                            .addComponent(jButton2)
-                            .addComponent(jButtonInsertar)
-                            .addComponent(jButton4))
+                                    .addComponent(jLabelNombre)
+                                    .addComponent(jTNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(3, 3, 3)
+                                .addComponent(jBConsultariDButton)
+                                .addGap(7, 7, 7)
+                                .addComponent(jBConsultarTodosButton)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabelCoodigoISO)
+                                    .addComponent(jTCodigoISO, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(10, 10, 10)
+                                .addComponent(jBActualizarButton)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jButtonMergeSort)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabelDescripcion)
                             .addComponent(jTDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(jButtonQuickSort, javax.swing.GroupLayout.Alignment.TRAILING))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jButtonQuickSort)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabeListaCiudades)
-                .addGap(22, 22, 22)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabeListaCiudades)
+                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jBinsertarButton))
+                .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -342,12 +375,6 @@ public class PaisGUI extends javax.swing.JFrame {
     private void jTNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTNombreActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTNombreActionPerformed
-
-    private void jBinsertarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBinsertarButtonActionPerformed
-        // TODO add your handling code here:
-        
-        insertarDatos();
-    }//GEN-LAST:event_jBinsertarButtonActionPerformed
 
     private void jBborrarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBborrarButtonActionPerformed
         // TODO add your handling code here:
@@ -412,10 +439,82 @@ public class PaisGUI extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(rootPane, "Países ordenados exitosamente usando QuickSort.");
     }//GEN-LAST:event_jButtonQuickSortActionPerformed
 
-    private void jButtonInsertarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonInsertarActionPerformed
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jComboBox1ActionPerformed
+
+    private void jBinsertarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBinsertarButtonActionPerformed
         // TODO add your handling code here:
         insertarDatos();
-    }//GEN-LAST:event_jButtonInsertarActionPerformed
+    }//GEN-LAST:event_jBinsertarButtonActionPerformed
+
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+        // TODO add your handling code here:
+        int fila = jTable1.getSelectedRow();
+        if (fila != -1) {
+            int idSel = Integer.parseInt(model.getValueAt(fila, 0).toString());
+            jTid.setText(String.valueOf(idSel));
+
+            Pais paisAux = new Pais();
+            paisAux.setIdPais(idSel);
+            Pais paisEncontrado = (Pais) contPais.consultarUno(paisAux);
+
+            if (paisEncontrado != null) {
+                jTNombre.setText(paisEncontrado.getNombre());
+                jTCodigoISO.setText(paisEncontrado.getCodigoISO());
+                jTDescripcion.setText(paisEncontrado.getDecrip());
+            }
+        }
+    }//GEN-LAST:event_jTable1MouseClicked
+
+    private void jTidFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTidFocusLost
+        // TODO add your handling code here:
+        String texto = jTid.getText().trim();
+
+        // Si está vacío, no bloqueamos al usuario todavía
+        if (texto.isEmpty()) {
+            return;
+        }
+
+        try {
+            // Valida que sea entero (si tiene letras o punto decimal como "12.5", falla y va al catch)
+            int id = Integer.parseInt(texto);
+
+            // Evita números negativos
+            if (id < 0) {
+                throw new NumberFormatException("El ID no puede ser negativo.");
+            }
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, 
+                "El ID solo debe contener números enteros (sin letras ni decimales).", 
+                "Dato inválido", 
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            
+            // Regresa el valor a "0" (igual que en tu método limpiarCampos)
+            jTid.setText("0");
+            
+            // Devuelve el cursor obligatoriamente al campo del ID
+            jTid.requestFocus();
+        }
+    }//GEN-LAST:event_jTidFocusLost
+
+    private void jTNombreFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTNombreFocusLost
+        // TODO add your handling code here:
+        String texto = jTNombre.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarNombre(texto, "Pais");
+        } catch (Excepciones.NombreInvalidoException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Nombre inválido", JOptionPane.ERROR_MESSAGE);
+            jTNombre.setText("");
+            jTNombre.requestFocus();
+        }
+    }//GEN-LAST:event_jTNombreFocusLost
+
+    private void jTCodigoISOFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTCodigoISOFocusLost
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTCodigoISOFocusLost
 
     /**
      * @param args the command line arguments
@@ -491,11 +590,9 @@ public class PaisGUI extends javax.swing.JFrame {
     private javax.swing.JButton jBborrarButton;
     private javax.swing.JButton jBinsertarButton;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButtonInsertar;
     private javax.swing.JButton jButtonMergeSort;
     private javax.swing.JButton jButtonQuickSort;
+    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabeListaCiudades;
     private javax.swing.JLabel jLabelCoodigoISO;
     private javax.swing.JLabel jLabelDescripcion;

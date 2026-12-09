@@ -120,6 +120,7 @@
         <Property name="text" type="java.lang.String" value="0"/>
       </Properties>
       <Events>
+        <EventHandler event="focusLost" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="jTidFocusLost"/>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jTidActionPerformed"/>
       </Events>
     </Component>
@@ -130,6 +131,7 @@
     </Component>
     <Component class="javax.swing.JTextField" name="jTcodigoAlfanumerico">
       <Events>
+        <EventHandler event="focusLost" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="jTcodigoAlfanumericoFocusLost"/>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jTcodigoAlfanumericoActionPerformed"/>
       </Events>
     </Component>
@@ -143,6 +145,7 @@
         <Property name="text" type="java.lang.String" value="0"/>
       </Properties>
       <Events>
+        <EventHandler event="focusLost" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="jTcapacidadUnidadesFocusLost"/>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jTcapacidadUnidadesActionPerformed"/>
       </Events>
     </Component>

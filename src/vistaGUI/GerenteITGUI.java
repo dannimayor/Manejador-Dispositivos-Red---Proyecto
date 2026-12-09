@@ -5,7 +5,9 @@
 package vistaGUI;
 
 import controlador.ControladorGerenteIT;
+import controlador.Excepciones;
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.GerenteIT;
 
@@ -42,13 +44,25 @@ public class GerenteITGUI extends javax.swing.JFrame {
         GerenteIT g1 = new GerenteIT(1, "Carlos", "Gómez", "3001234567", "carlos@empresa.com", "Alto", "123");
         GerenteIT g2 = new GerenteIT(2, "Ana", "Martínez", "3109876543", "ana@empresa.com", "Medio", "456");
         GerenteIT g3 = new GerenteIT(3, "Luis", "Pérez", "3201112233", "luis@empresa.com", "Bajo", "789");
-        GerenteIT g4 = new GerenteIT(1, "Carlos", "Gómez", "3001234567", "carlos@empresa.com", "Alto", "123"); // Intento repetido a propósito
+        GerenteIT g4 = new GerenteIT(4, "Sofía", "Rodríguez", "3154445566", "sofia@empresa.com", "Alto", "321");
+        GerenteIT g5 = new GerenteIT(5, "Jorge", "Hernández", "3017778899", "jorge@empresa.com", "Medio", "654");
+        GerenteIT g6 = new GerenteIT(6, "Valentina", "López", "3122223344", "valentina@empresa.com", "Alto", "987");
+        GerenteIT g7 = new GerenteIT(7, "Andrés", "Castro", "3185556677", "andres@empresa.com", "Bajo", "147");
+        GerenteIT g8 = new GerenteIT(8, "Camila", "Vargas", "3058889900", "camila@empresa.com", "Medio", "258");
+        GerenteIT g9 = new GerenteIT(9, "Mateo", "Morales", "3143334455", "mateo@empresa.com", "Alto", "369");
+        GerenteIT g10 = new GerenteIT(10, "Isabella", "Ramírez", "3176667788", "isabella@empresa.com", "Bajo", "741");
 
         // 2. Almacenarlos en el controlador (validando que no se creen repetidos)
         controlGerente.insertar(g1);
         controlGerente.insertar(g2);
         controlGerente.insertar(g3);
         controlGerente.insertar(g4);
+        controlGerente.insertar(g5);
+        controlGerente.insertar(g6);
+        controlGerente.insertar(g7);
+        controlGerente.insertar(g8);
+        controlGerente.insertar(g9);
+        controlGerente.insertar(g10);
     }
     
     private void insertarJTable() {  
@@ -220,11 +234,34 @@ public class GerenteITGUI extends javax.swing.JFrame {
         jLabel1.setText("ID");
 
         jTextField1.setText("0");
+        jTextField1.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTextField1FocusLost(evt);
+            }
+        });
+        jTextField1.addActionListener(this::jTextField1ActionPerformed);
+
+        jTextField2.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTextField2FocusLost(evt);
+            }
+        });
 
         jLabel2.setText("Nombre");
 
+        jTextField3.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTextField3FocusLost(evt);
+            }
+        });
+
         jLabel3.setText("Apellido");
 
+        jTextField4.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTextField4FocusLost(evt);
+            }
+        });
         jTextField4.addActionListener(this::jTextField4ActionPerformed);
 
         jLabel4.setText("Telefono");
@@ -462,6 +499,73 @@ public class GerenteITGUI extends javax.swing.JFrame {
     private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField4ActionPerformed
+
+    private void jTextField1FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextField1FocusLost
+        // TODO add your handling code here:}
+        String texto = jTextField1.getText().trim();
+
+        // Si está vacío, no bloqueamos al usuario todavía
+        if (texto.isEmpty()) {
+            return;
+        }
+
+        try {
+            // Valida que sea entero (si tiene letras o punto decimal como "12.5", falla y va al catch)
+            int id = Integer.parseInt(texto);
+
+            // Evita números negativos
+            if (id < 0) {
+                throw new NumberFormatException("El ID no puede ser negativo.");
+            }
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, 
+                "El ID solo debe contener números enteros (sin letras ni decimales).", 
+                "Dato inválido", 
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            
+            // Regresa el valor a "0" (igual que en tu método limpiarCampos)
+            jTextField1.setText("0");
+            
+            // Devuelve el cursor obligatoriamente al campo del ID
+            jTextField1.requestFocus();
+        }
+    }//GEN-LAST:event_jTextField1FocusLost
+
+    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField1ActionPerformed
+
+    private void jTextField2FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextField2FocusLost
+        // TODO add your handling code here:
+        String texto = jTextField2.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarNombre(texto, "DataCenter");
+        } catch (Excepciones.NombreInvalidoException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Nombre inválido", JOptionPane.ERROR_MESSAGE);
+            jTextField2.setText("");
+            jTextField2.requestFocus();
+        }
+    }//GEN-LAST:event_jTextField2FocusLost
+
+    private void jTextField3FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextField3FocusLost
+        // TODO add your handling code here:
+        String texto = jTextField3.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarNombre(texto, "DataCenter");
+        } catch (Excepciones.NombreInvalidoException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Nombre inválido", JOptionPane.ERROR_MESSAGE);
+            jTextField3.setText("");
+            jTextField3.requestFocus();
+        }
+    }//GEN-LAST:event_jTextField3FocusLost
+
+    private void jTextField4FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextField4FocusLost
+        // TODO add your handling code here:
+        
+    }//GEN-LAST:event_jTextField4FocusLost
 
     /**
      * @param args the command line arguments

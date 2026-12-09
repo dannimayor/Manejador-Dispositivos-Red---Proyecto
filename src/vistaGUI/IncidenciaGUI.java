@@ -5,6 +5,7 @@
 package vistaGUI;
 
 import controlador.ControladorIncidencia;
+import controlador.Excepciones;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -36,6 +37,14 @@ public class IncidenciaGUI extends javax.swing.JFrame {
     private void insertarDatosDefecto() {
         contInc.insertar(new Incidencia(1, "ERR-500", "Fallo de conexión en Switch", "Crítico", "19/10/2026", "ABIERTA", 10, 101));
         contInc.insertar(new Incidencia(2, "ERR-404", "Router inaccesible", "Medio", "18/10/2026", "EN_PROCESO", 12, 102));
+        contInc.insertar(new Incidencia(3, "ERR-503", "Servicio de autenticación no disponible", "Crítico", "17/10/2026", "CERRADA", 11, 103));
+        contInc.insertar(new Incidencia(4, "ERR-408", "Tiempo de espera agotado en enlace WAN", "Alto", "16/10/2026", "ABIERTA", 14, 104));
+        contInc.insertar(new Incidencia(5, "ERR-429", "Saturación de peticiones en puerta de enlace", "Medio", "15/10/2026", "EN_PROCESO", 10, 105));
+        contInc.insertar(new Incidencia(6, "ERR-502", "Respuesta inválida del servidor proxy", "Alto", "14/10/2026", "ABIERTA", 15, 106));
+        contInc.insertar(new Incidencia(7, "ERR-401", "Error de credenciales en punto de acceso Wi-Fi", "Bajo", "13/10/2026", "CERRADA", 12, 107));
+        contInc.insertar(new Incidencia(8, "ERR-504", "Enlace troncal sin respuesta en piso 3", "Crítico", "12/10/2026", "EN_PROCESO", 13, 108));
+        contInc.insertar(new Incidencia(9, "ERR-403", "Bloqueo de puerto en firewall perimetral", "Medio", "11/10/2026", "ABIERTA", 11, 109));
+        contInc.insertar(new Incidencia(10, "ERR-500", "Caída intermitente en servidor de respaldo", "Alto", "10/10/2026", "CERRADA", 14, 110));
     }
     // Llenar la JTable recorriendo la lista del controlador
     private void insertarJTable() {
@@ -55,16 +64,25 @@ public class IncidenciaGUI extends javax.swing.JFrame {
         }
         jTable.setModel(model);
     }
-    private void insertarDatos() {
+        private void insertarDatos() {
         try {
-            incidenciaObj = new Incidencia();
+            int id = Integer.parseInt(jTid.getText().trim());
+            String codigoError = jTCodigoError.getText().trim();
+            String descripcion = jTDescripcionFalla.getText().trim();
+            String fecha = jTFecha.getText().trim();
+            int idDispositivo = Integer.parseInt(jTIdDispositivo.getText().trim());
+            int idIngeniero = Integer.parseInt(jTIdIngeniero.getText().trim());
 
-            incidenciaObj.setId(Integer.parseInt(jTid.getText().trim()));
-            incidenciaObj.setCodigoError(jTCodigoError.getText().trim());
-            incidenciaObj.setDescripcionFalla(jTDescripcionFalla.getText().trim());
-            incidenciaObj.setFecha(jTFecha.getText().trim());
-            incidenciaObj.setIdDispositivoAfectado(Integer.parseInt(jTIdDispositivo.getText().trim()));
-            incidenciaObj.setIdIngenieroAtendio(Integer.parseInt(jTIdIngeniero.getText().trim()));
+            // Validamos la fecha estricta DD/MM/AAAA con tu excepción personalizada
+            Excepciones.validarFecha(fecha);
+
+            incidenciaObj = new Incidencia();
+            incidenciaObj.setId(id);
+            incidenciaObj.setCodigoError(codigoError);
+            incidenciaObj.setDescripcionFalla(descripcion);
+            incidenciaObj.setFecha(fecha);
+            incidenciaObj.setIdDispositivoAfectado(idDispositivo);
+            incidenciaObj.setIdIngenieroAtendio(idIngeniero);
 
             // ComboBoxes
             int indSev = jCBSeveridad.getSelectedIndex();
@@ -82,8 +100,11 @@ public class IncidenciaGUI extends javax.swing.JFrame {
             }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(rootPane, "Los campos ID, ID Dispositivo e ID Ingeniero deben ser números enteros.");
+        } catch (Excepciones.FechaInvalidaException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Fecha inválida", JOptionPane.ERROR_MESSAGE);
         }
     }
+
     // 2. CONSULTAR POR ID
     private void consultarID(int id) {
         Incidencia objetoProvisional = new Incidencia();
@@ -110,16 +131,24 @@ public class IncidenciaGUI extends javax.swing.JFrame {
         }
     }
     // 3. ACTUALIZAR DATOS
-    private void actualizarDatos(int id) {
+        private void actualizarDatos(int id) {
         try {
+            String codigoError = jTCodigoError.getText().trim();
+            String descripcion = jTDescripcionFalla.getText().trim();
+            String fecha = jTFecha.getText().trim();
+            int idDispositivo = Integer.parseInt(jTIdDispositivo.getText().trim());
+            int idIngeniero = Integer.parseInt(jTIdIngeniero.getText().trim());
+
+            // Validamos la fecha estricta DD/MM/AAAA
+            Excepciones.validarFecha(fecha);
+
             Incidencia incModificada = new Incidencia();
             incModificada.setId(id);
-
-            incModificada.setCodigoError(jTCodigoError.getText().trim());
-            incModificada.setDescripcionFalla(jTDescripcionFalla.getText().trim());
-            incModificada.setFecha(jTFecha.getText().trim());
-            incModificada.setIdDispositivoAfectado(Integer.parseInt(jTIdDispositivo.getText().trim()));
-            incModificada.setIdIngenieroAtendio(Integer.parseInt(jTIdIngeniero.getText().trim()));
+            incModificada.setCodigoError(codigoError);
+            incModificada.setDescripcionFalla(descripcion);
+            incModificada.setFecha(fecha);
+            incModificada.setIdDispositivoAfectado(idDispositivo);
+            incModificada.setIdIngenieroAtendio(idIngeniero);
 
             int indSev = jCBSeveridad.getSelectedIndex();
             incModificada.setNivelSeveridad(jCBSeveridad.getItemAt(indSev));
@@ -138,8 +167,11 @@ public class IncidenciaGUI extends javax.swing.JFrame {
             }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(rootPane, "Asegúrese de ingresar enteros válidos en los IDs.");
+        } catch (Excepciones.FechaInvalidaException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Fecha inválida", JOptionPane.ERROR_MESSAGE);
         }
     }
+
     // 4. BORRAR DATOS
     private void borrarDatos(int id) {
         Incidencia objetoProvisional = new Incidencia();
@@ -258,6 +290,11 @@ public class IncidenciaGUI extends javax.swing.JFrame {
         jLabelCodigoError.setText("Codigo Error");
 
         jTCodigoError.setText("0");
+        jTCodigoError.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTCodigoErrorFocusLost(evt);
+            }
+        });
 
         jLabel3descripcionFalla.setText("Descripcion Falla");
 
@@ -273,9 +310,25 @@ public class IncidenciaGUI extends javax.swing.JFrame {
 
         jTDescripcionFalla.addActionListener(this::jTDescripcionFallaActionPerformed);
 
+        jTFecha.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTFechaFocusLost(evt);
+            }
+        });
+
         jTIdDispositivo.setText("0");
+        jTIdDispositivo.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTIdDispositivoFocusLost(evt);
+            }
+        });
 
         jTIdIngeniero.setText("0");
+        jTIdIngeniero.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                jTIdIngenieroFocusLost(evt);
+            }
+        });
         jTIdIngeniero.addActionListener(this::jTIdIngenieroActionPerformed);
 
         jCBSeveridad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Bajo", "Medio", "Critico" }));
@@ -490,7 +543,125 @@ public class IncidenciaGUI extends javax.swing.JFrame {
 
     private void jTidFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTidFocusLost
         // TODO add your handling code here:
+        String texto = jTid.getText().trim();
+
+        // Si está vacío, no bloqueamos al usuario todavía
+        if (texto.isEmpty()) {
+            return;
+        }
+
+        try {
+            // Valida que sea entero (si tiene letras o punto decimal como "12.5", falla y va al catch)
+            int id = Integer.parseInt(texto);
+
+            // Evita números negativos
+            if (id < 0) {
+                throw new NumberFormatException("El ID no puede ser negativo.");
+            }
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, 
+                "El ID solo debe contener números enteros (sin letras ni decimales).", 
+                "Dato inválido", 
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            
+            // Regresa el valor a "0" (igual que en tu método limpiarCampos)
+            jTid.setText("0");
+            
+            // Devuelve el cursor obligatoriamente al campo del ID
+            jTid.requestFocus();
+        }
     }//GEN-LAST:event_jTidFocusLost
+
+    private void jTIdDispositivoFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTIdDispositivoFocusLost
+        // TODO add your handling code here:
+        String texto = jTIdDispositivo.getText().trim();
+
+        // Si está vacío, no bloqueamos al usuario todavía
+        if (texto.isEmpty()) {
+            return;
+        }
+
+        try {
+            // Valida que sea entero (si tiene letras o punto decimal como "12.5", falla y va al catch)
+            int id = Integer.parseInt(texto);
+
+            // Evita números negativos
+            if (id < 0) {
+                throw new NumberFormatException("El ID no puede ser negativo.");
+            }
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, 
+                "El ID solo debe contener números enteros (sin letras ni decimales).", 
+                "Dato inválido", 
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            
+            // Regresa el valor a "0" (igual que en tu método limpiarCampos)
+            jTIdDispositivo.setText("0");
+            
+            // Devuelve el cursor obligatoriamente al campo del ID
+            jTIdDispositivo.requestFocus();
+        }
+    }//GEN-LAST:event_jTIdDispositivoFocusLost
+
+    private void jTIdIngenieroFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTIdIngenieroFocusLost
+        // TODO add your handling code here:
+        String texto = jTIdIngeniero.getText().trim();
+
+        // Si está vacío, no bloqueamos al usuario todavía
+        if (texto.isEmpty()) {
+            return;
+        }
+
+        try {
+            // Valida que sea entero (si tiene letras o punto decimal como "12.5", falla y va al catch)
+            int id = Integer.parseInt(texto);
+
+            // Evita números negativos
+            if (id < 0) {
+                throw new NumberFormatException("El ID no puede ser negativo.");
+            }
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, 
+                "El ID solo debe contener números enteros (sin letras ni decimales).", 
+                "Dato inválido", 
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+            
+            // Regresa el valor a "0" (igual que en tu método limpiarCampos)
+            jTIdIngeniero.setText("0");
+            
+            // Devuelve el cursor obligatoriamente al campo del ID
+            jTIdIngeniero.requestFocus();
+        }
+    }//GEN-LAST:event_jTIdIngenieroFocusLost
+
+    private void jTCodigoErrorFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTCodigoErrorFocusLost
+        // TODO add your handling code here:
+        String texto = jTCodigoError.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarNumero(texto, "Salario", true);
+        } catch (Excepciones.DatoNumericoInvalidoException e) {
+            javax.swing.JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Salario inválido", javax.swing.JOptionPane.ERROR_MESSAGE);
+            jTCodigoError.setText("0.0");
+            jTCodigoError.requestFocus();
+        }
+    }//GEN-LAST:event_jTCodigoErrorFocusLost
+
+    private void jTFechaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTFechaFocusLost
+        // TODO add your handling code here:
+        String texto = jTFecha.getText().trim();
+        if (texto.isEmpty()) return;
+        try {
+            Excepciones.validarFecha(texto);
+        } catch (Excepciones.FechaInvalidaException e) {
+            JOptionPane.showMessageDialog(rootPane, e.getMessage(), "Fecha inválida", JOptionPane.ERROR_MESSAGE);
+            jTFecha.setText("");
+            jTFecha.requestFocus();
+        }
+    }//GEN-LAST:event_jTFechaFocusLost
 
     public JButton getjBActualizarButton() {
         return jBActualizarButton;
