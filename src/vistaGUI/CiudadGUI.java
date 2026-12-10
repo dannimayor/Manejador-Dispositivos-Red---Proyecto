@@ -44,10 +44,24 @@ public class CiudadGUI extends javax.swing.JFrame {
         Pais paisBrasil = new Pais(1, "Brasil", "BRA");
         Pais paisColombia = new Pais(2, "Colombia", "COL");
         Pais paisArgentina = new Pais(3, "Argentina", "ARG");
+        Pais paisMexico = new Pais(4, "México", "MEX");
+        Pais paisPeru = new Pais(5, "Perú", "PER");
+        Pais paisChile = new Pais(6, "Chile", "CHL");
+        Pais paisEspana = new Pais(7, "España", "ESP");
+        Pais paisEstadosUnidos = new Pais(8, "Estados Unidos", "USA");
+        Pais paisCanada = new Pais(9, "Canadá", "CAN");
+        Pais paisJapon = new Pais(10, "Japón", "JPN");
 
         contCiudad.insertar(new Ciudad(61, "Brasilia", paisBrasil));
         contCiudad.insertar(new Ciudad(10, "Bogotá", paisColombia));
         contCiudad.insertar(new Ciudad(80, "Buenos Aires", paisArgentina));
+        contCiudad.insertar(new Ciudad(55, "Ciudad de México", paisMexico));
+        contCiudad.insertar(new Ciudad(1, "Lima", paisPeru));
+        contCiudad.insertar(new Ciudad(2, "Santiago", paisChile));
+        contCiudad.insertar(new Ciudad(34, "Madrid", paisEspana));
+        contCiudad.insertar(new Ciudad(212, "Washington D. C.", paisEstadosUnidos));
+        contCiudad.insertar(new Ciudad(613, "Ottawa", paisCanada));
+        contCiudad.insertar(new Ciudad(3, "Tokio", paisJapon));
     }
 
     private void insertarJTable() {
